@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>내 피부 타입 설문 · 맨오맨</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{
+  --bg:#050505;--card:rgba(17,17,19,.82);--card2:#1a1a1d;--line:#2d2d32;
+  --ink:#f2f2f3;--muted:#9a9ca3;--silver:#c9ccd1;--gold:#d6ba82;--white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{min-height:100vh;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;font-size:17px;-webkit-font-smoothing:antialiased;
+  background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.7)),#050505 url(bg-marble.png) center/cover fixed no-repeat;
+  display:flex;flex-direction:column;align-items:center;padding:28px 16px 48px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.top{width:min(640px,100%);display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.top img{height:24px;width:auto;display:block}
+.top a.home{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+.top a.home:hover{color:#fff;border-color:var(--silver)}
+.box{width:min(640px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,40px);backdrop-filter:blur(8px);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--gold);margin-bottom:12px}
+h1{font-size:clamp(26px,5.4vw,36px);line-height:1.25;letter-spacing:-.02em;font-weight:900;margin-bottom:14px}
+h1 em{font-style:normal;color:var(--silver)}
+.sub{color:var(--muted);margin-bottom:22px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 24px}
+.types div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.types b{display:block;font-size:15px;color:#fff}
+.types span{font-size:13px;color:var(--muted)}
+.meta{display:flex;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:13px 26px;border-radius:999px;font-weight:800;font-size:15px;transition:.18s;border:1px solid transparent}
+.btn.white{background:#fff;color:#000}.btn.white:hover{background:#dcdde0}
+.btn.line{border-color:var(--line);color:var(--ink)}.btn.line:hover{border-color:var(--silver)}
+.btn.block{width:100%}
+a.btn{text-decoration:none}
+.progress{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:8px}
+.bar{height:4px;border-radius:4px;background:var(--line);overflow:hidden;margin-bottom:26px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#fff);transition:width .3s}
+.q{font-size:clamp(20px,4.6vw,26px);font-weight:800;line-height:1.35;letter-spacing:-.02em;margin-bottom:6px}
+.hint{font-size:14px;color:var(--muted);margin-bottom:20px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:15px 16px;transition:.15s}
+.opt:hover{border-color:var(--silver)}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:#202024}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--gray,#444);display:grid;place-items:center;font-size:13px;font-weight:800;color:var(--silver)}
+.opt[aria-pressed="true"] .n{background:var(--gold);border-color:var(--gold);color:#000}
+.nav{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold);margin-bottom:8px}
+.res-name{font-size:clamp(30px,7vw,44px);font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-bottom:6px}
+.res-one{color:var(--silver);font-weight:700;margin-bottom:14px}
+.res p{color:#d7d8dc;margin-bottom:12px}
+.meter{display:grid;gap:10px;margin:22px 0}
+.meter div{display:grid;grid-template-columns:92px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.meter .b{height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.meter .b i{display:block;height:100%;background:#6e7279;border-radius:8px}
+.meter .top1 .b i{background:linear-gradient(90deg,var(--gold),#fff)}
+.meter .top1 b{color:#fff}
+.meter span:last-child{text-align:right;color:var(--muted)}
+.tips{list-style:none;display:grid;gap:8px;margin:10px 0 18px}
+.tips li{position:relative;padding-left:22px;color:#d7d8dc;font-size:15px}
+.tips li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:800}
+.rec{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:20px}
+.rec b{color:#fff}
+.actions{display:grid;gap:10px}
+.disc{font-size:12.5px;color:var(--muted);margin-top:16px;line-height:1.55}
+[hidden]{display:none!important}
+@media(max-width:420px){.types{grid-template-columns:1fr}.meter div{grid-template-columns:78px 1fr 40px}}
+</style>
+<!-- Amplitude: 방문·클릭 분석 (웹용 API Key. Secret Key 는 넣지 않는다) -->
+<script src="https://cdn.amplitude.com/script/fe99366055dca6248dbec2785a7ab030.js"></script>
+<script>if(window.amplitude){window.amplitude.init('fe99366055dca6248dbec2785a7ab030',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
+</head>
+<body>
+
+<div class="top">
+  <a href="landing.html" aria-label="맨오맨 홈으로"><img src="logo-wordmark.png" alt="MAN O MAN"></a>
+  <a class="home" href="landing.html">홈으로</a>
+</div>
+
+<main class="box">
+  <!-- 시작 -->
+  <section id="intro">
+    <span class="badge">SKIN TYPE SURVEY</span>
+    <h1>내 피부 타입,<br><em>모르겠다고?</em></h1>
+    <p class="sub">용어 몰라도 돼. 평소 네 얼굴이 어떤지만 골라. 타입이랑 설명은 마지막에 알려 줄게.</p>
+    <div class="meta"><span>질문 8개</span><span>·</span><span>약 1분</span><span>·</span><span>결과 바로 확인</span></div>
+    <button class="btn white block" id="start" type="button">설문 시작</button>
+  </section>
+
+  <!-- 질문 -->
+  <section id="quiz" hidden>
+    <div class="progress"><span id="stepLabel">1 / 8</span><span>세수하고 아무것도 안 바른 상태 기준이야</span></div>
+    <div class="bar"><i id="barFill"></i></div>
+    <h2 class="q" id="qText"></h2>
+    <p class="hint" id="qHint"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn line" id="prev" type="button">이전</button>
+      <button class="btn white" id="next" type="button">다음</button>
+    </div>
+    <p class="note" id="note" aria-live="polite"></p>
+  </section>
+
+  <!-- 결과 -->
+  <section id="result" class="res" hidden></section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* 타입: 0 지성 · 1 건성 · 2 민감성 · 3 수분부족지성 */
+  var TYPES = [
+    {name:'지성', one:'기름기가 많은 피부',
+     desc:'피지 분비가 많아서 얼굴이 금방 번들거려. 모공이 넓어 보이고 트러블이 올라오기 쉬워.',
+     tips:['세안은 하루 2번. 너무 박박 씻으면 오히려 기름이 더 나와.','끈적이지 않는 젤·수분 타입으로 가볍게 보습해.','기름종이로 닦는 것보다 수분 충전이 먼저야.'],
+     rec:'쿨 밸런스 포뮬러'},
+    {name:'건성', one:'얼굴이 건조한 피부',
+     desc:'수분도 유분도 부족해서 세수하고 나면 바로 당겨. 각질이 일어나고 푸석해 보이기 쉬워.',
+     tips:['세수 후 3분 안에 바로 보습해. 늦을수록 더 당겨.','뜨거운 물 세안은 피하고 미지근한 물을 써.','겨울·히터 아래에서는 보습 한 번 더.'],
+     rec:'딥 모이스처 포뮬러'},
+    {name:'민감성', one:'작은 자극에도 쉽게 반응하는 피부',
+     desc:'면도, 세수, 새 제품, 날씨 변화 같은 작은 자극에도 금방 붉어지고 따갑거나 화끈거려. 피부 장벽이 약해져 있을 가능성이 커.',
+     tips:['면도 직후엔 알코올·향이 강한 제품은 피하고 진정 보습부터 해.','새 제품은 턱선 같은 작은 부위에 먼저 테스트해 봐.','각질 제거나 스크럽은 줄이고 미지근한 물로 순하게 씻어.'],
+     rec:'카밍 포뮬러'},
+    {name:'수분부족지성', one:'겉은 번들, 속은 심하게 건조한 피부',
+     desc:'기름은 나는데 피부 속 수분은 모자라서, 번들거리면서도 당기고 푸석해. 기름만 닦아 내면 속건조가 더 심해져.',
+     tips:['유분 조절보다 수분 보충이 먼저야.','가벼운 수분 크림을 얇게 여러 번 발라.','번들거린다고 세안을 과하게 하면 더 악화돼.'],
+     rec:'밸런스 포뮬러 + 딥 모이스처 포뮬러'}
+  ];
+
+  /* 보기마다 [지성, 건성, 민감성, 수분부족지성] 점수 */
+  var QS = [
+    {q:'세수하고 아무것도 안 바르면, 1시간 뒤 얼굴은?', h:'가장 가까운 걸 골라.', o:[
+      ['얼굴 전체가 쭉 당기고 건조해',[0,3,0,0]],
+      ['얼굴 전체가 번들번들해',[3,0,0,0]],
+      ['번들거림보다 따갑거나 화끈거려',[0,0,3,0]],
+      ['번들거리는데 피부 속은 당기고 푸석해',[1,0,0,3]]]},
+    {q:'점심 지나서 이마랑 코는 어때?', h:'오후 2~3시쯤을 떠올려 봐.', o:[
+      ['기름기 없이 보송하거나 푸석해',[0,3,0,0]],
+      ['기름이 올라와서 휴지로 닦아야 해',[3,0,0,0]],
+      ['기름기보다 얼굴이 붉어지거나 열이 올라와',[0,0,3,0]],
+      ['기름은 나는데 피부가 칙칙하고 푸석해',[1,0,0,3]]]},
+    {q:'볼 상태는 어때?', h:'이마·코랑 비교해서 생각해 봐.', o:[
+      ['각질이 일어나고 건조해',[0,3,0,0]],
+      ['모공이 넓고 기름져',[3,0,0,0]],
+      ['볼이 쉽게 붉어지고 따가워',[0,0,3,0]],
+      ['볼도 기름진데 속은 당기고 거칠어',[1,0,0,3]]]},
+    {q:'모공은 얼마나 보여?', h:'거울 가까이서 봤을 때.', o:[
+      ['거의 안 보여',[0,3,0,0]],
+      ['코·볼·이마 전체가 넓어 보여',[3,0,0,1]],
+      ['모공보다 실핏줄이나 붉은기가 눈에 띄어',[0,0,3,0]],
+      ['넓진 않은데 피부결이 거칠고 푸석해',[0,1,0,3]]]},
+    {q:'뾰루지나 여드름은?', h:'', o:[
+      ['거의 안 나',[0,3,0,0]],
+      ['얼굴 전체에 자주 나',[3,0,0,1]],
+      ['새 제품을 쓰거나 자극받으면 울긋불긋 올라와',[0,0,3,0]],
+      ['자주 나는데 잘 안 낫고, 건조하면 더 심해져',[0,0,0,3]]]},
+    {q:'로션이나 크림을 바르면?', h:'평소 쓰던 제품 기준으로.', o:[
+      ['금방 스며드는데 시간 지나면 또 당겨',[0,3,0,1]],
+      ['끈적이고 답답해',[3,0,0,0]],
+      ['바르면 따갑거나 화끈거리거나 붉어질 때가 있어',[0,0,3,0]],
+      ['발랐는데도 번들거리면서 당기기도 해',[0,0,0,3]]]},
+    {q:'계절이나 환경이 바뀌면?', h:'', o:[
+      ['겨울·히터·에어컨 아래서 엄청 건조해져',[0,3,0,1]],
+      ['여름이나 땀 날 때 기름이 폭발해',[3,0,0,0]],
+      ['바람 불거나 일교차 크면 얼굴이 붉어지고 예민해져',[0,0,3,0]],
+      ['계절 상관없이 번들거리면서 당겨',[0,0,0,3]]]},
+    {q:'세수나 면도하고 나면?', h:'', o:[
+      ['세수만 해도 바로 당겨',[0,3,0,1]],
+      ['씻고 나도 금방 번들거려',[3,0,0,0]],
+      ['면도하거나 세수하면 따갑고 붉어져',[0,0,3,0]],
+      ['당기는데 조금 지나면 또 번들거려',[1,0,0,3]]]}
+  ];
+
+  var intro = $('intro'), quiz = $('quiz'), result = $('result'),
+      cur = 0, answers = [];
+
+  function show(el){ [intro, quiz, result].forEach(function(x){ x.hidden = x !== el; }); window.scrollTo(0,0); }
+
+  function render(){
+    var q = QS[cur];
+    $('stepLabel').textContent = (cur + 1) + ' / ' + QS.length;
+    $('barFill').style.width = (cur / QS.length * 100) + '%';
+    $('qText').textContent = q.q;
+    $('qHint').textContent = q.h;
+    $('note').textContent = '';
+    $('next').textContent = cur === QS.length - 1 ? '결과 보기' : '다음';
+    $('prev').style.visibility = cur === 0 ? 'hidden' : 'visible';
+    $('opts').innerHTML = '';
+    q.o.forEach(function(o, i){
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opt'; b.setAttribute('aria-pressed', answers[cur] === i ? 'true' : 'false');
+      b.innerHTML = '<span class="n">' + (i + 1) + '</span><span></span>';
+      b.lastChild.textContent = o[0];
+      b.addEventListener('click', function(){ pick(i); });
+      $('opts').appendChild(b);
+    });
+  }
+  function pick(i){
+    answers[cur] = i;
+    Array.prototype.forEach.call($('opts').children, function(b, k){ b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    $('note').textContent = '';
+    setTimeout(function(){ if(answers[cur] === i) go(1); }, 220);
+  }
+  function go(d){
+    if(d > 0 && answers[cur] === undefined){ $('note').textContent = '하나 골라야 넘어가.'; return; }
+    var n = cur + d;
+    if(n < 0) return;
+    if(n >= QS.length){ finish(); return; }
+    cur = n; render();
+  }
+
+  function finish(){
+    var tot = [0,0,0,0];
+    QS.forEach(function(q, i){ q.o[answers[i]][1].forEach(function(w, t){ tot[t] += w; }); });
+    var sum = tot[0] + tot[1] + tot[2] + tot[3] || 1;
+    var pct = tot.map(function(v){ return Math.round(v / sum * 100); });
+    var order = [0,1,2,3].sort(function(a, b){ return tot[b] - tot[a] || a - b; });
+    var t = TYPES[order[0]];
+    var close = tot[order[0]] - tot[order[1]] <= 2 ? TYPES[order[1]] : null;
+    $('barFill').style.width = '100%';
+    result.innerHTML =
+      '<span class="tag">네 피부 타입은</span>' +
+      '<div class="res-name">' + t.name + '</div>' +
+      '<div class="res-one">' + t.one + '</div>' +
+      '<p>' + t.desc + '</p>' +
+      (close ? '<p>다만 <b style="color:#fff">' + close.name + '</b> 성향도 꽤 섞여 있어. 계절이나 컨디션에 따라 달라질 수 있어.</p>' : '') +
+      '<div class="meter">' + order.map(function(i, k){
+        return '<div class="' + (k === 0 ? 'top1' : '') + '"><b>' + TYPES[i].name + '</b><span class="b"><i style="width:' + pct[i] + '%"></i></span><span>' + pct[i] + '%</span></div>';
+      }).join('') + '</div>' +
+      '<ul class="tips">' + t.tips.map(function(x){ return '<li>' + x + '</li>'; }).join('') + '</ul>' +
+      '<div class="rec">맨오맨 추천 포뮬러 · <b>' + t.rec + '</b></div>' +
+      '<div class="actions">' +
+        '<a class="btn white block" href="landing.html">이 타입으로 구독 시작</a>' +
+        '<button class="btn line block" id="retry" type="button">다시 해 보기</button>' +
+      '</div>' +
+      '<p class="disc">설문으로 보는 간이 진단이라 참고용이야. 염증이 심하거나 오래 낫지 않는 피부 고민은 피부과 전문의랑 상담해 봐.</p>';
+    $('retry').onclick = function(){ answers = []; cur = 0; show(intro); };
+    show(result);
+  }
+
+  $('start').addEventListener('click', function(){ answers = []; cur = 0; render(); show(quiz); });
+  $('next').addEventListener('click', function(){ go(1); });
+  $('prev').addEventListener('click', function(){ go(-1); });
+  document.addEventListener('keydown', function(e){
+    if(quiz.hidden) return;
+    var n = Number(e.key);
+    if(n >= 1 && n <= QS[cur].o.length) pick(n - 1);
+  });
+})();
+</script>
+<script src="mom-track.js"></script>
+</body>
+</html>
