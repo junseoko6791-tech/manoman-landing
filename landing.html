@@ -34,7 +34,7 @@ h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:14px}
 .lead{color:var(--muted);font-size:17px;max-width:560px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--r-btn);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid var(--accent);transition:transform .15s,opacity .15s}
 .btn:hover{transform:translateY(-1px)}
-.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.line,.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .logo{font-family:var(--script);font-size:34px;line-height:1;color:var(--logo);text-decoration:none;white-space:nowrap;letter-spacing:0}
 /* 이미지 로고: 상단·하단은 글자 부분만, 마무리 영역은 전체 로고 */
 .logo img{display:block;width:auto;height:24px}
@@ -432,7 +432,7 @@ footer .logo{font-size:26px}
 [data-sian="6"] .hero .lead{color:#4F4A44}
 [data-sian="6"] .hero .cta{margin-top:22px}
 [data-sian="6"] .hero .btn{min-height:48px;min-width:170px;font-size:15px}
-[data-sian="6"] .hero .btn.line{background:rgba(255,255,255,.65);border-color:transparent}
+[data-sian="6"] .hero .btn.line,[data-sian="6"] .hero .btn.ghost{background:rgba(255,255,255,.65);border-color:transparent}
 [data-sian="6"] .sub-btn .ribbon,[data-sian="6"] .hero .facts,[data-sian="6"] .hero .eyebrow{display:none}
 [data-sian="6"] .strip{border:0}
 [data-sian="6"] .strip div{border:0!important;text-align:center}
@@ -511,7 +511,7 @@ footer .logo{font-size:26px}
       <li><a href="#combos">추천 조합</a></li>
       <li><a href="#ingredients">성분</a></li>
     </ul>
-    <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독하기</a></div>
+    <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독/구독권</a></div>
   </div>
 </header>
 
@@ -523,9 +523,9 @@ footer .logo{font-size:26px}
         <h1>“고르기 귀찮지?<br><em>내가 해줄게.</em>”</h1>
         <p class="lead">피부 타입에 맞춘 성분을 매달 집 앞까지,</p>
         <div class="cta">
-          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 30% 할인</span>구독하기</a>
-          <a class="btn line" href="#capsules">캡슐 7종 보기</a>
-          <a class="btn line gift-btn" href="signup.html?tab=gift" data-gift="hero">🎁 구독권 선물하기</a>
+          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 30% 할인</span>구독/구독권</a>
+          <a class="btn ghost gift-btn" href="signup.html?tab=gift" data-gift="hero">🎁 구독권 선물하기</a>
+          <a class="btn ghost skin-btn" href="#diagnosis" data-skin="hero">내 피부타입 알아보기</a>
         </div>
         <div class="facts">
           <div><b>7종</b>성분 캡슐</div>

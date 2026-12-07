@@ -17,6 +17,11 @@
       go('gift');
     } else go('sub');
   });
+  /* 첫 화면 "내 피부타입 알아보기" 버튼: 피부진단 섹션으로 이동 (이동은 링크가 처리) */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : e.target.parentElement, b = t && t.closest('[data-skin]');
+    if (b && window.amplitude && window.amplitude.track) window.amplitude.track('cta_clicked', { cta_name: 'know_skin_type', placement: b.dataset.skin });
+  });
   /* 랜딩에서 피부 진단을 끝내면 결과를 저장해 둡니다 (구독 후 결과 화면에서 이어서 쓰기 위해).
      pick()·ans 는 랜딩 페이지의 진단 코드가 가진 값이에요. */
   var qbox = document.getElementById('qbox');
