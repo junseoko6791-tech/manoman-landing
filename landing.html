@@ -317,14 +317,13 @@ footer .logo{font-size:26px}
 .fm-fold{border:1.5px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
 .is-fold .fm-body{display:none}
 .fm-body{display:grid;gap:14px}
-.facewrap:not(.show-text) .fm-tag,.facewrap:not(.show-text) .fm-legend,.facewrap:not(.show-text) .fm-note{display:none}
+.facewrap:not(.show-text) .fm-legend,.facewrap:not(.show-text) .fm-note{display:none}
 .diag .in{align-items:stretch}
 .diag .side{display:flex;flex-direction:column}
 .side-fig .facewrap{flex:1;display:flex;flex-direction:column;min-height:0}
 .side-fig .fm-body{flex:1;display:flex;flex-direction:column;min-height:0}
 .side-fig .fm-card{flex:1;min-height:260px;width:100%;position:relative;display:block}
 .side-fig .fm-svg{position:absolute;inset:0;width:100%;height:100%}
-.side-fig .fm-tag{display:none}
 .side-fig .fm-legend{width:100%}
 .diag .side{position:relative}
 .side-fig{position:absolute;inset:0;margin:0;z-index:3;display:flex}
@@ -345,7 +344,14 @@ footer .logo{font-size:26px}
 .side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:34px;min-width:34px;max-width:34px;right:-33px}
 @keyframes fmIn{from{opacity:0}to{opacity:1}}
 .fm-z{animation:fmIn .7s ease-out both;animation-delay:var(--d,0s)}
-.fm-pin,.fm-tag{animation:fmIn .7s ease-out both;animation-delay:.3s}
+.fm-pin,.fm-tag,.fm-tagfo{animation:fmIn .7s ease-out both;animation-delay:.3s}
+.fm-tagfo{overflow:visible;transition:opacity .35s}
+.fm-tw{width:100%;height:100%;display:flex;align-items:center}
+.fm-tw.l{justify-content:flex-end}.fm-tw.r{justify-content:flex-start}
+.fm-tg{box-sizing:border-box;max-width:100%;font-size:21px;line-height:1.35;color:#1d1d22;background:rgba(255,255,255,.95);border:2.5px solid var(--c);border-radius:16px;padding:10px 14px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.fm-tg b{display:flex;align-items:center;gap:8px;font-size:24px;margin-bottom:2px}
+.fm-tg b i{width:13px;height:13px;border-radius:50%;background:var(--c);flex:none}
+.fm-tg span{color:#55555d}
 .fm-ping{animation:none;opacity:0}
 .fm-motion{display:none}
 @media (max-width:860px){.diag .in{gap:48px}.diag .side{padding-right:0}.side-fig .facewrap{border-radius:var(--r);border-right:1px solid var(--line)}.diag .in:has(.side-fig .facewrap) .qbox{border-radius:var(--r)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{position:static;transform:none;writing-mode:horizontal-tb;padding:6px 12px;border-radius:999px;border-left:1.5px solid var(--accent)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:auto;min-width:0;max-width:none;height:auto;padding:6px 12px}.side-fig .facewrap.is-fold{align-items:flex-end}}
@@ -934,8 +940,8 @@ function faceMap(a, b){
       <circle class="fm-ping" cx="${px}" cy="${py}" r="9" fill="none" stroke="${c}" stroke-width="3"/><circle cx="${px}" cy="${py}" r="8" fill="#fff" stroke="${c}" stroke-width="4"/></g>`;
   };
   const tag = (k, side) => {
-    const py = CAP_ZONES[k].pts[side][1];
-    return `<div class="fm-tag ${side}" data-k="${k}" style="--c:${CAPS[k].color};--b:${k === b ? .5 : 0}s;top:${pct(py, V.y, V.h)}%"><b><i></i>${CAPS[k].name}</b><span>${CAP_ZONES[k].where}</span></div>`;
+    const py = CAP_ZONES[k].pts[side][1], w = 236, x = side === "l" ? V.x + 18 : V.x + V.w - 18 - w;
+    return `<foreignObject class="fm-tagfo" data-k="${k}" x="${x}" y="${py - 56}" width="${w}" height="112"><div xmlns="http://www.w3.org/1999/xhtml" class="fm-tw ${side}"><div class="fm-tg" style="--c:${CAPS[k].color}"><b><i></i>${CAPS[k].name}</b><span>${CAP_ZONES[k].where}</span></div></div></foreignObject>`;
   };
   // 도트 표현: 육각 격자 점의 크기를 부위 중심에서 가장자리로 갈수록 줄여서(하프톤) 부위와 세기를 보여 줌
   const dots = k => dotsFor(k, b);
@@ -946,8 +952,8 @@ function faceMap(a, b){
       <defs><mask id="fmm${id}" mask-type="alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="1408" height="768"><image href="${FM_HEAD}" x="440" y="30" width="540" height="720"/></mask></defs>
       <image href="${FM_HEAD}" x="440" y="30" width="540" height="720"/>
       <g mask="url(#fmm${id})">${dots(a)}${dots(b)}</g>
-      ${pin(a, "l")}${pin(b, "r")}
-    </svg>${tag(a, "l")}${tag(b, "r")}</div>
+      ${pin(a, "l")}${pin(b, "r")}${tag(a, "l")}${tag(b, "r")}
+    </svg></div>
     <div class="fm-tabs" role="group" aria-label="캡슐 선택">
       <button type="button" data-m="both" aria-pressed="true">둘 다</button>
       <button type="button" data-m="${a}" aria-pressed="false"><i style="background:${CAPS[a].color}"></i>${CAPS[a].name}</button>
@@ -965,7 +971,7 @@ function bindFM(){
   if(matchMedia("(max-width:860px)").matches) w.querySelector(".fm-svg").setAttribute("preserveAspectRatio","xMidYMid slice");   // 휴대폰: 얼굴이 칸을 꽉 채우게
   const set = m => {
     w.querySelectorAll(".fm-tabs button[data-m]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.m === m)));
-    w.querySelectorAll(".fm-layer,.fm-pin,.fm-tag,.fm-row").forEach(x => x.classList.toggle("is-off", !(m === "both" || x.dataset.k === m)));
+    w.querySelectorAll(".fm-layer,.fm-pin,.fm-tagfo,.fm-row").forEach(x => x.classList.toggle("is-off", !(m === "both" || x.dataset.k === m)));
   };
   w.querySelectorAll(".fm-tabs button[data-m]").forEach(x => x.onclick = () => set(x.dataset.m));
   const fold = w.querySelector(".fm-fold");
