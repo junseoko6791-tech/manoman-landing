@@ -420,6 +420,16 @@ footer .logo{font-size:26px}
 [data-sian="6"] .in{width:calc(100% - 40px);max-width:1360px}
 [data-sian="6"] h1,[data-sian="6"] h2,[data-sian="6"] h3{font-weight:600;letter-spacing:-.04em}
 [data-sian="6"] .eyebrow{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px}
+.popbar{position:relative;background:#ECE8E2;color:#2F2C28;border-bottom:1px solid #E1DCD5;padding:10px 48px;text-align:center;font-size:13.5px}
+.popbar[hidden]{display:none}
+.popbar p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
+.popbar b{font-size:11px;letter-spacing:.14em;color:#fff;background:#4F4A44;border-radius:99px;padding:3px 10px}
+.popbar .pb-main{font-weight:700}
+.popbar .pb-info,.popbar .pb-perk{color:#5f5a53}
+.popbar em{font-style:normal;font-size:11px;border:1px solid #bdb6ab;border-radius:99px;padding:1px 7px;margin-left:4px}
+.pb-x{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:30px;height:30px;border:0;background:transparent;font-size:22px;line-height:1;color:#5f5a53;border-radius:50%;cursor:pointer}
+.pb-x:hover{background:rgba(0,0,0,.07)}
+@media (max-width:620px){.popbar{padding:9px 38px 9px 14px;font-size:12.5px}.popbar .pb-perk{display:none}}
 .topbar{background:#4F4A44;color:#fff;text-align:center;font-size:12.5px;padding:9px 16px}
 [data-sian="6"] .logo img{filter:invert(1);mix-blend-mode:multiply;height:22px}
 [data-sian="6"] .nav{border:0;background:var(--bg);backdrop-filter:none}
@@ -602,6 +612,11 @@ footer .logo{font-size:26px}
 </head>
 <body>
 
+<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내">
+  <p><b>POP-UP STORE</b><span class="pb-main">맨오맨 팝업스토어 오픈</span><span class="pb-info">00월 00일 – 00일 · 장소 미정 <em>예시</em></span><span class="pb-perk">방문하면 캡슐 샘플 · 현장 피부진단</span></p>
+  <button type="button" class="pb-x" id="popbarX" aria-label="팝업스토어 안내 닫기">&times;</button>
+</div>
+<script>try{if(sessionStorage.getItem('popbar_x')==='1')document.getElementById('popbar').hidden=true;}catch(e){}</script>
 <div class="topbar">첫 구독 30% 할인</div>
 <header class="nav">
   <div class="in">
@@ -1467,6 +1482,9 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   carousel('capWrap', 'capgrid', '.capimg');
   carousel('vcWrap', 'vcGrid', null);
 })();
+</script>
+<script>
+document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
 </script>
 <script src="sub-route.js"></script>
 <script src="login-modal.js"></script>
