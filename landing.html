@@ -526,6 +526,7 @@ footer .logo{font-size:26px}
 .faq-list summary:focus-visible{outline:2px solid #4F4A44;outline-offset:2px;border-radius:6px}
 .faq-list details p{padding:0 48px 24px 4px;font-size:15.5px;line-height:1.75;color:var(--muted);word-break:keep-all}
 @media (max-width:860px){.faq-in{grid-template-columns:1fr;gap:26px}.faq-head{position:static}.faq-list summary{font-size:16px;padding:18px 2px}.faq-list details p{padding:0 8px 20px 2px}}
+.lib-q{margin:6px 2px 10px;font-size:13.5px;line-height:1.6;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 .lib-who{display:block;margin:0 2px 10px;font-size:13px;color:var(--muted)}
 .lib-combo{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:12.5px}
 .lib-combo i{width:9px;height:9px;border-radius:50%;box-shadow:inset 1px 1px 3px rgba(255,255,255,.8)}
@@ -1381,18 +1382,18 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 /* 후기를 늘리려면 아래 목록에 한 줄씩 추가하면 됩니다. */
 (function(){
   const LIB = [
-    { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@예시_01", item:"진정 + 수분" },
-    { src:"review/intact.jpg", cap:"터뜨리기 전",        who:"@예시_02", item:"브라이트닝 + 수분" },
-    { src:"review/zoom.mp4",   cap:"캡슐 두 알",          who:"@예시_03", item:"브라이트닝 + 수분" },
-    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@예시_04", item:"진정 + 장벽·영양" },
-    { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@예시_05", item:"진정 + 수분" },
-    { src:"review/product.webp", cap:"MAN O MAN",        who:"@예시_06", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_beige.jpg", cap:"아침 세안 후", who:"@예시_07", item:"진정 + 수분" },
-    { src:"review/tone_ph_marble.jpg", cap:"욕실 선반 위", who:"@예시_08", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_close.jpg", cap:"캡슐 가까이", who:"@예시_09", item:"진정 + 장벽·영양" },
-    { src:"review/tone_ph_three.jpg", cap:"이번 주 세 병", who:"@예시_10", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_lay.jpg", cap:"눕혀 놓고 한 컷", who:"@예시_11", item:"진정 + 수분" },
-    { src:"review/tone_ph_tray.jpg", cap:"일주일치 한 상자", who:"@예시_12", item:"진정 + 수분" }
+    { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@예시_01", q:"남자친구 생일에 보냈는데 영상 찍어서 보내줬어요. 두 색이 섞이는 게 신기하대요.", item:"진정 + 수분" },
+    { src:"review/intact.jpg", cap:"터뜨리기 전",        who:"@예시_02", q:"병이 예뻐서 처음엔 책상에 그냥 올려놨어요. 터뜨리기 전 모습이 은근 마음에 들어요.", item:"브라이트닝 + 수분" },
+    { src:"review/zoom.mp4",   cap:"캡슐 두 알",          who:"@예시_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
+    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@예시_04", q:"톡 터지는 맛에 아침에 일어남. 이거 하나로 세수 끝나고 할 일이 끝나요.", item:"진정 + 장벽·영양" },
+    { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@예시_05", q:"남편이 흔들어서 섞는 게 재밌대요. 귀찮아하던 사람이 요즘은 먼저 챙겨요.", item:"진정 + 수분" },
+    { src:"review/product.webp", cap:"MAN O MAN",        who:"@예시_06", q:"향이 없어서 부담 없고, 바르고 나서 끈적임도 덜해서 좋아요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_beige.jpg", cap:"아침 세안 후", who:"@예시_07", q:"아침에 세수하고 바로 쓰기 좋다고 하더라고요. 선물 카드에 쓴 말도 읽었대요.", item:"진정 + 수분" },
+    { src:"review/tone_ph_marble.jpg", cap:"욕실 선반 위", who:"@예시_08", q:"욕실 선반에 올려놓으면 깔끔해 보여요. 병이 지저분해 보이지 않아서 마음에 들어요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_close.jpg", cap:"캡슐 가까이", who:"@예시_09", q:"친구 생일 선물이었는데 캡슐 색 보고 이게 뭐냐면서 먼저 열어봤대요.", item:"진정 + 장벽·영양" },
+    { src:"review/tone_ph_three.jpg", cap:"이번 주 세 병", who:"@예시_10", q:"이번 주에 세 병 썼어요. 면도하고 나서 바르면 편안한 느낌이라 자주 손이 가요.", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_lay.jpg", cap:"눕혀 놓고 한 컷", who:"@예시_11", q:"선물 고를 때마다 고민이었는데 매달 오니까 계속 생각해 주는 느낌이라 좋대요.", item:"진정 + 수분" },
+    { src:"review/tone_ph_tray.jpg", cap:"일주일치 한 상자", who:"@예시_12", q:"한 상자에 담겨 오니까 일주일 동안 신경 쓸 게 없어요. 하나씩 꺼내 쓰면 끝.", item:"진정 + 수분" }
   ];
   const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
   const isVideo = s => /\.(mp4|webm)$/i.test(s);
@@ -1407,6 +1408,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
       <span class="lib-tag">${r.src.includes("ph_")?"임시 사진":"AI 연출"}</span>
     </div>
     <b class="lib-cap">${r.cap}</b>
+    ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
     <span class="lib-who">${buyer(i)?"사준 사람":"쓰는 사람"} · 예시</span>
     <span class="lib-combo">${r.item.split(" + ").map(n=>`<i style="background:${COLOR[n]}"></i>`).join("")}${r.item}</span>
   </li>`).join("");
