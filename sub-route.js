@@ -17,6 +17,15 @@
       go('gift');
     } else go('sub');
   });
+  /* 랜딩에서 피부 진단을 끝내면 결과를 저장해 둡니다 (구독 후 결과 화면에서 이어서 쓰기 위해).
+     pick()·ans 는 랜딩 페이지의 진단 코드가 가진 값이에요. */
+  var qbox = document.getElementById('qbox');
+  if (qbox && typeof pick === 'function' && typeof ans === 'object') {
+    new MutationObserver(function () {
+      if (!qbox.querySelector('.res h3')) return;
+      try { localStorage.setItem('mom_diag', JSON.stringify({ caps: pick(), ans: Object.assign({}, ans), at: Date.now() })); } catch (e) {}
+    }).observe(qbox, { childList: true });
+  }
   var a = document.getElementById('authNav'), u = me();
   if (a && u) {
     a.textContent = u.name + '님 \u00b7 로그아웃'; a.href = '#';

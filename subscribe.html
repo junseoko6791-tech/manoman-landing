@@ -42,6 +42,32 @@
 .msgs button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg)}
 .msgs .hintline{font-size:13px;color:var(--dim);padding:2px 2px}
 .field textarea{resize:vertical}
+.card.done.wide{max-width:700px}
+.dg{text-align:left;border-top:1px solid var(--line);margin-top:26px;padding-top:26px}
+.dg h2{font-size:21px;letter-spacing:-.03em;font-weight:600;margin-bottom:6px}
+.dg .kick{font-size:13px;color:var(--muted);margin-bottom:6px}
+.dg p.t{color:var(--muted);font-size:15px;margin-bottom:16px}
+.dg .dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dg .dchips span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px}
+.dg .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.dg .btns .btn{flex:1;min-width:150px}
+.dq-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.dq-bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 22px}
+.dq-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.dq-q{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-bottom:16px}
+.dq-opts{display:grid;gap:10px}
+.dq-opts button{text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:transparent;transition:.15s}
+.dq-opts button:hover{border-color:var(--gold)}
+.dq-opts button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
+.dq-back{margin-top:16px;color:var(--muted);font-size:14px;text-decoration:underline;background:none}
+.dg-res{display:grid;grid-template-columns:110px 1fr;gap:26px;align-items:center}
+.dg-res svg{display:block;width:100%;height:auto;max-height:300px}
+.dg-res h2{margin-bottom:12px}
+.dg-cap{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:10px}
+.dg-cap i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:5px}
+.dg-cap b{color:var(--text)}
+.dg-note{font-size:14px;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;color:var(--text)}
+@media (max-width:560px){.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
 </style>
 </head>
 <body>
@@ -81,6 +107,7 @@
   <div class="card narrow done" id="doneBox" hidden>
     <div class="big" id="doneIcon">🎉</div><h1 id="doneTitle"></h1><p class="lead" id="doneText" style="margin-bottom:0"></p>
     <div class="row" id="doneRow"></div>
+    <div class="dg" id="diagArea" hidden></div>
   </div>
 </div></main>
 
@@ -156,6 +183,7 @@
 </div>
 
 <script src="account.js"></script>
+<script src="diag.js"></script>
 <script>
 const me = Auth.current();
 if (!me) location.replace('signup.html?next=' + encodeURIComponent('subscribe.html' + location.search));
@@ -309,8 +337,79 @@ pf.addEventListener('submit', e => {
   if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
   const { months, pct, total } = state(), method = pf.pay2.value;
   track('subscription_started', { months, discount_pct: pct, amount: total, method });
-  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 피부 진단으로 나에게 맞는 조제 방향을 확인해 보세요.`, [['피부 진단 시작', 'landing.html#diagnosis', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 내 피부에 맞는 캡슐 두 개를 정해 볼게요.`, []);
+  $('doneBox').classList.add('wide'); startDiag();
 });
+
+/* ---------- 구독 후: 피부 진단 결과 확인 → 이대로 진행하기 / 재진단하기 ---------- */
+const D = window.Diag;
+const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
+const diagBox = () => { const a = $('diagArea'); a.hidden = false; a.textContent = ''; return a; };
+function startDiag() {
+  const d = D.load();
+  if (d) renderResult(d, true); else renderIntro(false);
+}
+// 진단 전: 안내 → 진단하기
+function renderIntro(again) {
+  const a = diagBox();
+  a.append(dEl('div', 'kick', again ? '다시 진단해요' : '맞춤 조제를 위한 마지막 단계'),
+    dEl('h2', '', again ? '지금 피부 상태를 다시 알려 주세요' : '피부 진단을 먼저 해 볼까요?'),
+    dEl('p', 't', '질문 6개, 약 30초예요. 답에 따라 내 피부에 맞는 캡슐 두 개를 골라 드려요.'));
+  const chips = dEl('div', 'dchips'); ['브라이트닝', '진정', '수분', '장벽·영양', '피지·모공', '탄력'].forEach(n => chips.append(dEl('span', '', n))); a.append(chips);
+  const btns = dEl('div', 'btns'); btns.append(dBtn('진단하기', 'btn-gold', () => { track('post_checkout_diagnosis_started', { again }); renderQuestion(0, {}, again); }));
+  if (again) btns.append(dBtn('취소', 'btn-line', () => { const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); }));
+  a.append(btns);
+}
+// 질문 6개
+function renderQuestion(i, ans, again) {
+  const a = diagBox(), q = D.QS[i];
+  const top = dEl('div', 'dq-top'); top.append(dEl('span', '', (i + 1) + ' / ' + D.QS.length), dEl('span', '', D.CAPS[q.key].name));
+  const bar = dEl('div', 'dq-bar'), fill = dEl('i'); fill.style.width = ((i + 1) / D.QS.length * 100) + '%'; bar.append(fill);
+  const opts = dEl('div', 'dq-opts'); opts.setAttribute('role', 'group');
+  q.o.forEach((t, v) => {
+    const b = dEl('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(ans[q.key] === v));
+    b.onclick = () => {
+      ans[q.key] = v; opts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      setTimeout(() => {
+        if (i < D.QS.length - 1) return renderQuestion(i + 1, ans, again);
+        const d = { caps: D.pick(ans), ans, at: Date.now() }; D.save(d);
+        track('post_checkout_diagnosis_completed', { capsule_1: d.caps[0], capsule_2: d.caps[1], again });
+        renderResult(d, false);
+      }, 220);
+    };
+    opts.append(b);
+  });
+  const back = dEl('button', 'dq-back', i === 0 ? '처음으로' : '이전'); back.type = 'button';
+  back.onclick = () => i === 0 ? renderIntro(again) : renderQuestion(i - 1, ans, again);
+  a.append(top, bar, dEl('div', 'dq-q', q.q), opts, back);
+}
+// 진단 결과: 이대로 진행하기 / 재진단하기
+function renderResult(d, returning) {
+  const a = diagBox(), [c1, c2] = d.caps, A = D.CAPS[c1], B = D.CAPS[c2];
+  const wrap = dEl('div', 'dg-res'), fig = dEl('div'); fig.innerHTML = D.bottle(c1, c2); // 고정된 이미지 경로만 사용
+  const info = dEl('div');
+  const when = returning && d.at ? new Date(d.at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) + '에 한 진단 결과' : '진단이 끝났어요';
+  info.append(dEl('div', 'kick', when), dEl('h2', '', A.name + ' + ' + B.name));
+  [A, B].forEach(c => {
+    const r = dEl('div', 'dg-cap'), pill = dEl('i'), sp = dEl('span'); pill.style.background = c.color;
+    sp.append(dEl('b', '', c.name), document.createTextNode(' · ' + c.desc)); r.append(pill, sp); info.append(r);
+  });
+  info.append(dEl('div', 'dg-note', D.note(d.caps)));
+  wrap.append(fig, info); a.append(wrap);
+  const btns = dEl('div', 'btns');
+  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => confirmFormula(d, returning)), dBtn('재진단하기', 'btn-line', () => { track('post_checkout_rediagnosis_clicked'); renderIntro(true); }));
+  a.append(btns);
+}
+// 이대로 진행하기
+function confirmFormula(d, returning) {
+  track('formula_confirmed', { capsule_1: d.caps[0], capsule_2: d.caps[1], returning });
+  const a = diagBox(), A = D.CAPS[d.caps[0]], B = D.CAPS[d.caps[1]];
+  const box = dEl('div', 'done'); box.style.padding = '0';
+  box.append(dEl('div', 'big', '✅'), dEl('h2', '', '이 조합으로 준비할게요'),
+    dEl('p', 't', A.name + ' + ' + B.name + ' 캡슐로 첫 조제를 준비해요. 배송 일정은 곧 안내해 드릴게요.'));
+  const row = dEl('div', 'row'); const home = dEl('a', 'btn btn-gold', '홈으로'); home.href = 'landing.html'; row.append(home); box.append(row); a.append(box);
+}
 
 /* ---------- 구독권 선물하기: 주문 요약 아래 "결제하기" → 선물 정보·메시지 카드·결제 ---------- */
 const gmodal = $('giftModal'), msgBox = $('msg');
