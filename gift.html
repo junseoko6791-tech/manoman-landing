@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>선물이 도착했어요 | MAN O MAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+<style>
+.gcard{max-width:560px;margin:0 auto;text-align:center;padding:32px 36px}
+.gcard .big{font-size:52px;line-height:1.2;margin-bottom:8px}
+.gcard .from{font-size:14px;color:var(--muted);margin-bottom:6px}
+.gcard h1{font-size:clamp(24px,5vw,30px);margin-bottom:10px}
+.gcard .meta{display:inline-block;padding:6px 14px;border-radius:999px;background:var(--goldbg);font-size:14px;font-weight:600;margin-bottom:20px}
+.gcard .msg{position:relative;margin:0 auto 20px;padding:22px 24px;max-width:440px;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:16px;line-height:1.7;color:var(--text);white-space:pre-line}
+.gcard .msg::before{content:"“";position:absolute;left:12px;top:-6px;font-size:40px;color:var(--dim);line-height:1}
+.gcard .lead{font-size:15px;margin:0 auto 22px;max-width:400px}
+.gcard .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.gcard .note{margin-top:18px;font-size:13px;color:var(--dim)}
+.steps{display:flex;gap:8px;margin-bottom:20px;font-size:12.5px;font-weight:700;color:var(--dim)}
+.steps span{flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--line);text-align:center}
+.steps span.on{border-color:var(--gold);color:var(--gold2);background:var(--goldbg)}
+.left{text-align:left}
+.left h2{font-size:21px;letter-spacing:-.03em;font-weight:600;margin-bottom:6px}
+.left .kick{font-size:13px;color:var(--muted);margin-bottom:6px}
+.left p.t{color:var(--muted);font-size:15px;margin-bottom:16px}
+.dchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.dchips span{border:1px solid var(--line);border-radius:999px;padding:5px 13px;font-size:13px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btns .btn{flex:1;min-width:150px}
+.dq-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);font-weight:600}
+.dq-bar{height:4px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0 22px}
+.dq-bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.dq-q{font-size:20px;font-weight:600;letter-spacing:-.03em;margin-bottom:16px}
+.dq-opts{display:grid;gap:10px}
+.dq-opts button{text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:transparent;transition:.15s}
+.dq-opts button:hover{border-color:var(--gold)}
+.dq-opts button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
+.dq-back{margin-top:16px;color:var(--muted);font-size:14px;text-decoration:underline;background:none}
+.dg-res{display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:center}
+.dg-res svg{display:block;width:100%;height:auto;max-height:min(250px,34vh)}
+.dg-res h2{font-size:19px;margin-bottom:8px}
+.dg-cap{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:var(--muted);margin-bottom:6px}
+.dg-cap i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:5px}
+.dg-cap b{color:var(--text)}
+.dg-note{font-size:14px;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;color:var(--text)}
+@media (max-width:560px){.gcard{padding:26px 20px}.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="landing.html" class="logo" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a><div class="navr" id="navr"></div></div></nav>
+
+<main><div class="wrap"><div class="card gcard">
+
+  <!-- 1) 선물 확인 -->
+  <section id="s1">
+    <div class="big">🎁</div>
+    <div class="from" id="from"></div>
+    <h1 id="title">선물이 도착했어요</h1>
+    <div class="meta" id="meta"></div>
+    <div class="msg" id="msg" hidden></div>
+    <p class="lead">결제는 필요 없어요. 피부 진단을 하고 배송지만 적으면 선물을 받을 수 있어요.</p>
+    <div class="row"><button class="btn btn-gold" type="button" id="start">선물 받기</button></div>
+    <p class="note">내 피부에 맞춰 조제하는 올인원 스킨로션 구독, 맨오브맨이에요.</p>
+  </section>
+
+  <!-- 2) 피부 진단 -->
+  <section id="s2" class="left" hidden>
+    <div class="steps"><span class="on">1 피부 진단</span><span>2 배송지</span></div>
+    <div id="diagArea"></div>
+  </section>
+
+  <!-- 3) 배송지 -->
+  <section id="s3" class="left" hidden>
+    <div class="steps"><span>1 피부 진단</span><span class="on">2 배송지</span></div>
+    <div class="kick" id="capKick"></div>
+    <h2>어디로 보내 드릴까요?</h2>
+    <p class="t">배송지만 적으면 끝이에요. 결제는 필요 없어요.</p>
+    <form id="af" novalidate>
+      <div class="field"><label>받는 분</label><input type="text" name="rname" autocomplete="name" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
+      <div class="field"><label>연락처</label><input type="tel" name="rtel" autocomplete="tel" placeholder="010-0000-0000"><div class="err">연락처를 입력해 주세요.</div></div>
+      <div class="field"><label>주소</label><input type="text" name="addr" autocomplete="street-address" placeholder="도로명 주소"><div class="err">주소를 입력해 주세요.</div></div>
+      <div class="field"><label>상세 주소</label><input type="text" name="addr2" placeholder="동·호수 등"></div>
+      <div class="terms"><label><input type="checkbox" id="agree"><span>(필수) 배송을 위한 개인정보 수집·이용에 동의해요 <small>· 보기</small></span></label></div>
+      <div class="field" id="agreeErr" hidden><div class="err" style="display:block">배송을 위해 동의가 필요해요.</div></div>
+      <div class="btns"><button type="button" class="btn btn-line" id="backDiag">이전</button><button type="submit" class="btn btn-gold">선물 받기</button></div>
+    </form>
+  </section>
+
+  <!-- 4) 완료 -->
+  <section id="s4" hidden>
+    <div class="big">✅</div>
+    <h1>선물 신청이 끝났어요</h1>
+    <p class="lead" id="doneText"></p>
+    <div class="row">
+      <a class="btn btn-gold" href="landing.html">맨오브맨 둘러보기</a>
+      <a class="btn btn-line" href="signup.html?next=subscribe.html">나도 구독하기</a>
+    </div>
+  </section>
+</div></div></main>
+
+<script src="account.js"></script>
+<script src="diag.js"></script>
+<script>
+Auth.renderNav(document.getElementById('navr'));
+const $ = id => document.getElementById(id), D = window.Diag;
+// 선물 정보는 링크 뒤의 # 부분에 담겨 있어요 (서버로 보내지 않음). 글자만 넣어서 안전하게 표시.
+const q = new URLSearchParams(location.hash.slice(1));
+const clip = (v, n) => String(v || '').slice(0, n);
+const to = clip(q.get('to'), 20), from = clip(q.get('from'), 20), msg = clip(q.get('msg'), 100), gid = clip(q.get('g'), 16).replace(/\W/g, '');
+const months = [1, 3, 6, 12].includes(Number(q.get('m'))) ? Number(q.get('m')) : 1;
+$('from').textContent = from ? from + '님이 보낸 선물' : '소중한 사람이 보낸 선물';
+$('title').textContent = to ? to + '님께 선물이 도착했어요' : '선물이 도착했어요';
+$('meta').textContent = months + '개월 구독권';
+if (msg) { const m = $('msg'); m.textContent = msg; m.hidden = false; }
+track('gift_link_viewed', { months, has_message: !!msg });
+
+const show = n => { ['s1', 's2', 's3', 's4'].forEach((id, i) => $(id).hidden = i !== n - 1); scrollTo(0, 0); };
+const claimKey = 'mom_gift_claimed_' + (gid || 'x');
+const claimed = () => { try { return localStorage.getItem(claimKey); } catch (e) { return null; } };
+const doneMsg = name => `${from ? from + '님이 보낸 ' : ''}${months}개월 구독권을 신청했어요. ${name}님이 고른 캡슐로 조제해서 입력하신 주소로 보내 드릴게요.`;
+if (claimed()) { $('doneText').textContent = '이 선물은 이미 신청하셨어요. 입력하신 주소로 보내 드릴게요.'; show(4); }
+
+const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
+const box = () => { const a = $('diagArea'); a.textContent = ''; return a; };
+let chosen = null;
+
+$('start').onclick = () => { track('gift_claim_started'); show(2); const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); };
+
+function renderIntro(again) {
+  const a = box();
+  a.append(dEl('div', 'kick', again ? '다시 진단해요' : '나에게 맞는 캡슐을 정해요'),
+    dEl('h2', '', again ? '지금 피부 상태를 다시 알려 주세요' : '피부 진단을 해 볼까요?'),
+    dEl('p', 't', '질문 6개, 약 30초예요. 답에 따라 내 피부에 맞는 캡슐 두 개를 골라 드려요.'));
+  const chips = dEl('div', 'dchips'); ['브라이트닝', '진정', '수분', '장벽·영양', '피지·모공', '탄력'].forEach(n => chips.append(dEl('span', '', n))); a.append(chips);
+  const btns = dEl('div', 'btns'); btns.append(dBtn('진단하기', 'btn-gold', () => { track('gift_claim_diagnosis_started', { again }); renderQuestion(0, {}, again); }));
+  if (again) btns.append(dBtn('취소', 'btn-line', () => { const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); }));
+  a.append(btns);
+}
+function renderQuestion(i, ans, again) {
+  const a = box(), qq = D.QS[i];
+  const top = dEl('div', 'dq-top'); top.append(dEl('span', '', (i + 1) + ' / ' + D.QS.length), dEl('span', '', D.CAPS[qq.key].name));
+  const bar = dEl('div', 'dq-bar'), fill = dEl('i'); fill.style.width = ((i + 1) / D.QS.length * 100) + '%'; bar.append(fill);
+  const opts = dEl('div', 'dq-opts'); opts.setAttribute('role', 'group');
+  qq.o.forEach((t, v) => {
+    const b = dEl('button', '', t); b.type = 'button'; b.setAttribute('aria-pressed', String(ans[qq.key] === v));
+    b.onclick = () => {
+      ans[qq.key] = v; opts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      setTimeout(() => {
+        if (i < D.QS.length - 1) return renderQuestion(i + 1, ans, again);
+        const d = { caps: D.pick(ans), ans, at: Date.now() }; D.save(d);
+        track('gift_claim_diagnosis_completed', { capsule_1: d.caps[0], capsule_2: d.caps[1], again });
+        renderResult(d, false);
+      }, 220);
+    };
+    opts.append(b);
+  });
+  const back = dEl('button', 'dq-back', i === 0 ? '처음으로' : '이전'); back.type = 'button';
+  back.onclick = () => i === 0 ? renderIntro(again) : renderQuestion(i - 1, ans, again);
+  a.append(top, bar, dEl('div', 'dq-q', qq.q), opts, back);
+}
+function renderResult(d, returning) {
+  const a = box(), [c1, c2] = d.caps, A = D.CAPS[c1], B = D.CAPS[c2];
+  const wrap = dEl('div', 'dg-res'), fig = dEl('div'); fig.innerHTML = D.bottle(c1, c2); // 고정된 이미지 경로만 사용
+  const info = dEl('div');
+  const when = returning && d.at ? new Date(d.at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' }) + '에 한 진단 결과' : '진단이 끝났어요';
+  info.append(dEl('div', 'kick', when), dEl('h2', '', A.name + ' + ' + B.name));
+  [A, B].forEach(c => {
+    const r = dEl('div', 'dg-cap'), pill = dEl('i'), sp = dEl('span'); pill.style.background = c.color;
+    sp.append(dEl('b', '', c.name), document.createTextNode(' · ' + c.desc)); r.append(pill, sp); info.append(r);
+  });
+  info.append(dEl('div', 'dg-note', D.note(d.caps)));
+  wrap.append(fig, info); a.append(wrap);
+  const btns = dEl('div', 'btns');
+  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => { chosen = d; track('gift_claim_formula_confirmed', { capsule_1: c1, capsule_2: c2, returning }); $('capKick').textContent = A.name + ' + ' + B.name + ' 캡슐로 조제해요'; show(3); $('af').rname.value = $('af').rname.value || to; }),
+    dBtn('재진단하기', 'btn-line', () => { track('gift_claim_rediagnosis_clicked'); renderIntro(true); }));
+  a.append(btns);
+}
+
+/* 배송지 → 신청 완료 */
+const af = $('af'), bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
+$('backDiag').onclick = () => { const d = chosen || D.load(); show(2); if (d) renderResult(d, true); else renderIntro(false); };
+af.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = [bad(af.rname, !af.rname.value.trim()), bad(af.rtel, af.rtel.value.replace(/\D/g, '').length < 10), bad(af.addr, !af.addr.value.trim())].every(Boolean);
+  const agreed = $('agree').checked; $('agreeErr').hidden = agreed;
+  if (!ok || !agreed) { track('gift_claim_validation_failed'); return; }
+  const d = chosen || D.load();
+  track('gift_claimed', { months, capsule_1: d && d.caps[0], capsule_2: d && d.caps[1] });
+  try { localStorage.setItem(claimKey, String(Date.now())); } catch (x) {}
+  $('doneText').textContent = doneMsg(af.rname.value.trim());
+  show(4);
+});
+</script>
+</body>
+</html>
