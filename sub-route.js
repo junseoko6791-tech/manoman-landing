@@ -26,6 +26,12 @@
   });
   /* 랜딩에서 피부 진단을 끝내면 결과를 저장해 둡니다 (구독 후 결과 화면에서 이어서 쓰기 위해).
      pick()·ans 는 랜딩 페이지의 진단 코드가 가진 값이에요. */
+  /* FAQ: 질문을 펼칠 때 기록 */
+  var faq = document.getElementById('faqList');
+  if (faq) faq.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d.open && d.tagName === 'DETAILS' && window.amplitude && window.amplitude.track) window.amplitude.track('faq_opened', { question: (d.querySelector('summary') || {}).textContent });
+  }, true);
   var qbox = document.getElementById('qbox');
   if (qbox && typeof pick === 'function' && typeof ans === 'object') {
     new MutationObserver(function () {
