@@ -536,6 +536,7 @@ footer .logo{font-size:26px}
 /* ===== 화면 높이에 맞춘 섹션 크기: 각 섹션이 스크롤 없이 한 화면(상단 메뉴 아래)에 다 보이게 (PC 폭) ===== */
 @media (min-width:861px){
   main > section[id]{--sp:clamp(22px,5svh,64px);padding-top:var(--sp);padding-bottom:var(--sp)}
+  main > section[id]{min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   #reviews{--lh:clamp(130px,25svh,380px)}
   #reviews .lib-top{margin:12px 0 16px}
   #reviews .lib-row>li{flex:0 0 max(210px,calc(var(--lh) * .8))}
