@@ -20,8 +20,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 [hidden]{display:none!important}
 
-/* 로고 화면에서 랜딩으로 넘어갈 때 두 화면이 부드럽게 겹쳐 바뀜 (지원하는 브라우저). 랜딩 쪽에도 같은 규칙이 있어요 */
-@view-transition{navigation:auto}
 /* 로고 로딩 화면 (끝나면 바로 랜딩으로 이동) */
 .splash{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;transition:opacity .4s ease}
 .splash.hide{opacity:0;pointer-events:none}
@@ -83,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
     if(done) return;
     done = true;
     clearTimeout(timer);
-    // 로고를 먼저 흐리게 지우면 어두운 잔상이 남은 채 랜딩이 뜨므로, 로고가 또렷한 채로 바로 넘어가고 화면 전환 효과가 겹쳐 바꿔 줌
+    // 로고를 흐리게 지우거나 두 화면을 겹쳐 보이면 로고 잔상이 남으므로, 로고가 또렷한 채로 바로 넘어감
     location.replace('landing.html' + location.search + location.hash);
   }
 
