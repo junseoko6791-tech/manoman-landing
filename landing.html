@@ -449,10 +449,13 @@ footer .logo{font-size:26px}
 [data-sian="6"] .capcard li{border:0;background:var(--soft);font-weight:400}
 /* 캡슐 7종: 사진을 키워 한 화면에 4장씩, 옆으로 넘기는 캐러셀 (좁은 화면은 더 적게) */
 #capsules .in{position:relative}
-.cap-arrows{position:absolute;right:0;top:6px;display:flex;gap:8px}
-.cap-arrows .lib-nav{transition:opacity .2s,background .2s}
-.cap-arrows .lib-nav:disabled{opacity:.3;cursor:default}
-.cap-arrows .lib-nav:disabled:hover{background:transparent}
+.cap-wrap{position:relative;padding:0 58px}
+.cap-wrap .lib-nav{position:absolute;top:var(--navtop,140px);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,30,.08);font-size:22px;line-height:1;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+.cap-wrap .cap-prev{left:0}
+.cap-wrap .cap-next{right:0}
+.cap-wrap .lib-nav:hover{background:var(--soft)}
+.cap-wrap .lib-nav:disabled{opacity:.3;cursor:default}
+.cap-wrap .lib-nav:disabled:hover{background:#fff}
 [data-sian="6"] .grid7{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:6px;cursor:grab;overscroll-behavior-x:contain}
 [data-sian="6"] .grid7::-webkit-scrollbar{display:none}
 [data-sian="6"] .grid7.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
@@ -462,7 +465,7 @@ footer .logo{font-size:26px}
 [data-sian="6"] .capcard p{font-size:14px;line-height:1.55}
 [data-sian="6"] .capcard li{font-size:12px;padding:3px 10px}
 @media (max-width:1100px){[data-sian="6"] .capcard{flex-basis:calc((100% - 14px) / 2.4)}}
-@media (max-width:620px){[data-sian="6"] .capcard{flex-basis:76%}.cap-arrows{display:none}}
+@media (max-width:620px){[data-sian="6"] .capcard{flex-basis:76%}.cap-wrap{padding:0}.cap-wrap .lib-nav{display:none}}
 /* 캡슐 7종 소개 문구는 한 줄로 (아주 좁은 화면에서만 줄바꿈) */
 #capsules .lead{max-width:none}
 @media (min-width:700px){#capsules .lead{white-space:nowrap}}
@@ -812,18 +815,22 @@ footer .logo{font-size:26px}
       <span class="eyebrow">Capsule line-up</span>
       <h2>캡슐 7종, 고민별로 골라 담아</h2>
       <p class="lead">캡슐 색만 보면 무슨 성분인지 알 수 있어. 두 개를 골라 한 병에 담으면 그날의 앰플이 돼.</p>
-      <div class="cap-arrows">
+      <div class="cap-wrap" id="capWrap">
         <button type="button" class="lib-nav cap-prev" aria-label="이전 캡슐">‹</button>
+        <div class="grid7" id="capgrid"></div>
         <button type="button" class="lib-nav cap-next" aria-label="다음 캡슐">›</button>
       </div>
-      <div class="grid7" id="capgrid"></div>
     </div>
     <script>
     /* 캡슐 목록: 화살표(2장씩) · 마우스로 끌기 · 터치 스와이프 */
     (function(){
       var g = document.getElementById('capgrid'), prev = document.querySelector('.cap-prev'), next = document.querySelector('.cap-next'); if (!g || !prev || !next) return;
       function step(){ var c = g.firstElementChild; return c ? (c.getBoundingClientRect().width + 14) * 2 : g.clientWidth / 2; }
-      function sync(){ prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2; }
+      var wrap = document.getElementById('capWrap');
+      function sync(){
+        prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2;
+        var im = g.querySelector('.capimg'); if (im && wrap) wrap.style.setProperty('--navtop', (im.offsetTop + im.offsetHeight / 2) + 'px');   // 화살표를 사진 세로 가운데에
+      }
       prev.onclick = function(){ g.scrollBy({ left: -step() }); };
       next.onclick = function(){ g.scrollBy({ left: step() }); };
       g.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
