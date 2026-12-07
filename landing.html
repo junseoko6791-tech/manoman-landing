@@ -506,9 +506,12 @@ footer .logo{font-size:26px}
 .lib-card>button.open:hover>*{transform:scale(1.035)}
 .lib-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);color:var(--ink);font-size:11.5px;font-weight:500;border-radius:99px;padding:3px 10px;pointer-events:none}
 .lib-cap{display:block;margin:14px 2px 2px;font-size:16px;font-weight:600;letter-spacing:-.03em}
-/* ===== 후기(Reviews) 카드 ===== */
-.vc-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
-.vc{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:12px;padding:24px 22px 20px}
+/* ===== 후기(Reviews) 카드: 한 줄, 4장씩 보이는 캐러셀 ===== */
+.vc-wrap{position:relative;padding:0 58px;margin-top:30px}
+.vc-grid{list-style:none;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;cursor:grab;overscroll-behavior-x:contain}
+.vc-grid::-webkit-scrollbar{display:none}
+.vc-grid.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.vc{flex:0 0 calc((100% - 42px) / 4);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:12px;padding:24px 22px 20px}
 .vc-top{display:flex;justify-content:space-between;align-items:center}
 .vc-stars{color:#4F4A44;letter-spacing:.06em;font-size:15px}
 .vc-stars i{font-style:normal;color:#D6D0C7}
@@ -517,8 +520,37 @@ footer .logo{font-size:26px}
 .vc p{font-size:14.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
 .vc-foot{margin-top:auto;padding-top:10px;display:grid;gap:8px;justify-items:start}
 .vc-meta{font-size:12px;color:var(--muted)}
-@media (max-width:1180px){.vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.vc-grid{grid-template-columns:1fr}}
+.vc-wrap .lib-nav,.cap-wrap .lib-nav{position:absolute;top:var(--navtop,50%);transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 10px rgba(60,45,30,.08);font-size:22px;line-height:1;display:grid;place-items:center;padding:0 0 3px;transition:opacity .2s,background .2s}
+.vc-wrap .lib-nav:hover{background:var(--soft)}
+.vc-wrap .lib-nav:disabled{opacity:.3;cursor:default}
+.vc-wrap .lib-nav:disabled:hover{background:#fff}
+.vc-wrap .prev{left:0}.vc-wrap .next{right:0}
+@media (max-width:1100px){.vc{flex-basis:calc((100% - 14px) / 2.2)}}
+@media (max-width:620px){.vc-wrap{padding:0}.vc-wrap .lib-nav{display:none}.vc{flex-basis:80%}}
+/* ===== 화면 높이에 맞춘 섹션 크기: 각 섹션이 스크롤 없이 한 화면(상단 메뉴 아래)에 다 보이게 (PC 폭) ===== */
+@media (min-width:861px){
+  main > section[id]{--sp:clamp(22px,5svh,64px);padding-top:var(--sp);padding-bottom:var(--sp)}
+  #reviews{--lh:clamp(130px,25svh,380px)}
+  #reviews .lib-top{margin:12px 0 16px}
+  #reviews .lib-row>li{flex:0 0 max(210px,calc(var(--lh) * .8))}
+  #reviews .lib-card{aspect-ratio:auto;height:max(var(--lh),150px)}
+  #reviews .lib-cap{margin-top:10px;font-size:15px}
+  #reviews .lib-note{margin-top:2px}
+  #why .wy-scr{height:min(640px,calc(100svh - 68px - 2 * var(--sp) - 44px))}
+  #why .wy-grid{gap:48px}
+  #why .wy-list{gap:8px;margin-bottom:18px}
+  #why .wy-list li{padding:8px 14px;font-size:14.5px;line-height:1.5}
+  #why h2{font-size:clamp(26px,4.2svh,38px);margin-bottom:8px}
+  #why .wy-list li{row-gap:1px;padding:6px 14px}
+  #why .wy-list li span{font-size:13.5px;line-height:1.45}
+  #why .wy-act{margin-top:0}
+  #why .lead{font-size:15px;line-height:1.6;margin-bottom:12px}
+  #how .step .howimg{aspect-ratio:auto;height:clamp(120px,24svh,260px)}
+  .qbox{min-height:min(520px,64svh)}
+  [data-sian] .res svg.bottle{height:min(340px,36svh)}
+  [data-sian="6"] .capcard .capimg{aspect-ratio:auto;height:clamp(150px,30svh,360px)}
+  [data-sian] .combo svg.bottle{height:clamp(140px,24svh,250px)}
+}
 /* ===== FAQ: 제목 위, 질문 아래 · 한 화면에 5개씩 · BEST 3 강조 ===== */
 #faq{scroll-margin-top:68px;padding:36px 0 40px}
 .faq-in{display:block}
@@ -821,32 +853,6 @@ footer .logo{font-size:26px}
         <button type="button" class="lib-nav cap-next" aria-label="다음 캡슐">›</button>
       </div>
     </div>
-    <script>
-    /* 캡슐 목록: 화살표(2장씩) · 마우스로 끌기 · 터치 스와이프 */
-    (function(){
-      var g = document.getElementById('capgrid'), prev = document.querySelector('.cap-prev'), next = document.querySelector('.cap-next'); if (!g || !prev || !next) return;
-      function step(){ var c = g.firstElementChild; return c ? (c.getBoundingClientRect().width + 14) * 2 : g.clientWidth / 2; }
-      var wrap = document.getElementById('capWrap');
-      function sync(){
-        prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2;
-        var im = g.querySelector('.capimg'); if (im && wrap) wrap.style.setProperty('--navtop', (im.offsetTop + im.offsetHeight / 2) + 'px');   // 화살표를 사진 세로 가운데에
-      }
-      prev.onclick = function(){ g.scrollBy({ left: -step() }); };
-      next.onclick = function(){ g.scrollBy({ left: step() }); };
-      g.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
-      var down = false, sx = 0, sl = 0, moved = false;
-      g.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
-      window.addEventListener('pointermove', function(e){ if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; g.classList.add('dragging'); } if (moved) g.scrollLeft = sl - dx; });
-      window.addEventListener('pointerup', function(){
-        if (!down) return; down = false;
-        if (g.classList.contains('dragging')) {
-          g.classList.remove('dragging');
-          var w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 14 : 1;   // 가장 가까운 카드에 맞춤
-          g.scrollTo({ left: Math.round(g.scrollLeft / w) * w, behavior: 'smooth' });
-        }
-      });
-    })();
-    </script>
   </section>
 
   <section id="combos">
@@ -883,7 +889,9 @@ footer .logo{font-size:26px}
       <span class="eyebrow">Reviews <span class="ex">예시</span></span>
       <h2>써 본 사람들 이야기</h2>
       <p class="lead">직접 쓰는 사람, 그리고 선물해 준 사람들의 후기야.</p>
-      <ul class="vc-grid">
+      <div class="vc-wrap" id="vcWrap">
+        <button type="button" class="lib-nav prev" aria-label="이전 후기">‹</button>
+      <ul class="vc-grid" id="vcGrid">
         <li class="vc">
           <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">쓰는 사람</span></div>
           <h3>아침이 편해졌어요</h3>
@@ -933,6 +941,8 @@ footer .logo{font-size:26px}
           <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#3B9BE8"></i>진정 + 수분</span><span class="vc-meta">여성 · 20대 중반 · 선물 구독 2개월 · 예시</span></div>
         </li>
       </ul>
+        <button type="button" class="lib-nav next" aria-label="다음 후기">›</button>
+      </div>
       <p class="small">※ 시안용 예시 후기입니다. 실제 고객 후기가 아니며, 공개 전 실제 후기로 교체됩니다.</p>
     </div>
   </section>
@@ -1409,6 +1419,33 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     filled=[...row.children].map((li,i)=>li.hidden?-1:i).filter(i=>i>=0);
     row.scrollLeft=0;
   });
+})();
+</script>
+<script>
+/* 옆으로 넘기는 목록(캡슐 7종·후기): 화살표(2장씩) · 마우스 끌기 · 터치 스와이프 */
+(function(){
+  function carousel(wrapId, gridId, mediaSel){
+    var wrap = document.getElementById(wrapId), g = document.getElementById(gridId); if (!wrap || !g) return;
+    var prev = wrap.querySelector('.prev, .cap-prev'), next = wrap.querySelector('.next, .cap-next'); if (!prev || !next) return;
+    function w(){ var c = g.firstElementChild; return c ? c.getBoundingClientRect().width + 14 : 1; }
+    function sync(){
+      prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2;
+      var m = mediaSel && g.querySelector(mediaSel);
+      wrap.style.setProperty('--navtop', m ? (m.offsetTop + m.offsetHeight / 2) + 'px' : '50%');   // 화살표를 사진 세로 가운데에
+    }
+    prev.onclick = function(){ g.scrollBy({ left: -w() * 2 }); };
+    next.onclick = function(){ g.scrollBy({ left: w() * 2 }); };
+    g.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
+    var down = false, sx = 0, sl = 0, moved = false;
+    g.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
+    window.addEventListener('pointermove', function(e){ if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; g.classList.add('dragging'); } if (moved) g.scrollLeft = sl - dx; });
+    window.addEventListener('pointerup', function(){
+      if (!down) return; down = false;
+      if (g.classList.contains('dragging')) { g.classList.remove('dragging'); g.scrollTo({ left: Math.round(g.scrollLeft / w()) * w(), behavior: 'smooth' }); }   // 가장 가까운 카드에 맞춤
+    });
+  }
+  carousel('capWrap', 'capgrid', '.capimg');
+  carousel('vcWrap', 'vcGrid', null);
 })();
 </script>
 <script src="sub-route.js"></script>
