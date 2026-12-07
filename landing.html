@@ -403,6 +403,32 @@ footer .logo{font-size:26px}
 @media (max-width:620px){.stage{padding:52px 0}.stage .t1{top:2%;right:auto;left:0}.stage .t2{top:auto;bottom:2%;left:auto;right:0}}
 [data-sian="3"] .stage canvas.hero-spin{height:320px}
 @media (max-width:620px){.stage canvas.hero-spin{height:360px}}
+
+/* ===== 첫 화면 슬라이드 (구독 / 팝업스토어) ===== */
+.hero-slides{position:relative;display:grid}
+.hero-slides>.hs{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.hero-slides>.hs.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+[data-sian="6"] .hero .in.pop{background:url(popup-store/ps_key.jpg) 62% 50%/cover no-repeat}
+.pop-kicker{display:block;font-size:12px;letter-spacing:.22em;font-weight:500;color:#77716A;margin-bottom:18px}
+.pop-lockup{display:flex;align-items:flex-end;gap:14px;margin-bottom:22px}
+.pop-lockup i{font:italic 400 58px/0.9 Georgia,"Times New Roman",serif;color:#2F2C28;letter-spacing:-.01em}
+.pop-lockup img{height:30px;width:auto;margin-bottom:3px}
+.pop-when{margin-top:16px;font-size:13px;color:#77716A;letter-spacing:.02em}
+[data-sian="6"] .hero .in.pop h1{font-size:clamp(26px,3vw,40px)}
+.hs-ctl{position:absolute;right:34px;bottom:34px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;color:#4F4A44;letter-spacing:.06em}
+.hs-ctl button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#2F2C28;display:grid;place-items:center;cursor:pointer}
+.hs-ctl button:hover{background:rgba(47,44,40,.08)}
+.hs-ctl button:focus-visible{outline:2px solid #4F4A44;outline-offset:1px}
+.hs-count b{font-weight:600;color:#2F2C28}
+.hs-bar{position:absolute;left:18px;right:18px;bottom:0;height:2px;background:rgba(47,44,40,.12);border-radius:2px;overflow:hidden}
+.hs-bar i{display:block;height:100%;width:0;background:#4F4A44}
+@media (max-width:860px){
+  [data-sian="6"] .hero .in.pop{background-position:72% 0;background-size:auto 300px;background-color:#ece7de;padding-top:300px}
+  [data-sian="6"] .hero .in.pop>div:first-child{padding-top:26px}
+  .pop-lockup i{font-size:46px}.pop-lockup img{height:24px}
+  .hs-ctl{right:16px;bottom:auto;top:16px}
+}
+@media (prefers-reduced-motion:reduce){.hero-slides>.hs,.hero-slides>.hs.on{transition:none}}
 </style>
 <!-- Amplitude: 방문·클릭 분석 (웹용 API Key. Secret Key 는 넣지 않는다) -->
 <script src="https://cdn.amplitude.com/script/fe99366055dca6248dbec2785a7ab030.js"></script>
@@ -630,8 +656,9 @@ footer .logo{font-size:26px}
 <script>try{if(sessionStorage.getItem('popbar_x')==='1')document.getElementById('popbar').hidden=true;}catch(e){}</script>
 
 <main id="top">
-  <section class="hero">
-    <div class="in">
+  <section class="hero" aria-roledescription="carousel" aria-label="첫 화면 안내">
+    <div class="hero-slides" id="heroSlides">
+    <div class="in hs on" data-hs="0" aria-roledescription="slide" aria-label="1 / 2">
       <div>
         <span class="eyebrow">One-shot capsule ampoule</span>
         <h1>“고르기 귀찮지?<br><em>내가 해줄게.</em>”</h1>
@@ -648,6 +675,30 @@ footer .logo{font-size:26px}
       </div>
       <div class="stage" id="stage" aria-live="polite">
       </div>
+    </div>
+
+    <div class="in hs pop" data-hs="1" aria-roledescription="slide" aria-label="2 / 2" inert>
+      <div>
+        <span class="pop-kicker">POP-UP STORE · 성수</span>
+        <div class="pop-lockup" role="img" aria-label="Why MAN O MAN">
+          <i>Why</i><img src="popup-store/logo-ink.png" alt="">
+        </div>
+        <h1>“그의 피부,<br><em>같이 보러 올래요?</em>”</h1>
+        <p class="lead">남자친구와 함께 와서 피부 진단, 캡슐 조합, 터뜨리기까지.</p>
+        <div class="cta">
+          <a class="btn sub-btn" href="popup-store.html" data-hs-cta="popup_detail">팝업 둘러보기</a>
+          <a class="btn ghost" href="#popAlert" data-hs-cta="popup_alert" id="popAlert">오픈 알림 받기</a>
+        </div>
+        <p class="pop-when">일정과 장소는 곧 공개돼요</p>
+      </div>
+    </div>
+
+    <div class="hs-ctl" role="group" aria-label="슬라이드 이동">
+      <button type="button" class="hs-prev" aria-label="이전 슬라이드"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <span class="hs-count"><b id="hsNow">01</b> / 02</span>
+      <button type="button" class="hs-next" aria-label="다음 슬라이드"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <span class="hs-bar" aria-hidden="true"><i id="hsBar"></i></span>
+    </div>
     </div>
   </section>
 
@@ -1472,5 +1523,32 @@ document.getElementById('popbarX').onclick=function(){document.getElementById('p
 </script>
 <script src="sub-route.js"></script>
 <script src="login-modal.js"></script>
+
+<script>
+(function(){
+  var box=document.getElementById('heroSlides'); if(!box) return;
+  var sl=[].slice.call(box.querySelectorAll('.hs')), now=0, timer=null, stopped=false, T=7000, t0=0, raf=0;
+  var num=document.getElementById('hsNow'), bar=document.getElementById('hsBar');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function go(n){
+    now=(n+sl.length)%sl.length;
+    sl.forEach(function(el,i){ el.classList.toggle('on',i===now); if(i===now) el.removeAttribute('inert'); else el.setAttribute('inert',''); });
+    num.textContent='0'+(now+1);
+    try{ window.momTrack&&momTrack('hero_slide_view',{slide:now===0?'subscribe':'popup'}); }catch(e){}
+    restart();
+  }
+  function tick(ts){ if(!t0) t0=ts; var r=Math.min(1,(ts-t0)/T); bar.style.width=(r*100)+'%'; if(r>=1){ go(now+1); } else raf=requestAnimationFrame(tick); }
+  function restart(){ cancelAnimationFrame(raf); t0=0; bar.style.width='0'; if(!stopped&&!reduce) raf=requestAnimationFrame(tick); }
+  function stop(){ stopped=true; cancelAnimationFrame(raf); bar.style.width='0'; }
+  box.querySelector('.hs-prev').onclick=function(){ stop(); go(now-1); };
+  box.querySelector('.hs-next').onclick=function(){ stop(); go(now+1); };
+  box.addEventListener('mouseenter',function(){ if(!stopped){ cancelAnimationFrame(raf); } });
+  box.addEventListener('mouseleave',function(){ if(!stopped) restart(); });
+  box.addEventListener('focusin',stop);
+  var al=document.getElementById('popAlert');
+  if(al) al.addEventListener('click',function(e){ e.preventDefault(); alert('시안: 여기서 오픈 알림 신청 창이 열려요.'); });
+  go(0);
+})();
+</script>
 </body>
 </html>
