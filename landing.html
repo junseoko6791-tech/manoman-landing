@@ -1701,7 +1701,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 <script>
 (function(){
   var box=document.getElementById('heroSlides'); if(!box) return;
-  var sl=[].slice.call(box.querySelectorAll('.hs')), now=0, timer=null, stopped=false, T=7000, t0=0, raf=0;
+  var sl=[].slice.call(box.querySelectorAll('.hs')), now=0, timer=null, stopped=false, T=3000, t0=0, raf=0;
   var num=document.getElementById('hsNow'), bar=document.getElementById('hsBar');
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function go(n){
