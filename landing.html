@@ -79,6 +79,12 @@ footer .logo img{height:18px}
 .capcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;align-content:start;box-shadow:var(--shadow)}
 .capcard .pill{width:58px;height:26px;border-radius:999px;position:relative;box-shadow:inset 0 -4px 6px rgba(0,0,0,.18)}
 .capcard .pill::after{content:"";position:absolute;left:10px;top:5px;width:20px;height:6px;border-radius:99px;background:rgba(255,255,255,.55)}
+.capcard{position:relative}
+.capcard.mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.mine-badge{position:absolute;top:30px;left:30px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px}
+.cap-note{margin-top:14px;font-size:14px;color:var(--ink)}
+.cap-note[hidden]{display:none}
+.cap-note button{color:var(--muted);text-decoration:underline;font-size:13px;margin-left:6px}
 .capcard h3{font-size:19px;font-family:var(--display)}
 .capcard p{color:var(--muted);font-size:14px}
 .capcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
@@ -847,6 +853,7 @@ footer .logo{font-size:26px}
       <span class="eyebrow">Capsule line-up</span>
       <h2>캡슐 7종, 고민별로 골라 담아</h2>
       <p class="lead">캡슐 색만 보면 무슨 성분인지 알 수 있어. 두 개를 골라 한 병에 담으면 그날의 앰플이 돼.</p>
+      <p class="cap-note" id="capNote" hidden aria-live="polite"><span></span> <button type="button" id="capReset">원래 순서로</button></p>
       <div class="cap-wrap" id="capWrap">
         <button type="button" class="lib-nav cap-prev" aria-label="이전 캡슐">‹</button>
         <div class="grid7" id="capgrid"></div>
@@ -1090,13 +1097,29 @@ $("stage").insertAdjacentHTML("beforeend", '<canvas class="hero-spin" width="352
 });
 
 // ----- 캡슐 카드 -----
-$("capgrid").innerHTML = ORDER.map(k=>{ const c = CAPS[k]; return `
-  <article class="capcard">
+// mine: 진단 결과 캡슐 2개(있으면 맨 앞으로, "내 추천" 표시)
+function renderCaps(mine){
+  const order = mine ? [...mine, ...ORDER.filter(k=>!mine.includes(k))] : ORDER;
+  const g = $("capgrid");
+  g.innerHTML = order.map(k=>{ const c = CAPS[k], i = mine ? mine.indexOf(k) : -1; return `
+  <article class="capcard${i>=0?" mine":""}">
+    ${i>=0?`<span class="mine-badge">내 추천 ${i+1}</span>`:""}
     <img class="capimg" src="img/cap_${k}.jpg" alt="${c.name} 캡슐" width="600" height="720" loading="lazy">
     <h3>${c.name}</h3>
     <p>${c.desc}</p>
     <ul>${c.ing.map(x=>`<li>${x}</li>`).join("")}</ul>
   </article>`; }).join("");
+  g.scrollLeft = 0;
+  const note = $("capNote");
+  if(note){
+    note.hidden = !mine;
+    if(mine) note.querySelector("span").textContent = `진단 결과에 맞춰 ${CAPS[mine[0]].name}, ${CAPS[mine[1]].name} 캡슐을 맨 앞으로 옮겼어.`;
+  }
+}
+renderCaps();
+$("capReset").onclick = ()=> renderCaps();
+// 이전에 진단한 결과가 저장돼 있으면(mom_diag) 처음부터 그 순서로 보여줌 (읽기만 함)
+try{ const d = JSON.parse(localStorage.getItem("mom_diag")); if(d && d.caps && d.caps.length===2 && CAPS[d.caps[0]] && CAPS[d.caps[1]]) renderCaps(d.caps); }catch(e){}
 
 // ----- 추천 조합 -----
 const BEST = [
@@ -1294,7 +1317,8 @@ function showRes(){
     </div>
     <div class="qnav"><button class="btn line" type="button" id="qre">다시 하기</button><a class="btn" href="signup.html">이 조합으로 시작</a></div>`;
   $("sidefig").innerHTML = faceMap(a,b); bindFM();
-  $("qre").onclick = ()=>{ for(const k in ans) delete ans[k]; qi = 0; renderQ(); };
+  renderCaps([a,b]);
+  $("qre").onclick = ()=>{ for(const k in ans) delete ans[k]; qi = 0; renderCaps(); renderQ(); };
 }
 renderQ();
 
