@@ -201,6 +201,27 @@ footer .logo{font-size:26px}
 .mx .in{min-width:0}
 .mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
 .mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
+.mt-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(16px,3.4svh,34px)}
+.mt-steps{list-style:none;position:relative;display:grid;gap:clamp(10px,2.4svh,22px)}
+.mt-steps::before{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;background:linear-gradient(#C9AE76,#E1DCD5)}
+.mt-steps li{position:relative;display:flex;gap:18px;align-items:flex-start}
+.mt-steps li>i{flex:none;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:15px;color:#7A5C1E;background:#FBF7EE;border:1.5px solid #C9AE76;box-shadow:0 0 0 5px var(--bg)}
+.mt-steps small{display:block;font-size:11.5px;letter-spacing:.16em;color:#8A6A24;font-weight:700}
+.mt-steps h3{font-size:clamp(17px,2.6svh,20px);margin:3px 0 3px}
+.mt-steps p{font-size:14px;color:var(--muted);line-height:1.55}
+.mt-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.2svh,30px) clamp(18px,2.4vw,32px) clamp(14px,2.4svh,22px)}
+.mt-panel h3{font-size:14px;letter-spacing:.06em;color:var(--muted);font-weight:600;text-align:center}
+.mt-panel .certs{grid-template-columns:repeat(6,1fr);gap:clamp(6px,1.4svh,14px) 10px;margin-top:clamp(12px,2.4svh,22px)}
+.mt-panel .certs li{grid-column:span 2}
+.mt-panel .certs li:nth-child(4){grid-column:2 / span 2}
+.mt-panel .certs li:nth-child(5){grid-column:4 / span 2}
+.mt-panel .cert{border:0;background:transparent;box-shadow:none;padding:6px 0;gap:clamp(4px,1svh,10px);border-radius:12px}
+.mt-panel .cert:hover{background:#FBF7EE;box-shadow:none}
+.mt-panel .cbadge{width:clamp(80px,min(9.6vw,15svh),132px)}
+.mt-panel .cmeta strong{font-size:clamp(13px,1.05vw,15px)}
+.mt-panel .cmeta span{display:none}
+.mt-note{text-align:center;font-size:12.5px;color:var(--muted);margin-top:clamp(8px,1.6svh,14px)}
+@media (max-width:860px){.mt-grid{grid-template-columns:1fr;gap:28px}.mt-panel .certs{grid-template-columns:repeat(2,1fr)}.mt-panel .certs li,.mt-panel .certs li:nth-child(4),.mt-panel .certs li:nth-child(5){grid-column:auto}}
 .certs{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(18px,4svh,36px)}
 .cert{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8svh,16px);width:100%;height:100%;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3svh,30px) 16px clamp(16px,2.8svh,28px);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cert:hover{border-color:#C9AE76;box-shadow:0 14px 34px rgba(60,45,30,.12);transform:translateY(-3px)}
@@ -950,28 +971,23 @@ footer .logo{font-size:26px}
   <!-- ===== 제조 과정 (예시: 공개 전 실제 인증서·공정으로 교체) ===== -->
   <section class="mx" id="made">
     <div class="in">
-      <span class="eyebrow">HOW IT'S MADE</span>
-      <h2>주문을 받은 뒤에 만들어요</h2>
-      <p class="lead">진단부터 문 앞까지 7일. 병에 제조일을 적어서 보내 드려요.</p>
-      <ol class="md-steps">
-        <li><small>STEP 1</small><h3>30초 진단</h3><p>피부·계절·면도 습관</p></li>
-        <li><small>STEP 2</small><h3>포뮬러 배합</h3><p>13가지 중 하나로</p></li>
-        <li><small>STEP 3</small><h3>품질 검사</h3><p>배치마다 미생물 검사</p></li>
-        <li><small>STEP 4</small><h3>7일 안에 발송</h3><p>제조일 라벨 부착</p></li>
-      </ol>
-      <ul class="mx-pills" aria-label="제조 정보">
-        <li>제조일자 표기</li><li>소량 생산</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="mx" id="trust">
-    <div class="in">
-      <span class="eyebrow">CERTIFIED</span>
-      <h2>인증과 특허로 확인된 품질</h2>
-      <p class="lead">제조부터 피부 안전성까지, 믿고 쓸 수 있도록 하나씩 확인했어요. 마크를 누르면 설명을 볼 수 있어요.</p>
-      <ul class="certs" id="certList" aria-label="인증과 특허"></ul>
-      <dialog class="cert-dlg" id="certDlg" aria-label="인증서 크게 보기"><button type="button" class="cert-x" id="certX" aria-label="닫기">&times;</button><div id="certBig"></div></dialog>
+      <span class="eyebrow">HOW IT'S MADE · CERTIFIED</span>
+      <h2>주문받고 만들고, 하나씩 확인해요</h2>
+      <p class="lead">진단부터 문 앞까지 7일. 만드는 과정마다 지킨 기준을 함께 보여 드려요.</p>
+      <div class="mt-grid">
+        <ol class="mt-steps">
+          <li><i>1</i><div><small>STEP 1</small><h3>30초 진단</h3><p>피부·계절·면도 습관으로 내 캡슐을 정해요</p></div></li>
+          <li><i>2</i><div><small>STEP 2</small><h3>포뮬러 배합</h3><p>13가지 중 하나로, 주문을 받은 뒤에 만들어요</p></div></li>
+          <li><i>3</i><div><small>STEP 3</small><h3>품질 검사</h3><p>배치마다 미생물 검사를 해요</p></div></li>
+          <li><i>4</i><div><small>STEP 4</small><h3>7일 안에 발송</h3><p>병에 제조일 라벨을 붙여 보내요</p></div></li>
+        </ol>
+        <div class="mt-panel">
+          <h3>이렇게 확인했어요</h3>
+          <ul class="certs" id="certList" aria-label="인증과 특허"></ul>
+          <p class="mt-note">마크를 누르면 설명을 볼 수 있어요</p>
+        </div>
+      </div>
+      <dialog class="cert-dlg" id="certDlg" aria-label="인증 자세히 보기"><button type="button" class="cert-x" id="certX" aria-label="닫기">&times;</button><div id="certBig"></div></dialog>
     </div>
   </section>
 
