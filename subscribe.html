@@ -77,7 +77,6 @@
           <div class="terms"><label><input type="checkbox" id="agree"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
           <div class="field" id="agreeErr" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
           <button class="btn btn-gold block" type="submit" id="pay" style="margin-top:12px"></button>
-          <p class="demo">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
         </div>
       </form>
 
@@ -87,7 +86,6 @@
         <div class="hint" id="note" style="font-size:12.5px;color:var(--dim)"></div>
         <div data-for="sub">
           <button class="btn btn-gold block" type="button" id="openPay">결제하기</button>
-          <p class="demo" style="margin-top:12px">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
         </div>
       </aside>
     </div>
@@ -124,7 +122,6 @@
       <div class="terms" style="margin-top:0"><label><input type="checkbox" id="agree2"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
       <div class="field" id="agree2Err" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
       <div class="row"><button type="button" class="btn btn-line" id="pmClose">닫기</button><button type="submit" class="btn btn-gold" id="pmPay"></button></div>
-      <p class="demo">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
     </form>
   </div>
 </div>
@@ -251,7 +248,7 @@ pf.addEventListener('submit', e => {
   if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
   const { plan, months, pct, total } = state(), method = pf.pay2.value;
   track('subscription_started', { plan, months, discount_pct: pct, amount: total, method, demo: true });
-  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 피부 진단으로 나에게 맞는 조제 방향을 확인해 보세요. (데모 화면 · 실제 결제는 되지 않아요)`, [['피부 진단 시작', 'landing.html#diagnosis', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 피부 진단으로 나에게 맞는 조제 방향을 확인해 보세요.`, [['피부 진단 시작', 'landing.html#diagnosis', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
 });
 
 /* 구독권 선물하기 */
@@ -265,7 +262,7 @@ f.addEventListener('submit', e => {
   const { plan, info, months, total } = state(), method = f.pay.value;
   const to = f.to.value.trim(), when = f.when.value === 'date' ? f.date.value + '에' : '곧';
   track('gift_payment_completed', { plan, months, amount: total, method, scheduled: f.when.value === 'date', demo: true });
-  done('🎁', '선물이 준비됐어요', `${to}님께 ${info.label} ${months}개월 구독권이 ${when} 전달돼요. (데모 화면 · 실제 결제·발송은 되지 않아요)`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+  done('🎁', '선물이 준비됐어요', `${to}님께 ${info.label} ${months}개월 구독권이 ${when} 전달돼요.`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
 });
 </script>
 </body>
