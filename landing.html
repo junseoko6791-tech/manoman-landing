@@ -511,21 +511,33 @@ footer .logo{font-size:26px}
 .vc-meta{font-size:12px;color:var(--muted)}
 @media (max-width:1180px){.vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.vc-grid{grid-template-columns:1fr}}
-/* ===== FAQ (랜딩 톤: 웜 그레이지, 열고 닫는 목록) ===== */
-#faq{scroll-margin-top:68px}
-.faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
-.faq-head{position:sticky;top:96px}
-.faq-head .lead{font-size:16px;max-width:360px}
-.faq-list{border-top:1px solid var(--line)}
+/* ===== FAQ: 제목 위, 질문 아래 · 한 화면에 5개씩 · BEST 3 강조 ===== */
+#faq{scroll-margin-top:68px;padding:36px 0 40px}
+.faq-in{display:block}
+.faq-head{margin-bottom:12px}
+.faq-head .eyebrow{margin-bottom:6px}
+.faq-head h2{margin-bottom:4px;font-size:clamp(26px,3vw,34px)}
+.faq-head .lead{font-size:15px;max-width:none}
+.faq-list{border-top:1px solid var(--line);min-height:calc(5 * 56px)}
 .faq-list details{border-bottom:1px solid var(--line)}
-.faq-list summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:22px 4px;cursor:pointer;font-size:17px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
+.faq-list summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 8px;cursor:pointer;font-size:16px;font-weight:600;letter-spacing:-.03em;color:var(--ink)}
 .faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--muted);transition:transform .2s,background .2s}
+.faq-list summary .qt{flex:1;min-width:0}
+.faq-list summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:18px;font-weight:400;color:var(--muted)}
 .faq-list details[open] summary::after{content:"\2212";background:var(--soft)}
 .faq-list summary:hover{color:#000}
 .faq-list summary:focus-visible{outline:2px solid #4F4A44;outline-offset:2px;border-radius:6px}
-.faq-list details p{padding:0 48px 24px 4px;font-size:15.5px;line-height:1.75;color:var(--muted);word-break:keep-all}
-@media (max-width:860px){.faq-in{grid-template-columns:1fr;gap:26px}.faq-head{position:static}.faq-list summary{font-size:16px;padding:18px 2px}.faq-list details p{padding:0 8px 20px 2px}}
+.faq-list details p{padding:0 52px 16px 8px;font-size:14.5px;line-height:1.6;color:var(--muted);word-break:keep-all}
+.faq-list details.best{background:rgba(236,232,226,.6);border-left:3px solid #4F4A44}
+.faq-list details.best summary{padding-left:14px}
+.faq-list details.best p{padding-left:14px}
+.best-tag{flex:none;font-size:11.5px;font-weight:700;letter-spacing:.05em;color:#fff;background:#4F4A44;border-radius:99px;padding:3px 11px}
+.faq-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
+.faq-pager button{min-width:34px;height:34px;padding:0 6px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600;color:var(--muted)}
+.faq-pager button[aria-current="page"]{background:#4F4A44;border-color:#4F4A44;color:#fff}
+.faq-pager button:disabled{opacity:.35;cursor:default}
+.faq-pager button:not(:disabled):not([aria-current]):hover{border-color:#4F4A44;color:var(--ink)}
+@media (max-width:620px){#faq{padding:44px 0 52px}.faq-list summary{font-size:15.5px;padding:14px 4px}.faq-list details p{padding:0 8px 18px 6px}.best-tag{font-size:10.5px;padding:2px 8px}}
 .lib-q{margin:6px 2px 10px;font-size:13.5px;line-height:1.6;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 .lib-who{display:block;margin:0 2px 10px;font-size:13px;color:var(--muted)}
 .lib-combo{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:12.5px}
@@ -797,23 +809,46 @@ footer .logo{font-size:26px}
   <section id="faq">
     <div class="in faq-in">
       <div class="faq-head">
-        <span class="eyebrow">FAQ</span>
+        <span class="eyebrow">FAQ · BEST 3</span>
         <h2>자주 묻는 질문</h2>
-        <p class="lead">궁금한 건 여기서 먼저 확인해 봐. 더 궁금하면 언제든 물어봐 줘.</p>
+        <p class="lead">가장 많이 궁금해하는 세 가지를 맨 위에 모았어요.</p>
       </div>
       <div class="faq-list" id="faqList">
-        <details><summary>캡슐 앰플이 뭐야? 어떻게 써?</summary><p>세럼 베이스가 든 병 위쪽에 성분 캡슐 두 개가 달려 있어. 캡슐을 눌러 터뜨리고, 흔들어 섞고, 목 부분을 비틀어 따서 덜어 바르면 끝이야. 터뜨린 다음엔 바로 쓰는 일회용이라 매번 새 앰플을 쓰는 거야.</p></details>
-        <details><summary>캡슐은 어떻게 골라? 아무거나 두 개 골라도 돼?</summary><p>피부 진단 질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 줘. 진단 없이 직접 골라도 되는데, 같이 쓰면 잘 안 맞는 조합은 진단이 알아서 피해서 추천해.</p></details>
-        <details><summary>피부 진단 결과는 병원 진단 같은 거야?</summary><p>아니야. 제품을 고를 때 참고하라고 만든 거라 의학적 진단은 아니야. 피부에 질환이 의심되는 증상이 있으면 피부과 전문의랑 먼저 상담해 줘.</p></details>
-        <details><summary>피부가 예민한데 써도 돼?</summary><p>무향·무알코올에, 피부와 비슷한 약산성(pH 5.0~5.8)으로 만들었어. 그래도 사람마다 달라서 처음엔 팔 안쪽에 조금 발라 보고 써 보는 걸 권해. 바르다가 따갑거나 붉어지면 바로 멈추고 씻어 내.</p></details>
-        <details><summary>가격은 얼마야?</summary><p>나를 위한 구독은 월 19,900원이야. 개월 수를 길게 선결제하면 3개월 5%, 6개월 10%, 12개월 15% 할인돼. 가격과 할인은 출시 전에 바뀔 수 있어.</p></details>
-        <details><summary>구독은 언제 결제하고 언제 와?</summary><p>1·3·6·12개월 중에 고르면 그 기간치를 한 번에 결제하고, 매월 1회 집으로 보내 줘. 정확한 배송 일정은 출시할 때 안내해 줄게.</p></details>
-        <details><summary>해지나 환불은 돼?</summary><p>중간에 해지하거나 환불받는 규정은 지금 정리하고 있어. 자세한 내용은 출시할 때 안내해 줄게.</p></details>
-        <details><summary>구독권 선물은 어떻게 해?</summary><p>구독/구독권에서 선물 탭을 열어 1·3·6·12개월권 중에 고르면 돼. 받는 분 이름과 번호를 적고, 직접 쓰거나 상황별 추천 메시지를 골라 카드를 만들어. 결제가 끝나면 문자, 카카오톡, 이메일, 링크로 바로 전할 수 있어.</p></details>
-        <details><summary>선물 받은 사람은 뭘 해야 해?</summary><p>결제는 필요 없어. 링크를 열어서 피부 진단을 하고, 배송지만 적으면 받을 수 있어. 보내는 사람이 주소를 몰라도 되니까 깜짝 선물하기 좋아.</p></details>
-        <details><summary>성분은 어디서 볼 수 있어?</summary><p>캡슐마다 어떤 성분이 들었는지 캡슐 7종 카드에 적어 뒀어. 전 성분과 함량 구간은 아래 성분 섹션에서 볼 수 있어.</p></details>
+        <details class="best"><summary><span class="best-tag">BEST 1</span><span class="qt">맨오맨은 어떤 서비스예요?</span></summary><p>맨오맨은 피부 진단으로 내 피부 타입을 정하고, 그 타입에 맞는 성분을 앰플에 담아 매달 보내 주는 남성 스킨케어 구독 서비스예요. 앰플 1개는 5ml이고 판테놀 5%, 세라마이드 NP, 히알루론산 2종이 들어 있어요. 한 달 19,900원에 무료배송이며, 첫 구독은 30% 할인돼요.</p></details>
+        <details class="best"><summary><span class="best-tag">BEST 2</span><span class="qt">구독은 해지할 수 있나요? 위약금이 있나요?</span></summary><p>구독은 위약금 없이 해지할 수 있어요. 해지 경로는 출시할 때 안내해 드리고, 재결제 전에 다음 달 구성이 어떻게 바뀌는지 먼저 알려 드려요. 맨오맨은 월 19,900원 구독이고 첫 구독은 30% 할인돼요.</p></details>
+        <details class="best"><summary><span class="best-tag">BEST 3</span><span class="qt">바른 뒤 붉어지거나 따가우면 어떻게 해요?</span></summary><p>바른 뒤 붉어짐이나 따가움이 나타나면 사용을 멈추고 물로 씻어 내세요. 증상이 계속되면 피부과 전문의와 상담하시고, 카카오톡 채널 @맨오맨으로 알려 주세요. 맨오맨은 진단으로 정한 피부 타입에 맞춰 성분을 구성하며, 앰플 1개는 5ml예요.</p></details>
+        <details><summary><span class="qt">캡슐은 어떻게 골라요? 아무거나 두 개 골라도 되나요?</span></summary><p>피부 진단 질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 드려요. 진단 없이 직접 골라도 되는데, 같이 쓰면 잘 맞지 않는 조합은 진단이 알아서 피해서 추천해요.</p></details>
+        <details><summary><span class="qt">캡슐 앰플은 어떻게 쓰나요?</span></summary><p>병 위쪽 캡슐 두 개를 눌러 터뜨리고, 흔들어 섞은 다음, 목 부분을 비틀어 따서 손바닥에 덜어 얼굴과 목에 펴 발라요. 터뜨린 다음엔 바로 쓰는 일회용이라 매번 새 앰플로 쓰는 거예요.</p></details>
+        <details><summary><span class="qt">피부 진단 결과는 병원 진단 같은 건가요?</span></summary><p>아니에요. 제품을 고를 때 참고하라고 만든 거라 의학적 진단은 아니에요. 질환이 의심되는 증상이 있으면 피부과 전문의와 먼저 상담해 주세요.</p></details>
+        <details><summary><span class="qt">가격은 얼마예요?</span></summary><p>나를 위한 구독은 월 19,900원이에요. 개월 수를 길게 선결제하면 3개월 5%, 6개월 10%, 12개월 15% 할인돼요. 가격과 할인은 출시 전에 바뀔 수 있어요.</p></details>
+        <details><summary><span class="qt">구독은 언제 결제하고 언제 오나요?</span></summary><p>1·3·6·12개월 중에 고르면 그 기간치를 한 번에 결제하고, 매월 1회 집으로 보내 드려요. 정확한 배송 일정은 출시할 때 안내해 드릴게요.</p></details>
+        <details><summary><span class="qt">구독권 선물은 어떻게 하나요?</span></summary><p>구독/구독권에서 선물 탭을 열어 1·3·6·12개월권 중에 고르면 돼요. 받는 분 이름과 번호를 적고, 직접 쓰거나 상황별 추천 메시지를 골라 카드를 만들어요. 결제가 끝나면 문자, 카카오톡, 이메일, 링크로 바로 전할 수 있어요.</p></details>
+        <details><summary><span class="qt">선물 받은 사람은 뭘 해야 하나요?</span></summary><p>결제는 필요 없어요. 링크를 열어서 피부 진단을 하고, 배송지만 적으면 받을 수 있어요. 보내는 사람이 주소를 몰라도 되니까 깜짝 선물하기 좋아요.</p></details>
       </div>
+      <nav class="faq-pager" id="faqPager" aria-label="FAQ 페이지"></nav>
     </div>
+    <script>
+    /* FAQ: 질문 5개씩 보여 주고, 하나만 펼쳐지게 */
+    (function(){
+      var list = document.getElementById('faqList'), pager = document.getElementById('faqPager'); if (!list || !pager) return;
+      var items = Array.prototype.slice.call(list.querySelectorAll('details')), PER = 5, pages = Math.ceil(items.length / PER), page = 1;
+      function render(){
+        items.forEach(function (d, i) { var on = Math.floor(i / PER) + 1 === page; d.hidden = !on; if (!on) d.open = false; });
+        pager.textContent = '';
+        function btn(label, aria, fn, disabled, cur){
+          var b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.setAttribute('aria-label', aria);
+          if (cur) b.setAttribute('aria-current', 'page'); b.disabled = !!disabled; b.onclick = fn; pager.appendChild(b); return b;
+        }
+        btn('\u2039', '이전 페이지', function () { page--; render(); }, page === 1);
+        for (var n = 1; n <= pages; n++) (function (n) { btn(String(n), n + '쪽', function () { page = n; render(); }, false, n === page); })(n);
+        btn('\u203A', '다음 페이지', function () { page++; render(); }, page === pages);
+      }
+      list.addEventListener('toggle', function (e) {
+        if (e.target.open) items.forEach(function (d) { if (d !== e.target) d.open = false; });
+      }, true);
+      render();
+    })();
+    </script>
   </section>
 
   <!-- ===== 사용자 후기 (예시: 공개 전 실제 후기로 교체) ===== -->
