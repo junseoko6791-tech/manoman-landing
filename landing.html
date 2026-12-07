@@ -456,7 +456,7 @@ footer .logo{font-size:26px}
 .hero .in.cp{position:relative}
 @media (min-width:861px){.cp-art{position:absolute;right:clamp(40px,7vw,120px);top:50%;transform:translateY(-50%);width:min(30%,380px);display:grid;place-items:center}}
 @media (max-width:860px){.cp-art{display:grid;place-items:center;padding:28px 0 8px}}
-.cp-ticket{position:relative;width:min(100%,360px);box-sizing:border-box;text-align:center;background:linear-gradient(180deg,#FFFEFB,#FAF5EA);border:1px solid #E1D5BA;border-radius:22px;padding:clamp(22px,4svh,36px) 28px clamp(18px,3svh,26px);box-shadow:0 22px 50px rgba(80,60,30,.16),0 2px 0 rgba(255,255,255,.8) inset;transform:rotate(-2.5deg)}
+.cp-ticket{position:relative;width:min(100%,360px);box-sizing:border-box;text-align:center;background:linear-gradient(180deg,#FFFEFB,#FAF5EA);border:1px solid #E1D5BA;border-radius:22px;padding:clamp(22px,4svh,36px) 28px clamp(18px,3svh,26px);box-shadow:0 22px 50px rgba(80,60,30,.16),0 2px 0 rgba(255,255,255,.8) inset}
 .cp-ticket::before,.cp-ticket::after{content:"";position:absolute;top:var(--perf,68%);width:26px;height:26px;border-radius:50%;background:#E6DED2;transform:translateY(-50%);box-shadow:inset 0 1px 3px rgba(80,60,30,.18)}
 .cp-ticket::before{left:-14px}.cp-ticket::after{right:-14px}
 .cp-k{display:block;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#8A6A24}
@@ -467,7 +467,7 @@ footer .logo{font-size:26px}
 .cp-d{display:block;font-size:15px;font-weight:700;color:#4F4A44}
 .cp-perf{display:block;height:0;border-top:2px dashed #D6C8A6;margin:clamp(14px,2.8svh,24px) -4px clamp(10px,2svh,16px)}
 .cp-f{display:block;font:500 11.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#9A9288}
-@media (max-width:860px){.cp-ticket{transform:none;width:min(100%,320px)}}
+@media (max-width:860px){.cp-ticket{width:min(100%,320px)}}
 /* 크리스마스 분위기: 눈, 포인세티아 레드·소나무 그린, 리본 */
 [data-sian="6"] .hero .in.cp{background:radial-gradient(900px 520px at 88% 30%,rgba(120,150,120,.22),transparent 62%),radial-gradient(700px 480px at 6% 96%,rgba(183,52,46,.12),transparent 60%),linear-gradient(135deg,#EFE9DE,#E4DACB 55%,#DCE0D2)}
 .cp-snow{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0}
@@ -490,6 +490,12 @@ footer .logo{font-size:26px}
 .cp-d{color:#2F5D46}
 .cp-f{color:#B08A2E;letter-spacing:.2em}
 .cp-ticket::marker{content:""}
+.cp-ticket{z-index:1}
+.cp-deco{position:absolute;z-index:0;height:auto;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(60,40,20,.18))}
+.cp-tree{right:-52px;bottom:-30px;width:clamp(78px,8vw,116px)}
+.cp-santa{left:-44px;bottom:-34px;width:clamp(70px,7vw,100px)}
+.cp-deer{right:14px;top:-66px;width:clamp(66px,6.4vw,92px)}
+@media (max-width:860px){.cp-tree{right:-12px}.cp-santa{left:-12px}}
 .hs-ctl{position:absolute;right:34px;bottom:34px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;color:#4F4A44;letter-spacing:.06em}
 .hs-ctl button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#2F2C28;display:grid;place-items:center;cursor:pointer}
 .hs-ctl button:hover{background:rgba(47,44,40,.08)}
@@ -779,6 +785,9 @@ footer .logo{font-size:26px}
         <p class="pop-when">쿠폰은 첫 구독 결제 시 자동으로 적용돼요</p>
       </div>
       <div class="cp-art" aria-hidden="true">
+        <svg class="cp-deco cp-tree" viewBox="0 0 100 130"><polygon points="50,2 54,12 65,12 56,19 60,30 50,23 40,30 44,19 35,12 46,12" fill="#E2B84A"/><path d="M50 14 74 50H26Z" fill="#2F6B4F"/><path d="M50 34 82 80H18Z" fill="#2A5F46"/><path d="M50 58 90 110H10Z" fill="#245340"/><rect x="44" y="110" width="12" height="14" rx="2" fill="#7A5230"/><circle cx="50" cy="42" r="2.6" fill="#C23A33"/><circle cx="40" cy="64" r="3" fill="#C23A33"/><circle cx="60" cy="76" r="3" fill="#E2B84A"/><circle cx="34" cy="96" r="3.2" fill="#E2B84A"/><circle cx="66" cy="98" r="3.2" fill="#C23A33"/></svg>
+        <svg class="cp-deco cp-santa" viewBox="0 0 100 110"><path d="M12 110C12 92 30 88 50 88s38 4 38 22Z" fill="#C23A33"/><circle cx="50" cy="64" r="22" fill="#F3C9A5"/><path d="M26 62C24 104 76 104 74 62 66 76 34 76 26 62Z" fill="#fff"/><ellipse cx="42" cy="73" rx="9" ry="5" fill="#fff"/><ellipse cx="58" cy="73" rx="9" ry="5" fill="#fff"/><circle cx="50" cy="68" r="3.6" fill="#E8A78B"/><circle cx="42" cy="60" r="2" fill="#2F2C28"/><circle cx="58" cy="60" r="2" fill="#2F2C28"/><path d="M17 46C17 14 54 2 80 20c-8 3-12 12-8 26Z" fill="#C23A33"/><rect x="13" y="40" width="74" height="14" rx="7" fill="#fff"/><circle cx="82" cy="19" r="8" fill="#fff"/></svg>
+        <svg class="cp-deco cp-deer" viewBox="0 0 100 110"><g fill="none" stroke="#7A5230" stroke-width="5" stroke-linecap="round"><path d="M34 36 26 12M26 12 16 10M29 22 18 26M66 36 74 12M74 12 84 10M71 22 82 26"/></g><ellipse cx="22" cy="48" rx="9" ry="5" transform="rotate(-25 22 48)" fill="#A06A3F"/><ellipse cx="78" cy="48" rx="9" ry="5" transform="rotate(25 78 48)" fill="#A06A3F"/><path d="M24 54C24 34 76 34 76 54 76 86 62 100 50 100S24 86 24 54Z" fill="#B07645"/><ellipse cx="50" cy="82" rx="14" ry="11" fill="#E7C9A1"/><circle cx="40" cy="60" r="3" fill="#2F2C28"/><circle cx="60" cy="60" r="3" fill="#2F2C28"/><circle cx="41" cy="59" r="1" fill="#fff"/><circle cx="61" cy="59" r="1" fill="#fff"/><circle cx="50" cy="77" r="7" fill="#D9322D"/><circle cx="47.5" cy="74.5" r="2" fill="#fff" opacity=".6"/><path d="M44 89Q50 93 56 89" fill="none" stroke="#7A5230" stroke-width="2" stroke-linecap="round"/></svg>
         <div class="cp-ticket">
           <svg class="cp-bow" viewBox="0 0 120 70" width="104" height="60"><path d="M60 40C42 12 12 8 10 26c-2 16 30 16 50 14Z" fill="#B7342E"/><path d="M60 40C78 12 108 8 110 26c2 16-30 16-50 14Z" fill="#B7342E"/><path d="M60 40C45 24 24 22 22 30c-1 8 22 9 38 10ZM60 40c15-16 36-18 38-10 1 8-22 9-38 10Z" fill="#8F2420"/><path d="M52 44 36 66l14-6 6 8 6-24Zm16 0 16 22-14-6-6 8-6-24Z" fill="#B7342E"/><circle cx="60" cy="40" r="9" fill="#D9453D"/></svg>
           <span class="cp-k">CHRISTMAS COUPON</span>
