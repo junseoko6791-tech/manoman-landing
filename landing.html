@@ -635,8 +635,6 @@ footer .logo{font-size:26px}
         </div>
       </div>
       <div class="stage" id="stage" aria-live="polite">
-        <span class="tag t1"><i id="tag1c"></i><span id="tag1"></span></span>
-        <span class="tag t2"><i id="tag2c"></i><span id="tag2"></span></span>
       </div>
     </div>
   </section>
@@ -1093,9 +1091,6 @@ $("stage").insertAdjacentHTML("beforeend", '<canvas class="hero-spin" width="352
     new Promise(ok => { im.onload = ok; im.src = src; })
   )).then(() => still ? draw(0) : requestAnimationFrame(loop));
 })();
-[["tag1","bright"],["tag2","hydra"]].forEach(([id,k])=>{ const c = CAPS[k];
-  $(id+"c").style.background = c.color; $(id).textContent = c.name + " · " + c.ing[0];
-});
 
 // ----- 캡슐 카드 -----
 // mine: 진단 결과 캡슐 2개(있으면 맨 앞으로, "내 추천" 표시)
