@@ -453,18 +453,21 @@ footer .logo{font-size:26px}
 .pop-lockup img{height:30px;width:auto;margin-bottom:3px}
 .pop-when{margin-top:16px;font-size:13px;color:#77716A;letter-spacing:.02em}
 [data-sian="6"] .hero .in.pop h1{font-size:clamp(26px,3vw,40px)}
-[data-sian="6"] .hero .in.cp{background:#0A0A0B;display:grid;place-items:center;padding:clamp(24px,5svh,56px) clamp(16px,4vw,48px)}
-.cp-card{position:relative;width:min(100%,730px);display:grid;grid-template-columns:1fr auto;grid-template-areas:"k k" "t t" "s s" "c g";gap:0 24px;align-items:end;box-sizing:border-box;background:#121214;border:1.5px solid #E9E9EC;border-radius:24px;padding:clamp(24px,4.4svh,40px) clamp(24px,3.4vw,40px);color:#fff}
-.cp-kick{grid-area:k;font:500 clamp(11px,.95vw,13px)/1 ui-monospace,"JetBrains Mono",Menlo,monospace;letter-spacing:.2em;color:#9C9CA4}
-.cp-title{grid-area:t;margin:clamp(10px,2svh,18px) 0 clamp(6px,1.2svh,10px);font:700 clamp(36px,4.6vw,58px)/1.1 Georgia,"Noto Serif KR","Times New Roman",serif;letter-spacing:-.02em;color:#fff}
-.cp-sub{grid-area:s;justify-self:start;font-weight:800;font-size:clamp(15px,1.3vw,18px);border-bottom:2px solid #fff;padding-bottom:2px;color:#fff;margin-bottom:clamp(14px,3svh,28px)}
-.cp-ticket{grid-area:c;justify-self:start;width:min(100%,290px);box-sizing:border-box;border:1.5px dashed #8E8E96;border-radius:16px;background:#232326;padding:clamp(16px,3svh,28px) clamp(18px,2vw,28px)}
-.cp-ticket small{display:block;font:500 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#9C9CA4;margin-bottom:10px}
-.cp-ticket strong{display:block;font:700 clamp(30px,3.2vw,44px)/1 Georgia,"Times New Roman",serif;letter-spacing:-.01em;color:#fff}
-.cp-go{grid-area:g;align-self:end;width:clamp(112px,11vw,148px);aspect-ratio:1;border-radius:50%;background:#E4E4EA;color:#111;display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:800;font-size:clamp(14px,1.15vw,17px);line-height:1.45;transition:transform .2s,background .2s}
-.cp-go:hover{background:#fff;transform:scale(1.05)}
-.cp-go:focus-visible{outline:3px solid #C9AE76;outline-offset:3px}
-@media (max-width:860px){[data-sian="6"] .hero .in.cp{padding:72px 16px 28px}.cp-card{grid-template-columns:1fr;grid-template-areas:"k" "t" "s" "c" "g";gap:0}.cp-go{justify-self:end;margin-top:-18px}}
+.hero .in.cp{position:relative}
+@media (min-width:861px){.cp-art{position:absolute;right:clamp(40px,7vw,120px);top:50%;transform:translateY(-50%);width:min(30%,380px);display:grid;place-items:center}}
+@media (max-width:860px){.cp-art{display:grid;place-items:center;padding:28px 0 8px}}
+.cp-ticket{position:relative;width:min(100%,360px);box-sizing:border-box;text-align:center;background:linear-gradient(180deg,#FFFEFB,#FAF5EA);border:1px solid #E1D5BA;border-radius:22px;padding:clamp(22px,4svh,36px) 28px clamp(18px,3svh,26px);box-shadow:0 22px 50px rgba(80,60,30,.16),0 2px 0 rgba(255,255,255,.8) inset;transform:rotate(-2.5deg)}
+.cp-ticket::before,.cp-ticket::after{content:"";position:absolute;top:var(--perf,68%);width:26px;height:26px;border-radius:50%;background:#E6DED2;transform:translateY(-50%);box-shadow:inset 0 1px 3px rgba(80,60,30,.18)}
+.cp-ticket::before{left:-14px}.cp-ticket::after{right:-14px}
+.cp-k{display:block;font:600 12px/1 ui-monospace,Menlo,monospace;letter-spacing:.24em;color:#8A6A24}
+.cp-big{display:flex;justify-content:center;align-items:flex-start;gap:4px;margin:clamp(10px,2.2svh,20px) 0 6px;color:#2F2C28;font-family:Georgia,"Noto Serif KR","Times New Roman",serif}
+.cp-big b{font-size:clamp(72px,10svh,104px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+.cp-big span{display:flex;flex-direction:column;align-items:flex-start;font-size:clamp(28px,4svh,40px);line-height:1;font-weight:700;margin-top:.3em}
+.cp-big small{font:600 clamp(12px,1.6svh,15px)/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:#8A6A24;margin-top:6px}
+.cp-d{display:block;font-size:15px;font-weight:700;color:#4F4A44}
+.cp-perf{display:block;height:0;border-top:2px dashed #D6C8A6;margin:clamp(14px,2.8svh,24px) -4px clamp(10px,2svh,16px)}
+.cp-f{display:block;font:500 11.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#9A9288}
+@media (max-width:860px){.cp-ticket{transform:none;width:min(100%,320px)}}
 .hs-ctl{position:absolute;right:34px;bottom:34px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;color:#4F4A44;letter-spacing:.06em}
 .hs-ctl button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#2F2C28;display:grid;place-items:center;cursor:pointer}
 .hs-ctl button:hover{background:rgba(47,44,40,.08)}
@@ -744,12 +747,23 @@ footer .logo{font-size:26px}
     </div>
 
     <div class="in hs cp" data-hs="2" aria-roledescription="slide" aria-label="3 / 3" inert>
-      <div class="cp-card">
-        <span class="cp-kick">FIRST SUBSCRIPTION EVENT</span>
-        <h2 class="cp-title">첫 달 30% 할인</h2>
-        <span class="cp-sub">선착순 쿠폰</span>
-        <div class="cp-ticket" aria-hidden="true"><small>EVENT</small><strong>COUPON</strong></div>
-        <a class="cp-go" href="signup.html" data-subscribe="coupon">쿠폰 받고<br>시작하기</a>
+      <div>
+        <span class="pop-kicker">FIRST SUBSCRIPTION EVENT</span>
+        <h1>“첫 달은<br><em>30% 할인해 줄게.</em>”</h1>
+        <p class="lead">선착순 쿠폰으로 맞춤 캡슐 앰플을 부담 없이 시작해 보세요.</p>
+        <div class="cta">
+          <a class="btn sub-btn" href="signup.html" data-subscribe="coupon">구독/구독권</a>
+        </div>
+        <p class="pop-when">쿠폰은 첫 구독 결제 시 자동으로 적용돼요</p>
+      </div>
+      <div class="cp-art" aria-hidden="true">
+        <div class="cp-ticket">
+          <span class="cp-k">EVENT COUPON</span>
+          <div class="cp-big"><b>30</b><span>%<small>OFF</small></span></div>
+          <span class="cp-d">첫 달 구독 · 선착순</span>
+          <i class="cp-perf"></i>
+          <span class="cp-f">FIRST SUBSCRIPTION</span>
+        </div>
       </div>
     </div>
 
