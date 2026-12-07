@@ -201,6 +201,31 @@ footer .logo{font-size:26px}
 .mx .in{min-width:0}
 .mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
 .mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
+.cert-h{font-size:14px;letter-spacing:.04em;margin:30px 0 12px;color:var(--muted);font-weight:600}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cert{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cert:hover{border-color:#C9AE76;box-shadow:0 6px 18px rgba(60,45,30,.08);transform:translateY(-2px)}
+.cert:focus-visible{outline:2px solid #4F4A44;outline-offset:2px}
+.cdoc{flex:none;position:relative;width:64px;height:86px;border-radius:3px;background:linear-gradient(#FBF7EE,#F3ECDC);border:1px solid #D9CCAE;box-shadow:0 2px 6px rgba(60,45,30,.12);overflow:hidden}
+.cdoc img{width:100%;height:100%;object-fit:cover;display:block}
+.cdoc i{position:absolute;left:9px;right:9px;height:2px;background:#D9CCAE;border-radius:2px}
+.cdoc i:nth-child(1){top:14px;right:22px;background:#B79A5B}
+.cdoc i:nth-child(2){top:24px}.cdoc i:nth-child(3){top:31px}.cdoc i:nth-child(4){top:38px;right:18px}
+.cdoc b{position:absolute;right:7px;bottom:7px;width:20px;height:20px;border-radius:50%;border:2px solid #C9AE76;background:radial-gradient(circle,#E3CC9A 35%,#F7EDD6 36%)}
+.cmeta{min-width:0}
+.cmeta small{display:block;font-size:11px;letter-spacing:.14em;color:#8A6A24;font-weight:700;margin-bottom:4px}
+.cmeta strong{display:block;font-size:15.5px;line-height:1.35;letter-spacing:-.02em}
+.cmeta span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
+.cert-dlg{border:0;border-radius:16px;padding:22px;max-width:min(92vw,520px);width:100%;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.cert-dlg::backdrop{background:rgba(47,44,40,.6);backdrop-filter:blur(3px)}
+.cert-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--muted)}
+.cert-x:hover{background:var(--soft)}
+.cbig{text-align:center}
+.cbig .cdoc{width:min(260px,70%);height:auto;aspect-ratio:3/4;margin:6px auto 16px}
+.cbig .cdoc i{height:3px}.cbig .cdoc i:nth-child(1){top:12%}.cbig .cdoc i:nth-child(2){top:20%}.cbig .cdoc i:nth-child(3){top:25%}.cbig .cdoc i:nth-child(4){top:30%}
+.cbig .cdoc b{width:15%;aspect-ratio:1;height:auto;right:9%;bottom:7%}
+.cbig h4{font-size:19px;margin-bottom:6px}.cbig p{font-size:14px;color:var(--muted);line-height:1.6}
+@media (max-width:860px){.certs{grid-template-columns:1fr}}
 .mx-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:26px}
 .mx-pills li{border:1px solid var(--pink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 
@@ -943,8 +968,11 @@ footer .logo{font-size:26px}
         <li><small>STEP 4</small><h3>7일 안에 발송</h3><p>제조일 라벨 부착</p></li>
       </ol>
       <ul class="mx-pills" aria-label="제조 정보">
-        <li>CGMP 인증 공장 제조</li><li>제조일자 표기</li><li>소량 생산</li>
+        <li>제조일자 표기</li><li>소량 생산</li>
       </ul>
+      <h3 class="cert-h">인증 · 특허</h3>
+      <ul class="certs" id="certList" aria-label="인증과 특허"></ul>
+      <dialog class="cert-dlg" id="certDlg" aria-label="인증서 크게 보기"><button type="button" class="cert-x" id="certX" aria-label="닫기">&times;</button><div id="certBig"></div></dialog>
     </div>
   </section>
 
@@ -1520,6 +1548,40 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 </script>
 <script>
 document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
+</script>
+<script>
+/* 인증 · 특허: 아래 목록만 고치면 돼요. img 에 인증서 이미지 경로를 넣으면 이미지로 보여 줘요. */
+(function () {
+  var CERTS = [
+    { tag: '특허', title: '특허 출원', no: '출원번호 00-0000-0000000', by: '특허청', img: '' },
+    { tag: '인증', title: 'CGMP 인증 제조', no: '인증번호 0000-0000', by: '식품의약품안전처', img: '' },
+    { tag: '시험', title: '성분 시험성적서', no: '성적서 번호 0000-0000', by: '공인 시험기관', img: '' }
+  ];
+  var list = document.getElementById('certList'), dlg = document.getElementById('certDlg'), big = document.getElementById('certBig'), x = document.getElementById('certX');
+  if (!list || !dlg) return;
+  function doc(c) {
+    var d = document.createElement('div'); d.className = 'cdoc';
+    if (c.img) { var im = document.createElement('img'); im.src = c.img; im.alt = c.title; d.appendChild(im); }
+    else for (var k = 0; k < 4; k++) d.appendChild(document.createElement('i')), k === 3 && d.appendChild(document.createElement('b'));
+    return d;
+  }
+  CERTS.forEach(function (c) {
+    var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'cert';
+    var m = document.createElement('div'); m.className = 'cmeta';
+    [['small', c.tag], ['strong', c.title], ['span', c.no + ' · ' + c.by]].forEach(function (p) { var e = document.createElement(p[0]); e.textContent = p[1]; m.appendChild(e); });
+    b.appendChild(doc(c)); b.appendChild(m);
+    b.onclick = function () {
+      big.textContent = ''; var w = document.createElement('div'); w.className = 'cbig';
+      var h = document.createElement('h4'); h.textContent = c.title; var p = document.createElement('p'); p.textContent = c.no + ' · ' + c.by;
+      w.appendChild(doc(c)); w.appendChild(h); w.appendChild(p); big.appendChild(w);
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+      if (window.amplitude && window.amplitude.track) window.amplitude.track('cert_opened', { cert: c.title });
+    };
+    li.appendChild(b); list.appendChild(li);
+  });
+  x.onclick = function () { dlg.close(); };
+  dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+})();
 </script>
 <script src="sub-route.js"></script>
 <script src="login-modal.js"></script>
