@@ -12,7 +12,6 @@
 .terms-list .pr em{display:block;color:#e5383b;font-style:normal;font-weight:700;font-size:13px}
 .terms-list .pr b{display:block;font-size:16px;color:var(--gold2)}
 .terms-list .pr small{display:block;color:var(--muted);font-size:12px}
-.plans label.fixed{cursor:default;border-color:var(--gold);background:var(--goldbg)}
 .order .off{color:#e5383b}
 .order .off b{color:#e5383b}
 .summary .btn{margin-top:18px}
@@ -57,9 +56,9 @@
         <!-- 나를 위한 구독: 플랜 = 구독 기간 -->
         <div class="sec" data-for="sub"><h3>플랜</h3><div class="plans terms-list" id="terms"></div></div>
 
-        <!-- 구독권 선물하기: 구독권 한 가지 -->
-        <div class="sec" data-for="gift"><h3>구독권</h3>
-          <div class="plans"><label class="fixed"><input type="radio" checked disabled><span><b>맨오브맨 구독권</b><small>받는 분이 피부 진단을 하고 맞춤 조제를 시작해요</small></span><span class="p" id="giftPrice"></span></label></div>
+        <!-- 구독권 선물하기: 1·3·6·12개월권 -->
+        <div class="sec" data-for="gift"><h3>구독권</h3><div class="plans terms-list" id="giftTerms"></div>
+          <div class="hint" style="margin-top:10px;font-size:12.5px;color:var(--dim)">받는 분이 피부 진단을 하고 맞춤 조제를 시작해요.</div>
         </div>
       </form>
 
@@ -114,7 +113,7 @@
     <h3 id="gmTitle">선물 정보</h3>
     <p class="sub">받는 분 정보와 마음을 전할 메시지를 적어 주세요.</p>
     <form id="gf" novalidate>
-      <div class="totalline"><span>구독권 결제 금액</span><b id="gmTotal"></b></div>
+      <div class="totalline"><span id="gmLabel">구독권 결제 금액</span><b id="gmTotal"></b></div>
       <div class="sec"><h4>받는 분 · 보내는 분</h4>
         <div class="field"><label>받는 분 이름</label><input type="text" name="to" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
         <div class="field"><label>받는 분 휴대폰 번호</label><input type="tel" name="gtel" placeholder="010-0000-0000"><div class="hint">선물 도착 문자(링크)가 이 번호로 가요.</div><div class="err">휴대폰 번호를 입력해 주세요.</div></div>
@@ -158,8 +157,8 @@ Auth.renderNav(document.getElementById('navr'));
 
 // 가격(원). 바꾸려면 이 값만 고치면 돼요.
 const SUB_MONTHLY = 19900;   // 나를 위한 구독 월 가격(정가)
-const GIFT_PRICE = 19900;    // 구독권 선물 가격
-// 구독 기간(플랜)별 할인율(%). 선결제 기준. (구독권 선물에는 적용하지 않음)
+const GIFT_MONTHLY = 19900;  // 구독권 월 가격(정가)
+// 구독 기간(플랜)·구독권 개월별 할인율(%). 선결제 기준. 나를 위한 구독과 선물 구독권에 같이 적용돼요.
 const TERM_DISCOUNT = { 1: 0, 3: 5, 6: 10, 12: 15 };
 // 메시지 카드: 상황별 추천 메시지 (100자 이내)
 const GIFT_MSGS = [
@@ -203,26 +202,24 @@ const $ = id => document.getElementById(id), f = $('f'), pf = $('pf'), gf = $('g
 const qs = new URLSearchParams(location.search);
 let tab = qs.get('tab') === 'gift' ? 'gift' : 'sub';
 
-$('giftPrice').textContent = won(GIFT_PRICE);
 pf.rname.value = me ? me.name : ''; pf.rtel.value = me && me.tel || ''; gf.from.value = me ? me.name : '';
 
 const row = (k, v, cls) => { const d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = k; b.textContent = v; d.append(s, b); if (cls) d.className = cls; return d; };
-const termVal = () => { const c = f.querySelector('input[name=term]:checked'); return c ? Number(c.value) : 1; };
+const termVal = name => { const c = f.querySelector(`input[name=${name}]:checked`); return c ? Number(c.value) : 1; };
 const state = () => {
-  if (tab === 'gift') return { months: 1, pct: 0, full: GIFT_PRICE, total: GIFT_PRICE };
-  const months = termVal(), pct = TERM_DISCOUNT[months] || 0;
-  return { months, pct, full: SUB_MONTHLY * months, total: priceFor(SUB_MONTHLY, months, pct) };
+  const monthly = tab === 'gift' ? GIFT_MONTHLY : SUB_MONTHLY, months = termVal(tab === 'gift' ? 'gterm' : 'term'), pct = TERM_DISCOUNT[months] || 0;
+  return { months, pct, full: monthly * months, total: priceFor(monthly, months, pct) };
 };
 // 플랜(구독 기간) 카드: 정가(취소선) 아래에 할인율(빨간 글씨), 그 아래에 할인 적용 금액
-function renderTerms() {
-  const box = $('terms'), cur = String(termVal());
+function renderTerms(boxId, name, monthly, label) {
+  const box = $(boxId), cur = String(termVal(name));
   box.textContent = '';
   Object.keys(TERM_DISCOUNT).forEach(m => {
-    const months = Number(m), pct = TERM_DISCOUNT[m], full = SUB_MONTHLY * months, now = priceFor(SUB_MONTHLY, months, pct);
+    const months = Number(m), pct = TERM_DISCOUNT[m], full = monthly * months, now = priceFor(monthly, months, pct);
     const l = document.createElement('label');
-    l.innerHTML = '<input type="radio" name="term"><span><b></b><small></small></span><span class="pr"></span>';
+    l.innerHTML = `<input type="radio" name="${name}"><span><b></b><small></small></span><span class="pr"></span>`;
     const i = l.querySelector('input'); i.value = m; i.checked = m === cur;
-    l.querySelector('b').textContent = months + '개월';
+    l.querySelector('b').textContent = months + '개월' + label;
     l.querySelector('small').textContent = '월 ' + won(Math.round(now / months / 10) * 10) + (months > 1 ? ' 꼴 · 선결제' : '');
     const pr = l.querySelector('.pr');
     if (pct) {
@@ -239,13 +236,15 @@ function renderTerms() {
   });
 }
 function refresh() {
-  if (!f.querySelector('input[name=term]')) renderTerms();
+  if (!f.querySelector('input[name=term]')) renderTerms('terms', 'term', SUB_MONTHLY, '');
+  if (!f.querySelector('input[name=gterm]')) renderTerms('giftTerms', 'gterm', GIFT_MONTHLY, '권');
   const { months, pct, full, total } = state();
   document.querySelectorAll('[data-for]').forEach(el => el.hidden = el.dataset.for !== tab);
   $('tabSub').setAttribute('aria-selected', String(tab === 'sub')); $('tabGift').setAttribute('aria-selected', String(tab === 'gift'));
   const o = $('order'); o.textContent = '';
   if (tab === 'gift') {
-    o.append(row('상품', '구독권'), row('수량', '1개'));
+    o.append(row('상품', months + '개월 구독권'), row('수량', '1개'));
+    if (pct) { o.append(row('정가', won(full)), row('기간 할인 ' + pct + '%', '-' + won(full - total), 'off')); }
     $('note').textContent = '받는 분 정보와 메시지 카드는 결제하기를 누르면 적을 수 있어요.';
   } else {
     o.append(row('플랜', months + '개월 (선결제)'), row('배송', '월 1회 · 총 ' + months + '회'));
@@ -319,10 +318,10 @@ msgBox.addEventListener('input', () => {
 });
 $('when').addEventListener('change', e => { $('dateBox').hidden = e.target.value !== 'date'; });
 const openGift = () => {
-  const { total } = state();
-  $('gmTotal').textContent = won(total); $('gmPay').textContent = won(total) + ' 결제';
+  const { months, total } = state();
+  $('gmLabel').textContent = months + '개월 구독권 · 결제 금액'; $('gmTotal').textContent = won(total); $('gmPay').textContent = won(total) + ' 결제';
   gf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree3').checked = false; $('agree3Err').hidden = true;
-  renderGiftMsgs(); gmodal.classList.add('open'); track('checkout_opened', { tab: 'gift', amount: total });
+  renderGiftMsgs(); gmodal.classList.add('open'); track('checkout_opened', { tab: 'gift', months, amount: total });
   setTimeout(() => gf.to.focus(), 50);
 };
 $('openGift').addEventListener('click', openGift);
@@ -334,9 +333,9 @@ gf.addEventListener('submit', e => {
   const ok = [bad(gf.to, !gf.to.value.trim()), bad(gf.gtel, !phone(gf.gtel.value)), bad(gf.from, !gf.from.value.trim()), gf.when.value === 'date' ? bad(gf.date, !dateOk) : true].every(Boolean);
   const agreed = $('agree3').checked; $('agree3Err').hidden = agreed;
   if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'gift' }); return; }
-  const { total } = state(), method = gf.pay3.value, to = gf.to.value.trim(), when = gf.when.value === 'date' ? gf.date.value + '에' : '곧';
-  track('gift_payment_completed', { amount: total, method, scheduled: gf.when.value === 'date', has_message: !!msgBox.value.trim(), preset_message: giftPick >= 0 });
-  done('🎁', '선물이 준비됐어요', `${to}님께 구독권이 ${when} 전달돼요.`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+  const { months, pct, total } = state(), method = gf.pay3.value, to = gf.to.value.trim(), when = gf.when.value === 'date' ? gf.date.value + '에' : '곧';
+  track('gift_payment_completed', { months, discount_pct: pct, amount: total, method, scheduled: gf.when.value === 'date', has_message: !!msgBox.value.trim(), preset_message: giftPick >= 0 });
+  done('🎁', '선물이 준비됐어요', `${to}님께 ${months}개월 구독권이 ${when} 전달돼요.`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
 });
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); });
