@@ -354,6 +354,9 @@ footer .logo{font-size:26px}
 @media (max-width:860px){.diag .in{gap:48px}.diag .side{padding-right:0}.side-fig .facewrap{border-radius:var(--r);border-right:1px solid var(--line)}.diag .in:has(.side-fig .facewrap) .qbox{border-radius:var(--r)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{position:static;transform:none;writing-mode:horizontal-tb;padding:6px 12px;border-radius:999px;border-left:1.5px solid var(--accent)}.side-fig .facewrap .fm-fold,.side-fig .facewrap.is-fold .fm-fold{width:auto;min-width:0;max-width:none;height:auto;padding:6px 12px}.side-fig .facewrap.is-fold{align-items:flex-end}}
 .side-fig .facewrap.is-fold .fm-head>div{display:none}
 .side-fig .facewrap.is-fold .fm-fold{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);padding:9px 16px;font-size:13px}
+/* 진단 시작 카드: 박스 안에서 위쪽에 몰리지 않게 세로 가운데로 */
+.qbox:has(.qstart){display:flex;align-items:center;justify-content:center}
+.qbox .qstart{width:100%;padding:0}
 /* 휴대폰: 얼굴 지도를 진단 결과 아래에 크게 */
 @media (max-width:860px){
 .diag .in{display:flex;flex-direction:column;align-items:stretch;gap:0}
