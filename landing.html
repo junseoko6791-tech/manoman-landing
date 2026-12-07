@@ -54,8 +54,6 @@ footer .logo img{height:18px}
 .hero .in{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{font-size:var(--h1);font-weight:var(--h1w);margin-bottom:20px}
 .hero h1 em{font-style:normal;color:var(--accent)}
-.cta-deal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:14px;font-size:13.5px;color:var(--muted)}
-.cta-deal b{font-size:12.5px;color:#fff;background:#B8462F;border-radius:99px;padding:4px 12px;letter-spacing:-.01em}
 .hero .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
 .hero .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:34px;color:var(--muted);font-size:13.5px}
 .hero .facts b{display:block;color:var(--ink);font-size:20px;font-family:var(--display)}
@@ -448,7 +446,8 @@ footer .logo{font-size:26px}
 [data-sian="6"] .hero .cta{margin-top:22px}
 [data-sian="6"] .hero .btn{min-height:48px;min-width:170px;font-size:15px}
 [data-sian="6"] .hero .btn.line,[data-sian="6"] .hero .btn.ghost{background:rgba(255,255,255,.65);border-color:transparent}
-[data-sian="6"] .sub-btn .ribbon,[data-sian="6"] .hero .facts,[data-sian="6"] .hero .eyebrow{display:none}
+[data-sian="6"] .sub-btn .ribbon{left:auto;right:-16px;top:-16px;transform:rotate(12deg);transform-origin:center;background:#B8462F;color:#fff;font-size:12.5px;font-weight:700;letter-spacing:-.01em;line-height:1;padding:7px 12px;border-radius:99px;box-shadow:0 3px 8px rgba(184,70,47,.35);pointer-events:none}
+[data-sian="6"] .hero .facts,[data-sian="6"] .hero .eyebrow{display:none}
 [data-sian="6"] .strip{border:0}
 [data-sian="6"] .strip div{border:0!important;text-align:center}
 /* 캡슐: 옆으로 넘기는 제품 카드 */
@@ -638,10 +637,9 @@ footer .logo{font-size:26px}
         <h1>“고르기 귀찮지?<br><em>내가 해줄게.</em>”</h1>
         <p class="lead">피부 타입에 맞춘 성분을 매달 집 앞까지,</p>
         <div class="cta">
-          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 30% 할인</span>구독/구독권</a>
+          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 할인</span>구독/구독권</a>
           <a class="btn ghost skin-btn" href="#diagnosis" data-skin="hero">내 피부타입 알아보기</a>
         </div>
-        <p class="cta-deal"><b>첫 구독 30% 할인</b><span>월 19,900원 · 무료배송</span></p>
         <div class="facts">
           <div><b>7종</b>성분 캡슐</div>
           <div><b>21가지</b>조합</div>
