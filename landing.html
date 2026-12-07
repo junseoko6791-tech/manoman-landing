@@ -7,6 +7,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Sans+KR:wght@300;400;500;700;900&family=Noto+Serif+KR:wght@500;700;900&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
+/* 첫 로고 화면(index.html)에서 넘어올 때 화면이 부드럽게 겹쳐 바뀜 (지원하는 브라우저) */
+@view-transition{navigation:auto}
+::view-transition-group(root){animation-duration:.7s}
 /* ===== 공통 토큰 (시안 1 · 누아르 기본값) ===== */
 :root{
   --bg:#08080a;--surface:#121215;--line:#26262b;--ink:#f2f2f4;--muted:#8d8d95;
