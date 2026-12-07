@@ -197,7 +197,8 @@ footer .logo{font-size:26px}
 @media (max-width:860px){[data-sian="5"] .hero .in{grid-template-columns:1fr}}
 
 /* ===== 추가 섹션: 성분 안전 / 제조 과정 / 사용자 후기 (모두 예시 데이터) ===== */
-.mx{--pink:#d9a5b6;border-top:1px solid var(--line);scroll-margin-top:68px}
+.mx{--pink:#d9a5b6;border-top:1px solid var(--line);scroll-margin-top:calc(68px + var(--pb,0px))}
+main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .mx .in{min-width:0}
 .mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
 .mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
@@ -525,7 +526,7 @@ footer .logo{font-size:26px}
 [data-sian="6"] .in{width:calc(100% - 40px);max-width:1360px}
 [data-sian="6"] h1,[data-sian="6"] h2,[data-sian="6"] h3{font-weight:600;letter-spacing:-.04em}
 [data-sian="6"] .eyebrow{font-family:var(--body);text-transform:none;letter-spacing:0;font-size:13px}
-.popbar{position:relative;background:#ECE8E2;color:#2F2C28;border-bottom:1px solid #E1DCD5;padding:10px 48px;text-align:center;font-size:13.5px}
+.popbar{position:sticky;top:68px;z-index:19;background:#ECE8E2;color:#2F2C28;border-bottom:1px solid #E1DCD5;padding:10px 48px;text-align:center;font-size:13.5px}
 .popbar[hidden]{display:none}
 .popbar p{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px}
 .popbar b{font-size:11px;letter-spacing:.14em;color:#fff;background:#4F4A44;border-radius:99px;padding:3px 10px}
@@ -653,7 +654,7 @@ footer .logo{font-size:26px}
 /* ===== 화면 높이에 맞춘 섹션 크기: 각 섹션이 스크롤 없이 한 화면(상단 메뉴 아래)에 다 보이게 (PC 폭) ===== */
 @media (min-width:861px){
   main > section[id]{--sp:clamp(22px,5svh,64px);padding-top:var(--sp);padding-bottom:var(--sp)}
-  main > section[id]{min-height:calc(100svh - 68px);display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
+  main > section[id]{min-height:calc(100svh - 68px - var(--pb,0px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   #reviews{--lh:clamp(130px,25svh,380px)}
   #reviews .lib-top{margin:12px 0 16px}
   #reviews .lib-row>li{flex:0 0 max(210px,calc(var(--lh) * .8))}
@@ -676,7 +677,7 @@ footer .logo{font-size:26px}
   [data-sian] .combo svg.bottle{height:clamp(140px,24svh,250px)}
 }
 /* ===== FAQ: 제목 위, 질문 아래 · 한 화면에 5개씩 · BEST 3 강조 ===== */
-#faq{scroll-margin-top:68px;padding:36px 0 40px}
+#faq{scroll-margin-top:calc(68px + var(--pb,0px));padding:36px 0 40px}
 .faq-in{display:block}
 .faq-head{margin-bottom:12px}
 .faq-head .eyebrow{margin-bottom:6px}
@@ -1636,7 +1637,13 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 })();
 </script>
 <script>
-document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
+(function(){
+  var bar=document.getElementById('popbar'), root=document.documentElement;
+  function sync(){ root.style.setProperty('--pb', bar.hidden ? '0px' : bar.offsetHeight+'px'); }
+  sync(); addEventListener('resize',sync); addEventListener('load',sync);
+  if(window.ResizeObserver) new ResizeObserver(sync).observe(bar);
+  document.getElementById('popbarX').onclick=function(){ bar.hidden=true; try{sessionStorage.setItem('popbar_x','1');}catch(e){} sync(); };
+})();
 </script>
 <script>
 /* 인증 마크: 발표용 가상 배지예요(공식 로고가 아님). 실제로 받은 인증만 남기고 문구를 고쳐 쓰세요. */
