@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이페이지 | MAN O MAN</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F6F4F1;--soft:#ECE8E2;--line:#DAD4CB;--ink:#2F2C28;--muted:#77716A;--accent:#2F2C28}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,sans-serif;line-height:1.6;letter-spacing:-.02em;word-break:keep-all;-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font:inherit;cursor:pointer;color:inherit}
+a{color:inherit}
+header{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:64px;border-bottom:1px solid var(--line)}
+header img{height:22px;filter:invert(1);mix-blend-mode:multiply}
+header .r{display:flex;gap:18px;font-size:14px;align-items:center}
+header .r button{background:none;border:0;color:var(--muted)}
+.wrap{width:min(1080px,100% - 40px);margin:0 auto;padding:44px 0 90px}
+.demo{background:#f4e7d2;color:#8a5d22;font-size:12.5px;text-align:center;padding:7px 12px}
+.hide{display:none!important}
+/* auth */
+.auth{max-width:520px;margin:0 auto}
+.auth h1{font-size:26px;font-weight:600;letter-spacing:-.04em;margin-bottom:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--soft)}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:15px;font-size:15px;color:var(--muted)}
+.tabs button.on{border-color:var(--ink);color:var(--ink)}
+.fl{position:relative;margin-top:14px}
+.fl input{width:100%;border:1px solid var(--line);background:#fff;padding:22px 14px 8px;font:inherit;font-size:15px;border-radius:2px;outline:0}
+.fl input:focus{border-color:var(--ink)}
+.fl label{position:absolute;left:14px;top:15px;font-size:15px;color:var(--muted);pointer-events:none;transition:.15s}
+.fl input:focus+label,.fl input:not(:placeholder-shown)+label{top:6px;font-size:11.5px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:14px 0}
+.row a{color:var(--muted)}
+.btn{display:block;width:100%;background:var(--ink);color:#fff;border:0;padding:16px;font-size:15px;border-radius:2px}
+.btn.line{background:none;color:var(--ink);border:1px solid var(--ink)}
+.btn.sm{display:inline-block;width:auto;padding:10px 20px;font-size:14px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.small{font-size:12.5px;color:var(--muted);margin-top:12px}
+.sep{text-align:center;color:var(--muted);font-size:13px;margin:26px 0 12px}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.soc button{background:#fff;border:1px solid var(--line);padding:13px;font-size:14px;border-radius:2px}
+.demoBox{margin-top:28px;border:1px dashed var(--line);border-radius:10px;padding:16px;background:#fff}
+.demoBox b{display:block;font-size:13.5px;margin-bottom:10px}
+.demoBox .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* my page */
+.hi{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:30px}
+.hi h1{font-size:clamp(26px,4vw,36px);font-weight:600;letter-spacing:-.045em;line-height:1.25}
+.chip{display:inline-block;border-radius:99px;padding:4px 12px;font-size:12.5px;background:#E4EBDD;color:#3f5b2c}
+.chip.no{background:var(--soft);color:var(--muted)}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:36px;align-items:start}
+.side{display:grid;gap:2px;position:sticky;top:20px}
+.side button{text-align:left;background:none;border:0;border-left:2px solid transparent;padding:11px 14px;font-size:15px;color:var(--muted)}
+.side button.on{border-color:var(--ink);color:var(--ink);font-weight:600}
+@media(max-width:860px){.layout{grid-template-columns:1fr;gap:18px}.side{grid-auto-flow:column;overflow-x:auto;position:static;border-bottom:1px solid var(--line)}.side button{white-space:nowrap;border-left:0;border-bottom:2px solid transparent}.side button.on{border-color:var(--ink)}}
+.panel h2{font-size:22px;font-weight:600;letter-spacing:-.04em;margin-bottom:6px}
+.panel .lead{color:var(--muted);font-size:14.5px;margin-bottom:24px}
+.box{background:#fff;border-radius:6px;padding:26px 26px;margin-bottom:12px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:10px 16px;font-size:14.5px}
+.kv dt{color:var(--muted)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+/* combo */
+.cur{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cur img{width:56px;aspect-ratio:5/6;object-fit:cover;border-radius:8px}
+.cur .pl{font-size:20px;color:var(--muted)}
+.cur b{display:block;font-size:17px;font-weight:600}
+.cur span{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:18px 0}
+.cap{background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:10px;text-align:left;position:relative}
+.cap img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:6px;display:block;margin-bottom:8px}
+.cap b{display:block;font-size:14.5px;font-weight:600}
+.cap span{font-size:12px;color:var(--muted);line-height:1.4;display:block}
+.cap.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.cap .n{position:absolute;top:16px;right:16px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12.5px;display:none;place-items:center}
+.cap.on .n{display:grid}
+.pv{background:var(--soft);border-radius:6px;padding:18px 20px;font-size:14.5px;margin-bottom:12px}
+.pv b{font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+.lock{position:relative}
+.lock .veil{position:absolute;inset:0;background:rgba(246,244,241,.88);backdrop-filter:blur(3px);z-index:2;display:grid;place-items:center;text-align:center;padding:24px;border-radius:6px}
+.lock .veil div{max-width:360px}
+.lock .veil b{display:block;font-size:18px;margin-bottom:6px}
+.lock .veil p{font-size:14px;color:var(--muted);margin-bottom:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:13px}
+.hist{list-style:none;font-size:13.5px;color:var(--muted);display:grid;gap:6px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:13px 22px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.f2{grid-template-columns:1fr}.kv{grid-template-columns:100px 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <a href="landing.html"><img src="logo-wordmark.png" alt="MAN O MAN"></a>
+  <div class="r"><span id="who"></span><button id="out">로그아웃</button></div>
+</header>
+
+<main class="wrap">
+
+<!-- 마이페이지 -->
+<section id="my" class="hide">
+  <div class="hi">
+    <div><span class="chip" id="chip">구독 중</span><h1 style="margin-top:10px" id="hi">김민준님,<br>안녕하세요</h1></div>
+    <a class="btn line sm" href="landing.html#diagnosis" style="text-decoration:none">피부진단 다시 하기</a>
+  </div>
+  <div class="layout">
+    <nav class="side" id="side">
+      <button class="on" data-p="sub">내 구독</button>
+      <button data-p="combo">내 캡슐 조합</button>
+      <button data-p="order">주문·배송</button>
+      <button data-p="addr">배송지·결제</button>
+      <button data-p="info">내 정보</button>
+    </nav>
+    <div>
+      <!-- 구독 -->
+      <div class="panel" id="p-sub">
+        <p class="note" style="margin-bottom:14px">시안 · 결제와 구독 내역은 아직 연결 전이라, <a href="#" id="togSub">구독 상태 바꿔 보기</a>로 두 화면을 볼 수 있어요.</p>
+        <h2>내 구독</h2><p class="lead">다음 앰플이 언제 오는지, 얼마인지 한눈에 봐요.</p>
+        <div class="box" id="subBox"></div>
+        <div class="box">
+          <b style="font-size:15.5px;font-weight:600">이번 달 내 조합</b>
+          <div class="cur" id="curMini" style="margin-top:14px"></div>
+          <div class="acts"><button class="btn line sm" data-go="combo">조합 바꾸기</button></div>
+        </div>
+      </div>
+
+      <!-- 조합 -->
+      <div class="panel hide" id="p-combo">
+        <h2>내 캡슐 조합</h2><p class="lead">매달 오는 앰플에 들어갈 캡슐 2개를 내가 골라요. 바꾸면 다음 배송부터 적용돼요.</p>
+        <div class="lock" id="lockBox">
+          <div class="veil hide" id="veil"><div><b>구독하면 조합을 바꿀 수 있어요</b><p>캡슐 조합 변경은 구독 중인 회원에게만 열려요. 진단 결과로 먼저 시작해 보세요.</p><a class="btn sm" href="subscribe.html" style="text-decoration:none">구독하러 가기</a></div></div>
+          <div class="box">
+            <small class="note">지금 조합</small>
+            <div class="cur" id="curBig" style="margin-top:12px"></div>
+          </div>
+          <div class="box">
+            <b style="font-size:15.5px;font-weight:600">새 조합 고르기 <span class="note" id="cnt">(0/2)</span></b>
+            <div class="grid" id="grid"></div>
+            <div class="pv" id="pv">캡슐을 2개 골라 주세요.</div>
+            <p class="note" id="rule"></p>
+            <div class="acts"><button class="btn sm" id="save" disabled>이 조합으로 변경</button><button class="btn line sm" id="reset">처음으로</button></div>
+          </div>
+          <div class="box"><b style="font-size:15.5px;font-weight:600">변경 기록</b><ul class="hist" id="hist"></ul></div>
+        </div>
+      </div>
+
+      <!-- 주문 -->
+      <div class="panel hide" id="p-order">
+        <h2>주문·배송</h2><p class="lead">지난 배송과 다음 배송을 봐요.</p>
+        <div class="box"><table><tr><th>배송일</th><th>구성</th><th>금액</th><th>상태</th></tr><tbody id="ord"></tbody></table></div>
+      </div>
+
+      <!-- 배송지 -->
+      <div class="panel hide" id="p-addr">
+        <h2>배송지·결제</h2><p class="lead">카드 번호는 이 시안에 입력하지 않아요.</p>
+        <div class="box">
+          <div class="f2"><div class="fl"><input placeholder=" " value="김민준"><label>받는 분</label></div><div class="fl"><input placeholder=" " value="010-0000-0000"><label>연락처</label></div></div>
+          <div class="fl"><input placeholder=" " value="서울 성동구 성수이로 (예시)"><label>주소</label></div>
+          <div class="fl"><input placeholder=" " value="101동 1001호 (예시)"><label>상세 주소</label></div>
+          <div class="acts"><button class="btn sm" onclick="toast('시안이라 저장되지 않아요')">배송지 저장</button></div>
+        </div>
+        <div class="box"><dl class="kv"><dt>결제수단</dt><dd>등록된 카드 · **** 0000 (예시)</dd></dl><div class="acts"><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">결제수단 변경</button></div></div>
+      </div>
+
+      <!-- 정보 -->
+      <div class="panel hide" id="p-info">
+        <h2>내 정보</h2><p class="lead">이름, 이메일, 비밀번호를 관리해요.</p>
+        <div class="box">
+          <div class="fl" style="margin-top:0"><input placeholder=" " id="infoName"><label>이름</label></div>
+          <div class="fl"><input placeholder=" " value="minjun@example.com"><label>이메일</label></div>
+          <div class="fl"><input type="password" placeholder=" "><label>새 비밀번호</label></div>
+          <div class="acts"><button class="btn sm" onclick="toast('시안이라 저장되지 않아요')">저장</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const CAPS={
+ bright:{n:"브라이트닝",d:"칙칙하고 피곤해 보이는 톤을 맑게 정돈해."},
+ calm:{n:"진정",d:"면도나 운동 뒤 달아오른 피부를 빠르게 가라앉혀."},
+ hydra:{n:"수분",d:"세안 직후 당기는 피부에 수분을 꽉 채워."},
+ barrier:{n:"장벽·영양",d:"쉽게 뒤집어지는 피부의 보호막을 탄탄하게."},
+ sebum:{n:"피지·모공",d:"오후만 되면 번들거리는 T존을 산뜻하게."},
+ firm:{n:"탄력",d:"푸석하고 처져 보이는 피부에 탄력을 더해."},
+ multi:{n:"멀티",d:"보습과 진정을 함께 받쳐 주는 기본 캡슐."}
+};
+const ORDER=["bright","calm","hydra","barrier","sebum","firm","multi"];
+const NOTE={"bright+calm":"톤 케어와 진정이 서로 받쳐 주는, 가장 순한 톤 케어 조합이야.","bright+hydra":"톤을 정돈하면서 수분도 같이 채워 줘.","barrier+bright":"보호막을 지키면서 톤 케어까지 챙기는 조합이야.","bright+sebum":"번들거림은 잡고 톤은 맑게. 기능이 안 겹쳐서 깔끔해.","calm+hydra":"제일 순하고 안전한 조합. 면도 후 매일 써도 편해.","barrier+calm":"예민해서 쉽게 뒤집어지는 피부에 딱 맞아.","calm+sebum":"피지 관리하면서 붉은 기도 함께 가라앉혀."};
+const KEY="mom_mypage_mock";
+// 가정: 다음 배송 2026-12-15, 변경 마감 3일 전
+const NEXT="12월 15일", DEADLINE="12월 12일";
+const me=(()=>{try{return JSON.parse(localStorage.getItem("mom_session"))}catch(e){return null}})();
+if(!me){location.replace("login.html?next=mypage.html")}
+const SK=KEY+":"+(me?me.email:"");
+let st=null;try{st=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
+if(me&&!st){st={name:me.name,sub:false,combo:["calm","hydra"],prev:["calm","hydra"],hist:[]};localStorage.setItem(SK,JSON.stringify(st))}
+if(st&&me)st.name=me.name;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let pick=[];
+function save(){localStorage.setItem(SK,JSON.stringify(st))}
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2400)}
+function comboText(a){const k=[...a].sort().join("+");return NOTE[k]||"두 캡슐이 각자 하는 일을 나눠서, 베이스 세럼과 함께 해 줘."}
+function chips(a){return a.map((k,i)=>`${i?'<span class="pl">+</span>':''}<img src="img/cap_${k}.jpg" alt=""><div><b>${CAPS[k].n}</b><span>${CAPS[k].d}</span></div>`).join("")}
+function show(){
+  if(!st)return;
+  $("#my").classList.remove("hide");
+  $("#who").textContent=st.name+"님";
+  $("#hi").innerHTML=st.name+"님,<br>안녕하세요";
+  $("#infoName").value=st.name;
+  const sub=st.sub;
+  $("#chip").textContent=sub?"구독 중":"구독 전";$("#chip").className="chip"+(sub?"":" no");
+  $("#subBox").innerHTML=sub?`<dl class="kv"><dt>구독 상태</dt><dd>매달 1회 · 캡슐 앰플 (구독 중)</dd><dt>다음 배송</dt><dd>${NEXT} (조합은 ${DEADLINE}까지 바꿀 수 있어요)</dd><dt>금액</dt><dd>19,900원 · 첫 구독 30% 할인 적용 시 13,930원 (추정)</dd></dl><div class="acts"><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">배송일 변경</button><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">일시 중지</button></div>`:`<b style="font-size:16px;font-weight:600">아직 구독 전이에요</b><p class="note" style="margin:6px 0 16px">진단으로 내 캡슐 2개를 받아 보고, 구독하면 마이페이지에서 조합을 바꿀 수 있어요.</p><a class="btn sm" href="subscribe.html" style="text-decoration:none">구독하러 가기</a>`;
+  $("#curMini").innerHTML=chips(st.combo);
+  $("#curBig").innerHTML=chips(st.combo);
+  $("#veil").classList.toggle("hide",!!sub);
+  $("#rule").textContent=sub?`다음 배송(${NEXT})은 ${DEADLINE}까지 바꾼 조합으로 나가요. 이후에 바꾸면 그다음 배송부터 적용돼요.`:"";
+  $("#hist").innerHTML=(st.hist.length?st.hist:["아직 바꾼 기록이 없어요."]).map(x=>`<li>${x}</li>`).join("");
+  $("#ord").innerHTML=sub?`<tr><td>${NEXT} (예정)</td><td>${st.combo.map(k=>CAPS[k].n).join(" + ")}</td><td>13,930원</td><td>준비 중</td></tr><tr><td>11월 15일</td><td>${st.prev.map(k=>CAPS[k].n).join(" + ")}</td><td>13,930원</td><td>배송 완료</td></tr>`:`<tr><td colspan="4" class="note">아직 주문이 없어요.</td></tr>`;
+  renderGrid();
+}
+function renderGrid(){
+  $("#grid").innerHTML=ORDER.map(k=>{const i=pick.indexOf(k);return `<button class="cap${i>=0?' on':''}" data-k="${k}"><img src="img/cap_${k}.jpg" alt=""><span class="n">${i+1}</span><b>${CAPS[k].n}</b><span>${CAPS[k].d}</span></button>`}).join("");
+  $("#cnt").textContent=`(${pick.length}/2)`;
+  $("#pv").innerHTML=pick.length===2?`<b>${pick.map(k=>CAPS[k].n).join(" + ")}</b> · ${comboText(pick)}`:"캡슐을 2개 골라 주세요.";
+  const same=pick.length===2&&[...pick].sort().join()===[...st.combo].sort().join();
+  $("#save").disabled=!(pick.length===2&&!same&&st.sub);
+  $$("#grid .cap").forEach(b=>b.onclick=()=>{if(!st.sub)return;const k=b.dataset.k,i=pick.indexOf(k);if(i>=0)pick.splice(i,1);else{if(pick.length===2)pick.shift();pick.push(k)}renderGrid()});
+}
+$("#save").onclick=()=>{st.prev=st.combo.slice();st.hist.unshift(`오늘 · ${st.combo.map(k=>CAPS[k].n).join(" + ")} → ${pick.map(k=>CAPS[k].n).join(" + ")} (${NEXT} 배송부터)`);st.combo=pick.slice();pick=[];save();show();toast(`${NEXT} 배송부터 새 조합으로 나가요`)};
+$("#reset").onclick=()=>{pick=[];renderGrid()};
+$("#out").onclick=()=>{try{localStorage.removeItem("mom_session")}catch(x){}location.href="landing.html"};
+function go(p){$$("#side button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));["sub","combo","order","addr","info"].forEach(x=>$("#p-"+x).classList.toggle("hide",x!==p))}
+$("#togSub").onclick=e=>{e.preventDefault();st.sub=!st.sub;save();show();toast(st.sub?"구독 중 화면":"구독 전 화면")};
+$$("#side button").forEach(b=>b.onclick=()=>go(b.dataset.p));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+show();
+</script>
+</body>
+</html>
