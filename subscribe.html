@@ -224,8 +224,14 @@ main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
 <script src="account.js"></script>
 <script src="diag.js"></script>
 <script>
-const me = Auth.current();
-if (!me) location.replace('signup.html?next=' + encodeURIComponent('subscribe.html' + location.search));
+const me = Auth.current();   // 로그인 전에도 둘러볼 수 있고, 결제하기를 누를 때 가입/로그인을 안내해요
+function needLogin() {
+  if (Auth.current()) return false;
+  track('checkout_login_required', {});
+  if (window.MomLogin) window.MomLogin.open({ view: 'signup', next: 'subscribe.html' + location.search, lead: '결제하려면 먼저 가입하거나 로그인해 주세요.' });
+  else location.href = 'signup.html?next=' + encodeURIComponent('subscribe.html' + location.search);
+  return true;
+}
 Auth.renderNav(document.getElementById('navr'));
 
 // 가격(원). 바꾸려면 이 값만 고치면 돼요.
@@ -361,6 +367,7 @@ const done = (icon, title, text, buttons) => {
 /* ---------- 나를 위한 구독: 주문 요약 아래 "결제하기" → 결제 창(배송지·결제 수단·동의) ---------- */
 const modal = $('payModal');
 const openPay = () => {
+  if (needLogin()) return;
   const { months, total } = state(); fillTop('pm', 'term', '');
   pf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree2').checked = false; $('agree2Err').hidden = true;
   modal.classList.add('open'); track('checkout_opened', { tab: 'sub', months, amount: total });
@@ -479,6 +486,7 @@ msgBox.addEventListener('input', () => {
 });
 $('when').addEventListener('change', e => { $('dateBox').hidden = e.target.value !== 'date'; });
 const openGift = () => {
+  if (needLogin()) return;
   const { months, total } = state(); fillTop('gm', 'gterm', '권');
   gf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree3').checked = false; $('agree3Err').hidden = true;
   renderGiftMsgs(); gmodal.classList.add('open'); track('checkout_opened', { tab: 'gift', months, amount: total });
@@ -576,5 +584,6 @@ function showShare(d) {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); });
 </script>
 <script src="qrcode.js"></script>
+<script src="login-modal.js"></script>
 </body>
 </html>
