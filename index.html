@@ -4,15 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAN O MAN</title>
-<meta http-equiv="refresh" content="0;url=landing.html">
-<link rel="canonical" href="landing.html">
-<style>html,body{margin:0;background:#F6F4F1;font-family:"Noto Sans KR","Malgun Gothic",sans-serif}a{color:#2F2C28}p{padding:24px}</style>
-<script>
-/* 회원 확인 화면을 없애고 바로 랜딩으로 이동 (광고 주소의 ?utm_source= 같은 값은 그대로 넘김) */
-location.replace('landing.html' + location.search + location.hash);
-</script>
+<link rel="preload" href="logo-main.png" as="image">
+<link rel="prefetch" href="landing.html">
+<noscript><meta http-equiv="refresh" content="0;url=landing.html"></noscript>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#000;--card:#111113;--line:#2d2d32;
+  --ink:#f2f2f3;--muted:#9a9ca3;--silver:#c9ccd1;--gold:#d6ba82;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 로고 로딩 화면 (끝나면 바로 랜딩으로 이동) */
+.splash{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;transition:opacity .4s ease}
+.splash.hide{opacity:0;pointer-events:none}
+/* 로고 이미지를 글자별 조각으로 겹쳐 놓고 하나씩 나타나게 함 */
+.letters{position:relative;width:min(760px,100%);aspect-ratio:2/1}
+.letters i{position:absolute;inset:0;background:url(logo-main.png) center/100% 100% no-repeat;opacity:0}
+.letters.go i{animation:letter .32s ease-out both}
+.letters.go i.frame{animation:frame .45s ease-in both}
+@keyframes letter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes frame{from{opacity:0}to{opacity:1}}
+
+@media(prefers-reduced-motion:reduce){.splash{transition:none}.letters i,.letters.go i,.letters.go i.frame{animation:none;opacity:1}}
+</style>
 </head>
 <body>
-<p><a href="landing.html">MAN O MAN 바로가기</a></p>
+
+<!-- 로고 로딩 화면 (누르면 바로 넘어감) -->
+<div class="splash" id="splash" role="button" tabindex="0" aria-label="로딩 중. 누르면 바로 넘어갑니다">
+  <div class="letters" id="letters" role="img" aria-label="MAN O MAN, Skin Care for Men"></div>
+</div>
+
+<script>
+(function(){
+  var SPLASH_MS = matchMedia('(prefers-reduced-motion: reduce)').matches ? 400 : 1800; // 로고 화면이 보이는 시간 (글자가 다 나온 뒤 잠깐 머무름)
+
+  // 로고 이미지(1800x900) 안에서 글자 하나하나의 가로 범위(px)
+  var LINES = [
+    // 가운데 큰 글자 M A N O M A N 이 먼저
+    { y:[254,452], start:0.05, step:0.08,
+      x:[[183,387],[398,561],[571,725],[811,979],[1066,1270],[1281,1444],[1454,1608]] },
+    // 아랫줄 SKIN CARE FOR MEN
+    { y:[590,646], start:0.55, step:0.025,
+      x:[[532,555],[579,605],[627,631],[657,684],[736,764],[781,813],[835,860],[883,905],[958,980],[1000,1032],[1056,1081],[1133,1166],[1192,1214],[1238,1265]] }
+  ];
+  var letters = document.getElementById('letters');
+  function pct(v, total){ return (v / total * 100).toFixed(3) + '%'; }
+  LINES.forEach(function(line){
+    line.x.forEach(function(x, i){
+      var piece = document.createElement('i');
+      piece.style.clipPath = 'inset(' + pct(line.y[0], 900) + ' ' + pct(1800 - (x[1] + 4), 1800) + ' ' +
+        pct(900 - line.y[1], 900) + ' ' + pct(x[0] - 3, 1800) + ')';
+      piece.style.animationDelay = (line.start + i * line.step).toFixed(2) + 's';
+      letters.appendChild(piece);
+    });
+  });
+  // 바깥 테두리는 마지막에 서서히
+  var frame = document.createElement('i');
+  frame.className = 'frame';
+  frame.style.clipPath = 'polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,5.556% 11.111%,5.556% 88.889%,94.444% 88.889%,94.444% 11.111%,5.556% 11.111%)';
+  frame.style.animationDelay = '0.95s';
+  letters.appendChild(frame);
+
+  var splash = document.getElementById('splash'),
+      timer, done = false;
+
+  // 로고 화면이 끝나면 랜딩으로 이동 (광고 주소의 ?utm_source= 같은 값은 그대로 넘김)
+  // replace 라서 뒤로가기를 눌러도 이 로고 화면에 갇히지 않음
+  function go(instant){
+    if(done) return;
+    done = true;
+    clearTimeout(timer);
+    var target = 'landing.html' + location.search + location.hash;
+    if(instant){ location.replace(target); return; }
+    splash.classList.add('hide');
+    setTimeout(function(){ location.replace(target); }, 400);
+  }
+
+  // 이미지가 준비된 뒤에 글자 등장과 시간 재기를 시작
+  var started = false;
+  function startSplash(){
+    if(started || done) return;
+    started = true;
+    letters.classList.add('go');
+    timer = setTimeout(go, SPLASH_MS);
+  }
+  var logo = new Image();
+  logo.onload = logo.onerror = startSplash;
+  logo.src = 'logo-main.png';
+
+  splash.addEventListener('click', function(){ go(); });
+  splash.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' ' || e.key === 'Escape'){ e.preventDefault(); go(); }
+  });
+})();
+</script>
+<!-- Amplitude: 방문·클릭 분석 (웹용 API Key. Secret Key 는 넣지 않는다) -->
+<script src="https://cdn.amplitude.com/script/fe99366055dca6248dbec2785a7ab030.js"></script>
+<script>if(window.amplitude){window.amplitude.init('fe99366055dca6248dbec2785a7ab030',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
+<script src="mom-track.js"></script>
 </body>
 </html>
