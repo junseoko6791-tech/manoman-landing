@@ -8,7 +8,7 @@
     hydra:   { name: '수분',       color: '#3a9be8', desc: '세안 직후 당기는 피부에 수분을 꽉 채워.' },
     barrier: { name: '장벽·영양',  color: '#f0803a', desc: '쉽게 뒤집어지는 피부의 보호막을 탄탄하게.' },
     sebum:   { name: '피지·모공',  color: '#1fb3ad', desc: '오후만 되면 번들거리는 T존을 산뜻하게.' },
-    firm:    { name: '탄력',       color: '#e8508f', desc: '푸석하고 처져 보이는 피부에 탄력을 더해.' },
+    firm:    { name: '탄력',       color: '#e8508f', desc: '푸석하고 탄력이 떨어진 피부에 탄력을 더해.' },
     multi:   { name: '멀티',       color: '#8a4fd8', desc: '보습과 진정을 함께 받쳐 주는 기본 캡슐.' }
   };
   var QS = [

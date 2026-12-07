@@ -84,9 +84,6 @@ footer .logo img{height:18px}
 .capcard{position:relative}
 .capcard.mine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .mine-badge{position:absolute;top:30px;left:30px;z-index:2;background:var(--accent);color:var(--accent-ink);font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px}
-.cap-note{margin-top:14px;font-size:14px;color:var(--ink)}
-.cap-note[hidden]{display:none}
-.cap-note button{color:var(--muted);text-decoration:underline;font-size:13px;margin-left:6px}
 .capcard h3{font-size:19px;font-family:var(--display)}
 .capcard p{color:var(--muted);font-size:14px}
 .capcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
@@ -669,7 +666,7 @@ footer .logo{font-size:26px}
     <div class="in">
       
       <span class="eyebrow">Review library <span class="ex">예시</span></span>
-      <h2>귀찮다던 애들이 계속 씀</h2>
+      <h2>귀찮다던 사람들이 계속 써요</h2>
       <div class="lib-top">
         <div class="lib-chips" role="group" aria-label="후기 필터">
           <button type="button" data-f="all" aria-pressed="true">전체</button>
@@ -747,7 +744,7 @@ footer .logo{font-size:26px}
     <div class="in wy-grid">
       <div>
         <span class="eyebrow">Why MAN O MAN <span class="ex">예시</span></span>
-        <h2>남친 화장품,<br>이제 네가 안 골라도 돼</h2>
+        <h2>남자친구 화장품,<br>이제 안 골라도 돼</h2>
         <p class="lead">메신저로 대화하듯 읽어 봐. 우리 제품을 왜 써야 하는지, 대화 속에서 하나씩 풀려.</p>
         <ul class="wy-list" id="wyList">
           <li data-w="1"><i>01</i><b>고민은 두 알로</b><span>진단하면 7종 중 캡슐 두 개만 골라 줘.</span></li>
@@ -755,7 +752,7 @@ footer .logo{font-size:26px}
           <li data-w="3"><i>03</i><b>챙기는 건 우리가</b><span>다시 주문하는 일을 구독이 대신해.</span></li>
           <li data-w="4"><i>04</i><b>성분은 다 열어 둬</b><span>무엇이 들었는지 전 성분을 공개해.</span></li>
         </ul>
-        <div class="wy-act"><a class="btn" href="#diagnosis">남친 피부 진단하기</a><button type="button" class="wy-replay" id="wyReplay">처음부터 다시 보기</button></div>
+        <div class="wy-act"><a class="btn" href="#diagnosis">남자친구 피부 진단하기</a><button type="button" class="wy-replay" id="wyReplay">처음부터 다시 보기</button></div>
         <p class="small">※ 대화는 예시예요.</p>
       </div>
       <div class="wy-phone" id="wyPhone"><div class="wy-scr">
@@ -855,7 +852,7 @@ footer .logo{font-size:26px}
         <p class="lead">질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 줄게.</p>
         <ul>
           <li>면도, 번들거림, 당김, 톤, 탄력, 예민함</li>
-          <li>계절 바뀌면 다시 해 봐. 답도 바뀌거든</li>
+          <li>계절이 바뀌면 한 번 더 해 봐. 답이 달라질 수 있어</li>
           <li>결과는 바로 화면에 나와</li>
         </ul>
         <div class="side-fig" id="sidefig"></div>
@@ -869,7 +866,6 @@ footer .logo{font-size:26px}
       <span class="eyebrow">Capsule line-up</span>
       <h2>캡슐 7종, 고민별로 골라 담아</h2>
       <p class="lead">캡슐 색만 보면 무슨 성분인지 알 수 있어. 두 개를 골라 한 병에 담으면 그날의 앰플이 돼.</p>
-      <p class="cap-note" id="capNote" hidden aria-live="polite"><span></span> <button type="button" id="capReset">원래 순서로</button></p>
       <div class="cap-wrap" id="capWrap">
         <button type="button" class="lib-nav cap-prev" aria-label="이전 캡슐">‹</button>
         <div class="grid7" id="capgrid"></div>
@@ -892,8 +888,8 @@ footer .logo{font-size:26px}
   <section class="mx" id="made">
     <div class="in">
       <span class="eyebrow">HOW IT'S MADE<span class="ex">예시</span></span>
-      <h2>주문 받고 만들어. 창고에 안 묵혀</h2>
-      <p class="lead">진단부터 문 앞까지 7일. 병에 제조일 찍어서 보내.</p>
+      <h2>주문을 받은 뒤에 만들어요</h2>
+      <p class="lead">진단부터 문 앞까지 7일. 병에 제조일을 적어서 보내 드려요.</p>
       <ol class="md-steps">
         <li><small>STEP 1</small><h3>30초 진단</h3><p>피부·계절·면도 습관</p></li>
         <li><small>STEP 2</small><h3>포뮬러 배합</h3><p>13가지 중 하나로</p></li>
@@ -981,7 +977,7 @@ footer .logo{font-size:26px}
         <details class="best"><summary><span class="best-tag">BEST 1</span><span class="qt">맨오맨은 어떤 서비스예요?</span></summary><p>맨오맨은 피부 진단으로 내 피부 타입을 정하고, 그 타입에 맞는 성분을 앰플에 담아 매달 보내 주는 남성 스킨케어 구독 서비스예요. 앰플 1개는 5ml이고 판테놀 5%, 세라마이드 NP, 히알루론산 2종이 들어 있어요. 한 달 19,900원에 무료배송이며, 첫 구독은 30% 할인돼요.</p></details>
         <details class="best"><summary><span class="best-tag">BEST 2</span><span class="qt">구독은 해지할 수 있나요? 위약금이 있나요?</span></summary><p>구독은 위약금 없이 해지할 수 있어요. 해지 경로는 출시할 때 안내해 드리고, 재결제 전에 다음 달 구성이 어떻게 바뀌는지 먼저 알려 드려요. 맨오맨은 월 19,900원 구독이고 첫 구독은 30% 할인돼요.</p></details>
         <details class="best"><summary><span class="best-tag">BEST 3</span><span class="qt">바른 뒤 붉어지거나 따가우면 어떻게 해요?</span></summary><p>바른 뒤 붉어짐이나 따가움이 나타나면 사용을 멈추고 물로 씻어 내세요. 증상이 계속되면 피부과 전문의와 상담하시고, 카카오톡 채널 @맨오맨으로 알려 주세요. 맨오맨은 진단으로 정한 피부 타입에 맞춰 성분을 구성하며, 앰플 1개는 5ml예요.</p></details>
-        <details><summary><span class="qt">캡슐은 어떻게 골라요? 아무거나 두 개 골라도 되나요?</span></summary><p>피부 진단 질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 드려요. 진단 없이 직접 골라도 되는데, 같이 쓰면 잘 맞지 않는 조합은 진단이 알아서 피해서 추천해요.</p></details>
+        <details><summary><span class="qt">캡슐은 어떻게 골라요? 직접 두 개 골라도 되나요?</span></summary><p>피부 진단 질문 6개에 답하면 지금 피부에 맞는 캡슐 두 개를 골라 드려요. 진단 없이 직접 골라도 되는데, 같이 쓰면 잘 맞지 않는 조합은 진단이 알아서 피해서 추천해요.</p></details>
         <details><summary><span class="qt">캡슐 앰플은 어떻게 쓰나요?</span></summary><p>병 위쪽 캡슐 두 개를 눌러 터뜨리고, 흔들어 섞은 다음, 목 부분을 비틀어 따서 손바닥에 덜어 얼굴과 목에 펴 발라요. 터뜨린 다음엔 바로 쓰는 일회용이라 매번 새 앰플로 쓰는 거예요.</p></details>
         <details><summary><span class="qt">피부 진단 결과는 병원 진단 같은 건가요?</span></summary><p>아니에요. 제품을 고를 때 참고하라고 만든 거라 의학적 진단은 아니에요. 질환이 의심되는 증상이 있으면 피부과 전문의와 먼저 상담해 주세요.</p></details>
         <details><summary><span class="qt">가격은 얼마예요?</span></summary><p>나를 위한 구독은 월 19,900원이에요. 개월 수를 길게 선결제하면 3개월 5%, 6개월 10%, 12개월 15% 할인돼요. 가격과 할인은 출시 전에 바뀔 수 있어요.</p></details>
@@ -1038,7 +1034,7 @@ const CAPS = {
   hydra:  { name:"수분", short:"수분", color:"#3a9be8", ing:["히알루론산","트레할로스","베타인","소듐PCA"], desc:"세안 직후 당기는 피부에 수분을 꽉 채워." },
   barrier:{ name:"장벽·영양", short:"장벽", color:"#f0803a", ing:["세라마이드 NP","스쿠알란","콜레스테롤"], desc:"쉽게 뒤집어지는 피부의 보호막을 탄탄하게." },
   sebum:  { name:"피지·모공", short:"피지 케어", color:"#1fb3ad", ing:["징크 PCA","녹차추출물"], desc:"오후만 되면 번들거리는 T존을 산뜻하게." },
-  firm:   { name:"탄력", short:"탄력", color:"#e8508f", ing:["아데노신","펩타이드 복합물"], desc:"푸석하고 처져 보이는 피부에 탄력을 더해." },
+  firm:   { name:"탄력", short:"탄력", color:"#e8508f", ing:["아데노신","펩타이드 복합물"], desc:"푸석하고 탄력이 떨어진 피부에 탄력을 더해." },
   multi:  { name:"멀티", short:"멀티 케어", color:"#8a4fd8", ing:["판테놀"], desc:"보습과 진정을 함께 받쳐 주는 기본 캡슐." }
 };
 const ORDER = ["bright","calm","hydra","barrier","sebum","firm","multi"];
@@ -1123,14 +1119,8 @@ function renderCaps(mine){
     <ul>${c.ing.map(x=>`<li>${x}</li>`).join("")}</ul>
   </article>`; }).join("");
   g.scrollLeft = 0;
-  const note = $("capNote");
-  if(note){
-    note.hidden = !mine;
-    if(mine) note.querySelector("span").textContent = `진단 결과에 맞춰 ${CAPS[mine[0]].name}, ${CAPS[mine[1]].name} 캡슐을 맨 앞으로 옮겼어.`;
-  }
 }
 renderCaps();
-$("capReset").onclick = ()=> renderCaps();
 // 이전에 진단한 결과가 저장돼 있으면(mom_diag) 처음부터 그 순서로 보여줌 (읽기만 함)
 try{ const d = JSON.parse(localStorage.getItem("mom_diag")); if(d && d.caps && d.caps.length===2 && CAPS[d.caps[0]] && CAPS[d.caps[1]]) renderCaps(d.caps); }catch(e){}
 
