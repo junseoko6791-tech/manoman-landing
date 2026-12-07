@@ -659,14 +659,6 @@ footer .logo{font-size:26px}
     </div>
   </section>
 
-  <section class="final" id="start">
-    <div class="in">
-      <span class="logo" aria-hidden="true"><img src="logo-main.png" alt=""></span>
-      <h2>오늘 피부에 맞는 두 개만</h2>
-      <p class="lead">진단 결과대로 담아도 되고, 직접 골라도 돼.</p>
-      <a class="btn" href="#diagnosis">30초 진단 시작</a>
-    </div>
-  </section>
 
   <!-- ===== 성분 안전 (예시 데이터: 공개 전 제조사 처방서·시험성적서로 교체) ===== -->
   <section class="mx" id="ingredients">
@@ -1013,7 +1005,7 @@ function showRes(){
         <p class="note">${note}</p>
       </div>
     </div>
-    <div class="qnav"><button class="btn line" type="button" id="qre">다시 하기</button><a class="btn" href="#start">이 조합으로 시작</a></div>`;
+    <div class="qnav"><button class="btn line" type="button" id="qre">다시 하기</button><a class="btn" href="signup.html">이 조합으로 시작</a></div>`;
   $("sidefig").innerHTML = faceMap(a,b); bindFM();
   $("qre").onclick = ()=>{ for(const k in ans) delete ans[k]; qi = 0; renderQ(); };
 }
