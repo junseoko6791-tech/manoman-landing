@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MAN O MAN</title>
-<link rel="preload" href="logo-main.png" as="image">
+<link rel="preload" href="logo-main-dark.png" as="image">
 <link rel="prefetch" href="landing.html">
 <noscript><meta http-equiv="refresh" content="0;url=landing.html"></noscript>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
 <style>
 :root{
-  --bg:#000;--card:#111113;--line:#2d2d32;
-  --ink:#f2f2f3;--muted:#9a9ca3;--silver:#c9ccd1;--gold:#d6ba82;
+  --bg:#F6F4F1;--card:#fff;--line:#E1DCD5;
+  --ink:#2F2C28;--muted:#77716A;--silver:#c9ccd1;--gold:#4F4A44;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -21,11 +21,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 [hidden]{display:none!important}
 
 /* 로고 로딩 화면 (끝나면 바로 랜딩으로 이동) */
-.splash{position:fixed;inset:0;z-index:10;background:#000;display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;transition:opacity .4s ease}
+.splash{position:fixed;inset:0;z-index:10;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;cursor:pointer;transition:opacity .4s ease}
 .splash.hide{opacity:0;pointer-events:none}
 /* 로고 이미지를 글자별 조각으로 겹쳐 놓고 하나씩 나타나게 함 */
+/* 밝은 바탕용 로고(logo-main-dark.png): 글자·테두리는 진한 갈색, 바탕은 투명 */
 .letters{position:relative;width:min(760px,100%);aspect-ratio:2/1}
-.letters i{position:absolute;inset:0;background:url(logo-main.png) center/100% 100% no-repeat;opacity:0}
+.letters i{position:absolute;inset:0;background:url(logo-main-dark.png) center/100% 100% no-repeat;opacity:0}
 .letters.go i{animation:letter .32s ease-out both}
 .letters.go i.frame{animation:frame .45s ease-in both}
 @keyframes letter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
@@ -95,7 +96,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
   }
   var logo = new Image();
   logo.onload = logo.onerror = startSplash;
-  logo.src = 'logo-main.png';
+  logo.src = 'logo-main-dark.png';
 
   splash.addEventListener('click', function(){ go(); });
   splash.addEventListener('keydown', function(e){
