@@ -125,9 +125,9 @@ if (claimed()) { $('doneText').textContent = '이 선물은 이미 신청하셨�
 const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
 const box = () => { const a = $('diagArea'); a.textContent = ''; return a; };
-let chosen = null;
+let chosen = null, mine = null;   // 받는 분은 보내는 분의 저장된 진단을 쓰지 않고, 이 화면에서 새로 진단해요
 
-$('start').onclick = () => { track('gift_claim_started'); show(2); const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); };
+$('start').onclick = () => { track('gift_claim_started'); show(2); const d = mine; if (d) renderResult(d, true); else renderIntro(false); };
 
 function renderIntro(again) {
   const a = box();
@@ -136,7 +136,7 @@ function renderIntro(again) {
     dEl('p', 't', '질문 6개, 약 30초예요. 답에 따라 내 피부에 맞는 캡슐 두 개를 골라 드려요.'));
   const chips = dEl('div', 'dchips'); ['브라이트닝', '진정', '수분', '장벽·영양', '피지·모공', '탄력'].forEach(n => chips.append(dEl('span', '', n))); a.append(chips);
   const btns = dEl('div', 'btns'); btns.append(dBtn('진단하기', 'btn-gold', () => { track('gift_claim_diagnosis_started', { again }); renderQuestion(0, {}, again); }));
-  if (again) btns.append(dBtn('취소', 'btn-line', () => { const d = D.load(); if (d) renderResult(d, true); else renderIntro(false); }));
+  if (again) btns.append(dBtn('취소', 'btn-line', () => { const d = mine; if (d) renderResult(d, true); else renderIntro(false); }));
   a.append(btns);
 }
 function renderQuestion(i, ans, again) {
@@ -150,7 +150,7 @@ function renderQuestion(i, ans, again) {
       ans[qq.key] = v; opts.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
       setTimeout(() => {
         if (i < D.QS.length - 1) return renderQuestion(i + 1, ans, again);
-        const d = { caps: D.pick(ans), ans, at: Date.now() }; D.save(d);
+        const d = { caps: D.pick(ans), ans, at: Date.now() }; mine = d;
         track('gift_claim_diagnosis_completed', { capsule_1: d.caps[0], capsule_2: d.caps[1], again });
         renderResult(d, false);
       }, 220);
@@ -181,13 +181,13 @@ function renderResult(d, returning) {
 
 /* 배송지 → 신청 완료 */
 const af = $('af'), bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
-$('backDiag').onclick = () => { const d = chosen || D.load(); show(2); if (d) renderResult(d, true); else renderIntro(false); };
+$('backDiag').onclick = () => { const d = chosen || mine; show(2); if (d) renderResult(d, true); else renderIntro(false); };
 af.addEventListener('submit', e => {
   e.preventDefault();
   const ok = [bad(af.rname, !af.rname.value.trim()), bad(af.rtel, af.rtel.value.replace(/\D/g, '').length < 10), bad(af.addr, !af.addr.value.trim())].every(Boolean);
   const agreed = $('agree').checked; $('agreeErr').hidden = agreed;
   if (!ok || !agreed) { track('gift_claim_validation_failed'); return; }
-  const d = chosen || D.load();
+  const d = chosen || mine;
   track('gift_claimed', { months, capsule_1: d && d.caps[0], capsule_2: d && d.caps[1] });
   try { localStorage.setItem(claimKey, String(Date.now())); } catch (x) {}
   $('doneText').textContent = doneMsg(af.rname.value.trim());
