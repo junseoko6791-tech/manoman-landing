@@ -5,6 +5,8 @@
   function me() { try { return JSON.parse(localStorage.getItem('mom_session')); } catch (e) { return null; } }
   function go(tab) {
     var q = tab === 'gift' ? '?tab=gift' : '';
+    // 로그인 전이면 회원가입 팝업(login-modal.js)을 띄우고, 가입 뒤 구독 페이지로 이동. 팝업을 못 쓰면 기존처럼 페이지 이동.
+    if (!me() && window.MomLogin) { window.MomLogin.open({ view: 'signup', next: 'subscribe.html' + q }); return; }
     location.href = (me() ? 'subscribe.html' : 'signup.html') + q;
   }
   document.addEventListener('click', function (e) {
