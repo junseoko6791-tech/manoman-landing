@@ -49,6 +49,15 @@
 .share .opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1.5px solid var(--line);border-radius:14px;font-size:14px;font-weight:600;background:#fff;transition:.15s}
 .share .opts button:hover,.share .opts button:focus-visible{border-color:var(--gold);background:var(--goldbg)}
 .share .opts .ic{font-size:24px;line-height:1}
+.qrsheet{max-width:380px;text-align:center;position:relative}
+.qrsheet h2{font-size:20px;margin-bottom:14px}
+.qrx{position:absolute;right:12px;top:12px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;color:var(--muted);cursor:pointer}
+.qrx:hover{background:var(--goldbg)}
+.qrimg{display:block;width:min(260px,100%);height:auto;margin:0 auto 12px;border:1px solid var(--line);border-radius:14px}
+.qrhint{font-size:13.5px;line-height:1.55;color:var(--muted);margin-bottom:14px;word-break:keep-all}
+.qracts{display:grid;gap:8px}
+.qracts button{height:46px;border-radius:99px;font-size:15px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--text)}
+.qracts .qrmain{background:#4F4A44;border-color:#4F4A44;color:#fff}
 .share .pre{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--goldbg);font-size:13.5px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;word-break:break-all;color:var(--text)}
 .share .pre{word-break:keep-all;overflow-wrap:anywhere}
 .share .copyrow{display:flex;gap:8px;margin-top:10px}
@@ -498,6 +507,35 @@ async function copyText(t) {
   try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
   try { const a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.append(a); a.select(); const ok = document.execCommand('copy'); a.remove(); return ok; } catch (e) { return false; }
 }
+function qrCanvas(text) {
+  let qr; for (const lv of ['M', 'L']) { try { qr = qrcode(0, lv); qr.addData(text); qr.make(); break; } catch (e) { qr = null; } }
+  if (!qr) return null;
+  const n = qr.getModuleCount(), cell = 8, pad = 4 * cell, size = n * cell + pad * 2;
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, size, size); x.fillStyle = '#2F2C28';
+  for (let r = 0; r < n; r++) for (let q = 0; q < n; q++) if (qr.isDark(r, q)) x.fillRect(pad + q * cell, pad + r * cell, cell, cell);
+  return c;
+}
+function openQr(o) {
+  let m = $('qrModal'); if (m) m.remove();
+  m = dEl('div', 'modal'); m.id = 'qrModal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-label', o.label + ' QR');
+  const sh = dEl('div', 'sheet qrsheet');
+  const x = dEl('button', 'qrx', '×'); x.type = 'button'; x.setAttribute('aria-label', '닫기'); x.onclick = () => m.remove();
+  sh.append(x, dEl('h2', '', o.icon + ' ' + o.label + '로 전하기'));
+  const cv = qrCanvas(o.link);
+  if (cv) { cv.className = 'qrimg'; cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', '선물 링크 QR 코드'); sh.append(cv); }
+  else sh.append(dEl('p', 'qrhint', 'QR을 만들지 못했어요. 아래 링크 복사를 이용해 주세요.'));
+  sh.append(dEl('p', 'qrhint', o.hint));
+  const acts = dEl('div', 'qracts');
+  const main = dEl('button', 'qrmain', o.sendLabel); main.type = 'button'; main.onclick = o.fn;
+  const save = dEl('button', 'qrsave', 'QR 이미지 저장'); save.type = 'button';
+  save.onclick = () => { if (!cv) return; track('gift_qr_saved', { channel: o.key }); cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'manoman-gift-qr.png'; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }); };
+  const cp = dEl('button', 'qrsave', '링크 복사'); cp.type = 'button';
+  cp.onclick = async () => { track('gift_share_clicked', { channel: 'link' }); toast((await copyText(o.link)) ? '링크를 복사했어요' : '복사하지 못했어요'); };
+  acts.append(main, save, cp); sh.append(acts); m.append(sh);
+  m.addEventListener('click', e => { if (e.target === m) m.remove(); });
+  document.body.append(m); m.classList.add('open'); main.focus();
+}
 function showShare(d) {
   // 선물 정보는 링크 뒤의 # 부분에 담아요 (서버로 보내지 않음) → gift.html 에서 보여줘요
   const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
@@ -510,23 +548,23 @@ function showShare(d) {
   const area = $('shareArea'); area.hidden = false; area.textContent = '';
   const h = dEl('h2', '', '선물을 직접 전해 보세요'); area.append(h);
   const opts = dEl('div', 'opts');
-  const opt = (icon, label, fn) => { const b = dEl('button'); b.type = 'button'; b.append(dEl('span', 'ic', icon), document.createTextNode(label)); b.onclick = fn; opts.append(b); };
+  const opt = (icon, label, fn, key, sendLabel, hint) => { const b = dEl('button'); b.type = 'button'; b.append(dEl('span', 'ic', icon), document.createTextNode(label)); b.onclick = () => { track('gift_qr_opened', { channel: key }); openQr({ icon, label, link, fn, key, sendLabel, hint }); }; opts.append(b); };
   opt('💬', '문자', async () => {
     track('gift_share_clicked', { channel: 'sms' });
     const num = String(d.tel).replace(/\D/g, '');
     await copyText(text);
     location.href = 'sms:' + num + (ios ? '&' : '?') + 'body=' + encodeURIComponent(text);
     if (!mobile) toast('문자 내용을 복사했어요. 휴대폰 문자 앱에 붙여넣어 보내 주세요');
-  });
+  }, 'sms', mobile ? '문자 앱으로 보내기' : '문자 내용 복사하기', '받는 분 휴대폰 카메라로 QR을 찍으면 선물 페이지가 바로 열려요.');
   opt('💛', '카카오톡', async () => {
     track('gift_share_clicked', { channel: 'kakao' });
     if (mobile && navigator.share) { try { await navigator.share({ title: subject, text, url: link }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
     toast((await copyText(text)) ? '내용을 복사했어요. 카카오톡 대화창에 붙여넣어 보내 주세요' : '복사하지 못했어요. 아래 링크를 직접 복사해 주세요');
-  });
+  }, 'kakao', mobile ? '카카오톡으로 보내기' : '카카오톡용 내용 복사하기', 'QR 이미지를 저장해 카카오톡 대화창에 보내거나, 받는 분이 카메라로 바로 찍게 해 주세요.');
   opt('✉️', '이메일', () => {
     track('gift_share_clicked', { channel: 'email' });
     location.href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(text);
-  });
+  }, 'email', '메일 앱으로 보내기', '받는 분 휴대폰 카메라로 QR을 찍거나, QR 이미지를 메일에 첨부해 보내 주세요.');
   area.append(opts);
   area.append(dEl('div', 'pre', text));
   const row = dEl('div', 'copyrow'), inp = dEl('input'); inp.readOnly = true; inp.value = link; inp.setAttribute('aria-label', '선물 링크'); inp.onfocus = () => inp.select();
@@ -537,5 +575,6 @@ function showShare(d) {
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); });
 </script>
+<script src="qrcode.js"></script>
 </body>
 </html>
