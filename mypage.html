@@ -178,6 +178,7 @@ th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{c
 </main>
 <div class="toast" id="toast"></div>
 
+<script src="login-modal.js"></script>
 <script>
 const CAPS={
  bright:{n:"브라이트닝",d:"칙칙하고 피곤해 보이는 톤을 맑게 정돈해."},
@@ -194,7 +195,7 @@ const KEY="mom_mypage_mock";
 // 가정: 다음 배송 2026-12-15, 변경 마감 3일 전
 const NEXT="12월 15일", DEADLINE="12월 12일";
 const me=(()=>{try{return JSON.parse(localStorage.getItem("mom_session"))}catch(e){return null}})();
-if(!me){location.replace("login.html?next=mypage.html")}
+if(!me){MomLogin.open({next:"mypage.html",lead:"마이페이지를 보려면 로그인해 주세요.",onClose:()=>{location.href="landing.html"}})}
 const SK=KEY+":"+(me?me.email:"");
 let st=null;try{st=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
 if(me&&!st){st={name:me.name,sub:false,combo:["calm","hydra"],prev:["calm","hydra"],hist:[]};localStorage.setItem(SK,JSON.stringify(st))}
