@@ -498,6 +498,19 @@ footer .logo{font-size:26px}
 .lib-card>button.open:hover>*{transform:scale(1.035)}
 .lib-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);color:var(--ink);font-size:11.5px;font-weight:500;border-radius:99px;padding:3px 10px;pointer-events:none}
 .lib-cap{display:block;margin:14px 2px 2px;font-size:16px;font-weight:600;letter-spacing:-.03em}
+/* ===== 후기(Reviews) 카드 ===== */
+.vc-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:34px}
+.vc{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:12px;padding:24px 22px 20px}
+.vc-top{display:flex;justify-content:space-between;align-items:center}
+.vc-stars{color:#4F4A44;letter-spacing:.06em;font-size:15px}
+.vc-stars i{font-style:normal;color:#D6D0C7}
+.vc-who{font-size:12px;color:var(--muted);background:var(--soft);border-radius:99px;padding:3px 10px}
+.vc h3{font-size:17px;line-height:1.35}
+.vc p{font-size:14.5px;line-height:1.7;color:var(--muted);word-break:keep-all}
+.vc-foot{margin-top:auto;padding-top:10px;display:grid;gap:8px;justify-items:start}
+.vc-meta{font-size:12px;color:var(--muted)}
+@media (max-width:1180px){.vc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.vc-grid{grid-template-columns:1fr}}
 /* ===== FAQ (랜딩 톤: 웜 그레이지, 열고 닫는 목록) ===== */
 #faq{scroll-margin-top:68px}
 .faq-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
@@ -513,7 +526,6 @@ footer .logo{font-size:26px}
 .faq-list summary:focus-visible{outline:2px solid #4F4A44;outline-offset:2px;border-radius:6px}
 .faq-list details p{padding:0 48px 24px 4px;font-size:15.5px;line-height:1.75;color:var(--muted);word-break:keep-all}
 @media (max-width:860px){.faq-in{grid-template-columns:1fr;gap:26px}.faq-head{position:static}.faq-list summary{font-size:16px;padding:18px 2px}.faq-list details p{padding:0 8px 20px 2px}}
-.lib-q{margin:6px 2px 10px;font-size:13.5px;line-height:1.6;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 .lib-who{display:block;margin:0 2px 10px;font-size:13px;color:var(--muted)}
 .lib-combo{display:inline-flex;align-items:center;gap:7px;background:var(--soft);border-radius:99px;padding:5px 12px;font-size:12.5px}
 .lib-combo i{width:9px;height:9px;border-radius:50%;box-shadow:inset 1px 1px 3px rgba(255,255,255,.8)}
@@ -719,6 +731,65 @@ footer .logo{font-size:26px}
         <li>CGMP 인증 공장 제조</li><li>제조일자 표기</li><li>소량 생산</li>
       </ul>
       <p class="small">※ 인증·검사·배송 기간은 시안용 예시예요.</p>
+    </div>
+  </section>
+
+  <section class="mx" id="voices">
+    <div class="in">
+      <span class="eyebrow">Reviews <span class="ex">예시</span></span>
+      <h2>써 본 사람들 이야기</h2>
+      <p class="lead">직접 쓰는 사람, 그리고 선물해 준 사람들의 후기야.</p>
+      <ul class="vc-grid">
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>아침이 편해졌어요</h3>
+          <p>스킨 로션을 따로 바르는 게 귀찮았는데, 캡슐 두 개 누르고 흔들면 끝이라 아침이 빨라졌어요. 면도하고 바를 때도 편안한 느낌이에요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#3B9BE8"></i>진정 + 수분</span><span class="vc-meta">남성 · 30대 초반 · 구독 6개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>남자친구가 먼저 챙겨요</h3>
+          <p>고르기 귀찮다던 사람이 요즘은 캡슐 터뜨리는 재미에 먼저 바르더라고요. 매달 택배 오는 것도 은근히 기다린대요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#F2D43A"></i><i style="background:#3B9BE8"></i>브라이트닝 + 수분</span><span class="vc-meta">여성 · 20대 후반 · 선물 구독 4개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 4개">★★★★<i>★</i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>끈적임이 없어요</h3>
+          <p>오후엔 번들거리는 편인데, 바르고 나서 끈적이지 않아서 여름에도 부담이 없었어요. 향이 없는 것도 마음에 들어요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#1FB3AD"></i><i style="background:#3B9BE8"></i>피지·모공 + 수분</span><span class="vc-meta">남성 · 20대 후반 · 구독 3개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>성분표부터 확인하는 사람에게</h3>
+          <p>제 스킨을 몰래 쓰던 사람이라 성분표부터 확인하고 샀어요. 무향에 무알코올이라 안심하고 계속 보내고 있어요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#F0813A"></i>진정 + 장벽·영양</span><span class="vc-meta">여성 · 30대 초반 · 선물 구독 7개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>아버지께 보냈어요</h3>
+          <p>화장품 쓰는 걸 쑥스러워하셨는데, 캡슐만 누르면 된다니까 편하게 쓰세요. 매달 오는 게 안부를 전하는 느낌이라 좋아요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#3B9BE8"></i><i style="background:#E8508F"></i>수분 + 탄력</span><span class="vc-meta">남성 · 40대 초반 · 선물 구독 5개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 4개">★★★★<i>★</i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>겨울이라 진단을 다시 했어요</h3>
+          <p>날이 추워지니 건조하게 당겨서 진단을 다시 했더니 조합이 바뀌었어요. 계절 따라 새로 고를 수 있어서 좋아요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#3B9BE8"></i><i style="background:#F0813A"></i>수분 + 장벽·영양</span><span class="vc-meta">남성 · 40대 초반 · 구독 9개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">쓰는 사람</span></div>
+          <h3>병이 예뻐서 두고 싶어요</h3>
+          <p>욕실 선반에 올려놓으면 깔끔해 보여요. 캡슐이 톡 터지는 게 재밌어서 매일 아침이 조금 기대돼요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#F2D43A"></i><i style="background:#2EA84F"></i>브라이트닝 + 진정</span><span class="vc-meta">남성 · 20대 중반 · 구독 2개월 · 예시</span></div>
+        </li>
+        <li class="vc">
+          <div class="vc-top"><span class="vc-stars" role="img" aria-label="별 5개 중 5개">★★★★★<i></i></span><span class="vc-who">사준 사람</span></div>
+          <h3>기념일 선물로 했어요</h3>
+          <p>메시지 카드까지 같이 보낼 수 있어서 선물하기 좋았어요. 받는 사람이 링크로 열어서 캡슐을 직접 골랐다고 해요.</p>
+          <div class="vc-foot"><span class="lib-combo"><i style="background:#2EA84F"></i><i style="background:#3B9BE8"></i>진정 + 수분</span><span class="vc-meta">여성 · 20대 중반 · 선물 구독 2개월 · 예시</span></div>
+        </li>
+      </ul>
+      <p class="small">※ 시안용 예시 후기입니다. 실제 고객 후기가 아니며, 공개 전 실제 후기로 교체됩니다.</p>
     </div>
   </section>
 
@@ -1190,18 +1261,18 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 /* 후기를 늘리려면 아래 목록에 한 줄씩 추가하면 됩니다. */
 (function(){
   const LIB = [
-    { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@예시_01", q:"남자친구 생일에 보냈는데 영상 찍어서 보내줬어요. 두 색이 섞이는 게 신기하대요.", item:"진정 + 수분" },
-    { src:"review/intact.jpg", cap:"터뜨리기 전",        who:"@예시_02", q:"병이 예뻐서 처음엔 책상에 그냥 올려놨어요. 터뜨리기 전 모습이 은근 마음에 들어요.", item:"브라이트닝 + 수분" },
-    { src:"review/zoom.mp4",   cap:"캡슐 두 알",          who:"@예시_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
-    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@예시_04", q:"톡 터지는 맛에 아침에 일어남. 이거 하나로 세수 끝나고 할 일이 끝나요.", item:"진정 + 장벽·영양" },
-    { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@예시_05", q:"남편이 흔들어서 섞는 게 재밌대요. 귀찮아하던 사람이 요즘은 먼저 챙겨요.", item:"진정 + 수분" },
-    { src:"review/product.webp", cap:"MAN O MAN",        who:"@예시_06", q:"향이 없어서 부담 없고, 바르고 나서 끈적임도 덜해서 좋아요.", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_beige.jpg", cap:"아침 세안 후", who:"@예시_07", q:"아침에 세수하고 바로 쓰기 좋다고 하더라고요. 선물 카드에 쓴 말도 읽었대요.", item:"진정 + 수분" },
-    { src:"review/tone_ph_marble.jpg", cap:"욕실 선반 위", who:"@예시_08", q:"욕실 선반에 올려놓으면 깔끔해 보여요. 병이 지저분해 보이지 않아서 마음에 들어요.", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_close.jpg", cap:"캡슐 가까이", who:"@예시_09", q:"친구 생일 선물이었는데 캡슐 색 보고 이게 뭐냐면서 먼저 열어봤대요.", item:"진정 + 장벽·영양" },
-    { src:"review/tone_ph_three.jpg", cap:"이번 주 세 병", who:"@예시_10", q:"이번 주에 세 병 썼어요. 면도하고 나서 바르면 편안한 느낌이라 자주 손이 가요.", item:"브라이트닝 + 수분" },
-    { src:"review/tone_ph_lay.jpg", cap:"눕혀 놓고 한 컷", who:"@예시_11", q:"선물 고를 때마다 고민이었는데 매달 오니까 계속 생각해 주는 느낌이라 좋대요.", item:"진정 + 수분" },
-    { src:"review/tone_ph_tray.jpg", cap:"일주일치 한 상자", who:"@예시_12", q:"한 상자에 담겨 오니까 일주일 동안 신경 쓸 게 없어요. 하나씩 꺼내 쓰면 끝.", item:"진정 + 수분" }
+    { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@예시_01", item:"진정 + 수분" },
+    { src:"review/intact.jpg", cap:"터뜨리기 전",        who:"@예시_02", item:"브라이트닝 + 수분" },
+    { src:"review/zoom.mp4",   cap:"캡슐 두 알",          who:"@예시_03", item:"브라이트닝 + 수분" },
+    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@예시_04", item:"진정 + 장벽·영양" },
+    { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@예시_05", item:"진정 + 수분" },
+    { src:"review/product.webp", cap:"MAN O MAN",        who:"@예시_06", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_beige.jpg", cap:"아침 세안 후", who:"@예시_07", item:"진정 + 수분" },
+    { src:"review/tone_ph_marble.jpg", cap:"욕실 선반 위", who:"@예시_08", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_close.jpg", cap:"캡슐 가까이", who:"@예시_09", item:"진정 + 장벽·영양" },
+    { src:"review/tone_ph_three.jpg", cap:"이번 주 세 병", who:"@예시_10", item:"브라이트닝 + 수분" },
+    { src:"review/tone_ph_lay.jpg", cap:"눕혀 놓고 한 컷", who:"@예시_11", item:"진정 + 수분" },
+    { src:"review/tone_ph_tray.jpg", cap:"일주일치 한 상자", who:"@예시_12", item:"진정 + 수분" }
   ];
   const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
   const isVideo = s => /\.(mp4|webm)$/i.test(s);
@@ -1216,7 +1287,6 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
       <span class="lib-tag">${r.src.includes("ph_")?"임시 사진":"AI 연출"}</span>
     </div>
     <b class="lib-cap">${r.cap}</b>
-    ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
     <span class="lib-who">${buyer(i)?"사준 사람":"쓰는 사람"} · 예시</span>
     <span class="lib-combo">${r.item.split(" + ").map(n=>`<i style="background:${COLOR[n]}"></i>`).join("")}${r.item}</span>
   </li>`).join("");
