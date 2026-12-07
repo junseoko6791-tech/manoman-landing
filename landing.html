@@ -612,12 +612,6 @@ footer .logo{font-size:26px}
 </head>
 <body>
 
-<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내">
-  <p><b>POP-UP STORE</b><span class="pb-main">맨오맨 팝업스토어 오픈</span><span class="pb-info">00월 00일 – 00일 · 장소 미정 <em>예시</em></span><span class="pb-perk">방문하면 캡슐 샘플 · 현장 피부진단</span></p>
-  <button type="button" class="pb-x" id="popbarX" aria-label="팝업스토어 안내 닫기">&times;</button>
-</div>
-<script>try{if(sessionStorage.getItem('popbar_x')==='1')document.getElementById('popbar').hidden=true;}catch(e){}</script>
-<div class="topbar">첫 구독 30% 할인</div>
 <header class="nav">
   <div class="in">
     <a class="logo" href="#top" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a>
@@ -631,6 +625,11 @@ footer .logo{font-size:26px}
     <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독/구독권</a></div>
   </div>
 </header>
+<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내">
+  <p><b>POP-UP STORE</b><span class="pb-main">맨오맨 팝업스토어 오픈</span><span class="pb-info">00월 00일 – 00일 · 장소 미정 <em>예시</em></span><span class="pb-perk">방문하면 캡슐 샘플 · 현장 피부진단</span></p>
+  <button type="button" class="pb-x" id="popbarX" aria-label="팝업스토어 안내 닫기">&times;</button>
+</div>
+<script>try{if(sessionStorage.getItem('popbar_x')==='1')document.getElementById('popbar').hidden=true;}catch(e){}</script>
 
 <main id="top">
   <section class="hero">
