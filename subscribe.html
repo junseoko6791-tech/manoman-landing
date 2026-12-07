@@ -228,8 +228,8 @@ const me = Auth.current();   // 로그인 전에도 둘러볼 수 있고, 결제
 function needLogin() {
   if (Auth.current()) return false;
   track('checkout_login_required', {});
-  if (window.MomLogin) window.MomLogin.open({ view: 'signup', next: 'subscribe.html' + location.search, lead: '결제하려면 먼저 가입하거나 로그인해 주세요.' });
-  else location.href = 'signup.html?next=' + encodeURIComponent('subscribe.html' + location.search);
+  if (window.MomLogin) window.MomLogin.open({ view: 'login', next: 'subscribe.html' + location.search, lead: '결제하려면 먼저 로그인해 주세요.' });
+  else location.href = 'login.html?next=' + encodeURIComponent('subscribe.html' + location.search);
   return true;
 }
 Auth.renderNav(document.getElementById('navr'));
