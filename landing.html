@@ -628,6 +628,126 @@ footer .logo{font-size:26px}
     </div>
   </section>
 
+  <section class="mx wy" id="why">
+    <style>
+    .wy-grid{display:grid;grid-template-columns:1fr 380px;gap:64px;align-items:center}
+    .wy .lead{color:var(--muted);font-size:17px;max-width:480px;margin-bottom:30px}
+    .wy-list{list-style:none;display:grid;gap:10px;max-width:520px;margin-bottom:30px}
+    .wy-list li{display:grid;grid-template-columns:44px 1fr;gap:2px 14px;background:var(--surface);border-radius:14px;padding:16px 18px;opacity:.45;transform:scale(.985);transition:.4s}
+    .wy-list li.on{opacity:1;transform:none;box-shadow:0 8px 24px rgba(60,45,30,.08)}
+    .wy-list i{grid-row:span 2;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:600;color:var(--accent);transition:.4s;align-self:center}
+    .wy-list li.on i{background:var(--accent);color:var(--accent-ink)}
+    .wy-list b{font-size:16.5px;font-weight:600}
+    .wy-list span{font-size:14px;color:var(--muted)}
+    .wy-act{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px}
+    .wy-replay{color:var(--muted);font-size:14px;text-decoration:underline}
+    .wy-phone{width:100%;max-width:380px;margin:0 auto;background:var(--ink);border-radius:40px;padding:11px;box-shadow:0 30px 60px rgba(60,45,30,.28)}
+    .wy-scr{background:var(--bg);border-radius:30px;overflow:hidden;height:640px;display:flex;flex-direction:column}
+    .wy-hd{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+    .wy-av{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--accent)}
+    .wy-hd b{font-size:15px;font-weight:600;display:block;line-height:1.2}.wy-hd small{font-size:11.5px;color:var(--muted)}
+    .wy-msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:7px;scroll-behavior:smooth;scrollbar-width:none}
+    .wy-msgs::-webkit-scrollbar{display:none}
+    .wy-day{align-self:center;font-size:11.5px;color:var(--muted);background:rgba(47,44,40,.06);border-radius:99px;padding:3px 12px;margin:2px 0 6px}
+    .wy-row{display:flex;flex-direction:column;max-width:80%;animation:wypop .28s ease-out}
+    .wy-row.me{align-self:flex-end;align-items:flex-end}.wy-row.you{align-self:flex-start;align-items:flex-start}
+    .wy-nm{font-size:11.5px;color:var(--muted);margin:0 6px 3px}
+    .wy-bub{padding:10px 14px;border-radius:18px;font-size:14.5px;line-height:1.5}
+    .wy-row.me .wy-bub{background:var(--accent);color:var(--accent-ink);border-bottom-right-radius:5px}
+    .wy-row.you .wy-bub{background:var(--surface);color:var(--ink);border-bottom-left-radius:5px}
+    .wy-tag{margin:5px 6px 0;font-size:11.5px;color:var(--accent);background:var(--soft);border-radius:99px;padding:2px 10px;font-weight:600}
+    .wy-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;width:230px;font-size:13.5px;margin-top:6px;color:var(--ink)}
+    .wy-card small{color:var(--muted);font-size:11.5px;display:block;margin-bottom:6px}
+    .wy-card b{display:block;font-size:15.5px;font-weight:600;margin-bottom:2px}
+    .wy-caps{display:flex;gap:6px;margin-top:10px}.wy-caps span{width:20px;height:20px;border-radius:50%}
+    .wy-typing{align-self:flex-start;background:var(--surface);border-radius:18px;border-bottom-left-radius:5px;padding:12px 15px;display:flex;gap:4px}
+    .wy-typing.me{align-self:flex-end;background:var(--accent)}
+    .wy-typing i{width:6px;height:6px;border-radius:50%;background:#bbb4aa;animation:wyb 1s infinite}.wy-typing.me i{background:#d7d0c6}
+    .wy-typing i:nth-child(2){animation-delay:.15s}.wy-typing i:nth-child(3){animation-delay:.3s}
+    .wy-ft{padding:12px 16px;border-top:1px solid var(--line);background:var(--surface);font-size:13px;color:var(--muted);display:flex;justify-content:space-between}
+    @keyframes wyb{0%,60%,100%{transform:translateY(0);opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+    @keyframes wypop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    @media (max-width:900px){.wy-grid{grid-template-columns:1fr;gap:40px}.wy-scr{height:600px}}
+    @media (prefers-reduced-motion:reduce){.wy-row{animation:none}.wy-msgs{scroll-behavior:auto}}
+    </style>
+    <div class="in wy-grid">
+      <div>
+        <span class="eyebrow">Why MAN O MAN <span class="ex">예시</span></span>
+        <h2>남친 화장품,<br>이제 네가 안 골라도 돼</h2>
+        <p class="lead">메신저로 대화하듯 읽어 봐. 우리 제품을 왜 써야 하는지, 대화 속에서 하나씩 풀려.</p>
+        <ul class="wy-list" id="wyList">
+          <li data-w="1"><i>01</i><b>고민은 두 알로</b><span>진단하면 7종 중 캡슐 두 개만 골라 줘.</span></li>
+          <li data-w="2"><i>02</i><b>쓰는 순간에 섞기</b><span>한 번 분량 앰플이라 터뜨려 섞으면 끝.</span></li>
+          <li data-w="3"><i>03</i><b>챙기는 건 우리가</b><span>다시 주문하는 일을 구독이 대신해.</span></li>
+          <li data-w="4"><i>04</i><b>성분은 다 열어 둬</b><span>무엇이 들었는지 전 성분을 공개해.</span></li>
+        </ul>
+        <div class="wy-act"><a class="btn" href="#diagnosis">남친 피부 진단하기</a><button type="button" class="wy-replay" id="wyReplay">처음부터 다시 보기</button></div>
+        <p class="small">※ 대화는 예시예요.</p>
+      </div>
+      <div class="wy-phone" id="wyPhone"><div class="wy-scr">
+        <div class="wy-hd"><div class="wy-av">남친</div><div><b>내 남친</b><small>방금 전</small></div></div>
+        <div class="wy-msgs" id="wyMsgs" aria-live="off"></div>
+        <div class="wy-ft"><span>메시지 입력…</span><span>전송</span></div>
+      </div></div>
+    </div>
+    <script>
+    (function(){
+      var C=["#f2d43a","#2fa84f","#3a9be8","#f0803a","#1fb3ad","#e8508f","#8a4fd8"];
+      var S=[
+        {d:"오늘 오후 9:12"},
+        {w:"me",t:"야 이번에 스킨케어 새로 사줄까?"},
+        {w:"you",t:"또 뭘 사ㅋㅋ 나 그냥 비누로 씻는데"},
+        {w:"me",t:"면도하고 나면 따갑다며"},
+        {w:"you",t:"그건 그렇긴 한데 종류가 너무 많아서 뭐가 뭔지 모르겠어"},
+        {w:"me",t:"그래서 이건 질문 6개만 답하면 돼. 지금 피부에 맞는 걸 골라 줘",card:true},
+        {w:"you",t:"캡슐 두 개만? 그걸로 충분해?"},
+        {w:"me",t:"응 고민 두 개만 잡아 주는 거야. 7종 중에서 두 개만 담아서 와",why:1},
+        {w:"you",t:"근데 병 여러 개 순서대로 바르는 건 귀찮은데"},
+        {w:"me",t:"한 번 쓸 분량이라 캡슐 꾹 눌러서 터뜨리고 흔들면 끝이야. 쓰기 직전에 섞이는 거라 딴 자리에서 바로 써도 돼",why:2},
+        {w:"you",t:"그럼 다 쓰면 또 사야 하잖아"},
+        {w:"me",t:"그건 내가 안 해도 돼. 구독하면 매달 집 앞으로 오거든",why:3},
+        {w:"you",t:"성분은? 막 이상한 거 들어 있는 거 아니지"},
+        {w:"me",t:"전 성분 다 공개해 놨어. 무향 무알코올이고 (진짜 숨길 게 없대)",why:4},
+        {w:"you",t:"그럼 해볼까ㅋㅋ"},
+        {w:"me",t:"고르기 귀찮지? 내가 해줄게."}
+      ];
+      var box=document.getElementById('wyMsgs'),lis=[].slice.call(document.querySelectorAll('#wyList li'));
+      var run=0,started=false,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
+      function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+      function bottom(){box.scrollTop=box.scrollHeight}
+      function add(m){
+        if(m.d){var e=document.createElement('div');e.className='wy-day';e.textContent=m.d;box.appendChild(e);return}
+        var r=document.createElement('div');r.className='wy-row '+m.w;
+        r.innerHTML=(m.w==='me'?'':'<span class="wy-nm">남친</span>')+'<div class="wy-bub">'+m.t+'</div>';
+        if(m.card){var c=document.createElement('div');c.className='wy-card';
+          c.innerHTML='<small>30초 피부 진단</small><b>진정 + 수분</b><span style="color:var(--muted)">면도 후 예민한 피부에 맞춘 조합</span><div class="wy-caps"><span style="background:'+C[1]+'"></span><span style="background:'+C[2]+'"></span></div>';r.appendChild(c)}
+        if(m.why){var t=document.createElement('span');t.className='wy-tag';t.textContent='이유 '+m.why;r.appendChild(t);
+          lis.forEach(function(li){li.classList.toggle('on',+li.dataset.w<=m.why)})}
+        box.appendChild(r);bottom();
+      }
+      async function play(){
+        var id=++run;box.innerHTML='';lis.forEach(function(l){l.classList.remove('on')});
+        for(var i=0;i<S.length;i++){
+          var m=S[i];if(id!==run)return;
+          if(!m.d&&!reduce){
+            var t=document.createElement('div');t.className='wy-typing'+(m.w==='me'?' me':'');t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);bottom();
+            await sleep(Math.min(1300,500+m.t.length*14));
+            t.remove();if(id!==run)return;
+          }
+          add(m);
+          if(!reduce)await sleep(m.d?200:350);
+        }
+      }
+      document.getElementById('wyReplay').onclick=play;
+      var ph=document.getElementById('wyPhone');
+      function go(){if(started)return;started=true;window.removeEventListener('scroll',chk);play()}
+      function chk(){var r=ph.getBoundingClientRect(),h=window.innerHeight;if(r.top<h*.65&&r.bottom>h*.35)go()}
+      if('IntersectionObserver' in window){new IntersectionObserver(function(es){if(es[0].isIntersecting)go()},{threshold:.35}).observe(ph)}
+      window.addEventListener('scroll',chk,{passive:true});chk();
+    })();
+    </script>
+  </section>
+
   <section id="how">
     <div class="in">
       <span class="eyebrow">How to use</span>
