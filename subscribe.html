@@ -49,7 +49,8 @@
 .share .opts button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1.5px solid var(--line);border-radius:14px;font-size:14px;font-weight:600;background:#fff;transition:.15s}
 .share .opts button:hover,.share .opts button:focus-visible{border-color:var(--gold);background:var(--goldbg)}
 .share .opts .ic{font-size:24px;line-height:1}
-.share .pre{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--goldbg);font-size:13.5px;line-height:1.55;white-space:pre-line;color:var(--text)}
+.share .pre{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--goldbg);font-size:13.5px;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;word-break:break-all;color:var(--text)}
+.share .pre{word-break:keep-all;overflow-wrap:anywhere}
 .share .copyrow{display:flex;gap:8px;margin-top:10px}
 .share .copyrow input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--muted);font:inherit;font-size:13px}
 .share .copyrow button{padding:0 16px;border-radius:10px;border:1.5px solid var(--line);font-weight:600;font-size:13.5px;background:#fff;white-space:nowrap}
@@ -501,7 +502,8 @@ function showShare(d) {
   // 선물 정보는 링크 뒤의 # 부분에 담아요 (서버로 보내지 않음) → gift.html 에서 보여줘요
   const base = location.href.replace(/[?#].*$/, '').replace(/[^/]*$/, '');
   const gid = Math.random().toString(36).slice(2, 10);
-  const link = base + 'gift.html#' + new URLSearchParams({ to: d.to, from: d.from, m: d.months, msg: d.msg, g: gid }).toString();
+  const q = { to: d.to, from: d.from, m: d.months, msg: d.msg, g: gid }; Object.keys(q).forEach(k => { if (q[k] === '' || q[k] == null) delete q[k]; });
+  const link = base + 'gift.html#' + new URLSearchParams(q).toString();
   const text = [`${d.from || '내가'}${d.from ? '님이' : ''} ${d.to}님께 맨오브맨 ${d.months}개월 구독권을 선물했어요 🎁`].concat(d.msg ? ['', `"${d.msg}"`] : [], ['', '결제 없이 피부 진단하고 배송지만 적으면 받을 수 있어요.', '선물 받기: ' + link]).join('\n');
   const subject = `${d.to}님께 선물이 도착했어요 🎁`;
   const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent), ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
