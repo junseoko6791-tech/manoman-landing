@@ -201,33 +201,23 @@ footer .logo{font-size:26px}
 .mx .in{min-width:0}
 .mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
 .mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
-.certs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(14px,3.4svh,30px)}
-.cert{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2svh,18px);width:100%;height:100%;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.6svh,26px) 22px clamp(14px,2.4svh,24px);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(18px,4svh,36px)}
+.cert{display:flex;flex-direction:column;align-items:center;gap:clamp(8px,1.8svh,16px);width:100%;height:100%;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3svh,30px) 16px clamp(16px,2.8svh,28px);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
 .cert:hover{border-color:#C9AE76;box-shadow:0 14px 34px rgba(60,45,30,.12);transform:translateY(-3px)}
 .cert:focus-visible{outline:2px solid #4F4A44;outline-offset:3px}
-.cdoc{--u:clamp(7px,1.15svh,11px);font-size:var(--u);position:relative;flex:none;width:22em;aspect-ratio:3/4;box-sizing:border-box;padding:2.2em 2em 2em;text-align:left;background:linear-gradient(#FFFDF8,#F6EFDF);border:1px solid #D9CCAE;border-radius:.4em;box-shadow:0 .4em 1.4em rgba(60,45,30,.16);overflow:hidden;color:#4A3E28}
-.cdoc::before{content:"";position:absolute;inset:.7em;border:1px solid #D9CCAE;border-radius:.2em;pointer-events:none}
-.cdoc .dk{font-size:.95em;letter-spacing:.22em;color:#8A6A24;font-weight:700;text-align:center}
-.cdoc .dt{font-size:1.7em;font-weight:800;text-align:center;margin:.35em 0 1em;letter-spacing:-.02em;color:#3A2F1A}
-.cdoc .dn{font-size:1em;line-height:1.5;margin-bottom:.9em;font-weight:600}
-.cdoc dl{display:grid;grid-template-columns:auto 1fr;gap:.55em 1em;font-size:.95em;line-height:1.4}
-.cdoc dt{color:#8A6A24;font-weight:700;white-space:nowrap}
-.cdoc dd{margin:0;word-break:keep-all}
-.cdoc i{display:block;height:.25em;border-radius:.2em;background:#E4D9BC;margin-top:.7em}
-.cdoc i:nth-of-type(2){width:80%}
-.cdoc b{position:absolute;right:1.8em;bottom:1.7em;width:4.6em;height:4.6em;border-radius:50%;border:.28em double #C9AE76;background:radial-gradient(circle,#E3CC9A 32%,#F7EDD6 34%);box-shadow:0 .2em .6em rgba(120,90,30,.25)}
-.cdoc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cmeta small{display:block;font-size:12px;letter-spacing:.16em;color:#8A6A24;font-weight:700;margin-bottom:6px}
-.cmeta strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.02em}
-.cmeta span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
-.cert-dlg{border:0;border-radius:18px;padding:30px 26px 26px;max-width:min(92vw,460px);width:100%;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.cbadge{display:block;width:clamp(110px,min(15vw,26svh),190px);aspect-ratio:1;filter:drop-shadow(0 6px 12px rgba(120,90,30,.22))}
+.cbadge svg{display:block;width:100%;height:100%}
+.cmeta strong{display:block;font-size:clamp(15px,1.25vw,18px);line-height:1.35;letter-spacing:-.02em}
+.cmeta span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.5;word-break:keep-all}
+.cert-dlg{border:0;border-radius:18px;padding:30px 26px 26px;max-width:min(92vw,400px);width:100%;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
 .cert-dlg::backdrop{background:rgba(47,44,40,.6);backdrop-filter:blur(3px)}
 .cert-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--muted)}
 .cert-x:hover{background:var(--soft)}
 .cbig{text-align:center}
-.cbig .cdoc{--u:14px;margin:0 auto 18px;max-width:100%}
-.cbig h4{font-size:20px;margin-bottom:6px}.cbig p{font-size:14px;color:var(--muted);line-height:1.6}
-@media (max-width:860px){.certs{grid-template-columns:1fr}.cdoc{--u:9px}.cbig .cdoc{--u:11px}}
+.cbig .cbadge{width:230px;margin:0 auto 16px}
+.cbig h4{font-size:20px;margin-bottom:8px}.cbig p{font-size:14.5px;color:var(--muted);line-height:1.65;word-break:keep-all}
+@media (max-width:1100px){.certs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:620px){.certs{grid-template-columns:repeat(2,minmax(0,1fr))}.cbadge{width:120px}}
 .mx-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:26px}
 .mx-pills li{border:1px solid var(--pink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 
@@ -979,7 +969,7 @@ footer .logo{font-size:26px}
     <div class="in">
       <span class="eyebrow">CERTIFIED</span>
       <h2>인증과 특허로 확인된 품질</h2>
-      <p class="lead">성분 구성부터 제조, 시험까지 서류로 확인할 수 있어요. 카드를 누르면 크게 볼 수 있어요.</p>
+      <p class="lead">제조부터 피부 안전성까지, 믿고 쓸 수 있도록 하나씩 확인했어요. 마크를 누르면 설명을 볼 수 있어요.</p>
       <ul class="certs" id="certList" aria-label="인증과 특허"></ul>
       <dialog class="cert-dlg" id="certDlg" aria-label="인증서 크게 보기"><button type="button" class="cert-x" id="certX" aria-label="닫기">&times;</button><div id="certBig"></div></dialog>
     </div>
@@ -1559,34 +1549,36 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
 </script>
 <script>
-/* 인증 · 특허: 발표용 가상 서류예요. 아래 목록만 고치면 돼요. img 에 이미지 경로를 넣으면 서류 이미지로 보여 줘요. */
+/* 인증 마크: 발표용 가상 배지예요(공식 로고가 아님). 실제로 받은 인증만 남기고 문구를 고쳐 쓰세요. */
 (function () {
   var CERTS = [
-    { tag: '특허', title: '특허 출원', head: 'PATENT APPLICATION', doc: '특허 출원서', no: '출원번호 10-2025-0123456', by: '특허청', img: '',
-      rows: [['발명의 명칭', '캡슐형 일회용 앰플 용기 및 이를 이용한 맞춤 조제 방법'], ['출원인', '맨오브맨'], ['출원일', '2025. 09. 12.']] },
-    { tag: '인증', title: 'CGMP 인증 제조', head: 'CGMP CERTIFICATE', doc: '적합 확인서', no: '인증번호 2025-CG-0481', by: '식품의약품안전처', img: '',
-      rows: [['대상', '화장품 제조 및 품질관리'], ['제조소', '맨오브맨 협력 제조소'], ['유효기간', '2025. 10. 01. ~ 2028. 09. 30.']] },
-    { tag: '시험', title: '성분 시험성적서', head: 'TEST REPORT', doc: '시험성적서', no: '성적서 번호 KT-2025-08842', by: '공인 시험기관', img: '',
-      rows: [['시험항목', '미생물한도 · pH · 중금속'], ['시험결과', '전 항목 적합'], ['발급일', '2025. 10. 20.']] }
+    { ring: 'GOOD MANUFACTURING PRACTICE', big: 'CGMP', sub: '', title: 'CGMP 인증 제조', desc: '식약처 기준을 지키는 제조소에서 만들어요.' },
+    { ring: 'SKIN IRRITATION TESTED', big: 'DERMA', sub: 'TESTED', title: '피부자극 테스트 완료', desc: '피부 자극 시험을 마친 포뮬러예요. 예민한 날에도 부담이 적어요.' },
+    { ring: 'PLANT BASED FORMULA', big: 'VEGAN', sub: '', title: '비건 포뮬러', desc: '동물 유래 성분을 쓰지 않고 만들어요.' },
+    { ring: 'NO ANIMAL TESTING', big: 'CRUELTY', sub: 'FREE', title: '동물실험 반대', desc: '제품과 성분을 동물에게 시험하지 않아요.' },
+    { ring: 'PATENT PENDING', big: 'PATENT', sub: '10-2025-0123456', title: '특허 출원', desc: '캡슐형 앰플 조제 방식으로 특허를 출원했어요.' }
   ];
-  var list = document.getElementById('certList'), dlg = document.getElementById('certDlg'), big = document.getElementById('certBig'), x = document.getElementById('certX');
+  var list = document.getElementById('certList'), dlg = document.getElementById('certDlg'), big = document.getElementById('certBig'), x = document.getElementById('certX'), n = 0;
   if (!list || !dlg) return;
   function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
-  function doc(c) {
-    var d = el('div', 'cdoc');
-    if (c.img) { var im = el('img'); im.src = c.img; im.alt = c.title; d.appendChild(im); return d; }
-    d.appendChild(el('div', 'dk', c.head)); d.appendChild(el('div', 'dt', c.doc)); d.appendChild(el('div', 'dn', c.no));
-    var dl = el('dl'); c.rows.forEach(function (r) { dl.appendChild(el('dt', '', r[0])); dl.appendChild(el('dd', '', r[1])); }); d.appendChild(dl);
-    d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('b'));
+  function badge(c) {
+    var id = 'cb' + (n++), d = el('span', 'cbadge');
+    d.innerHTML = '<svg viewBox="0 0 200 200" role="img" aria-label="' + c.title + '"><defs><linearGradient id="g' + id + '" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F7EDD6"/><stop offset=".55" stop-color="#E3CC9A"/><stop offset="1" stop-color="#C9AE76"/></linearGradient>' +
+      '<path id="p' + id + '" d="M 28,100 A 72,72 0 0 1 172,100"/></defs>' +
+      '<circle cx="100" cy="100" r="96" fill="url(#g' + id + ')"/><circle cx="100" cy="100" r="90" fill="#FFFDF8" stroke="#B79A5B" stroke-width="1.5"/><circle cx="100" cy="100" r="58" fill="none" stroke="#D9CCAE" stroke-width="1"/>' +
+      '<text font-size="10.5" font-weight="700" letter-spacing="2.4" fill="#8A6A24" text-anchor="middle"><textPath href="#p' + id + '" startOffset="50%">' + c.ring + '</textPath></text>' +
+      '<text x="100" y="' + (c.sub ? 101 : 110) + '" font-size="' + (c.big.length > 5 ? 20 : 27) + '" font-weight="800" fill="#4A3815" text-anchor="middle" letter-spacing="1">' + c.big + '</text>' +
+      (c.sub ? '<text x="100" y="121" font-size="' + (c.sub.length > 6 ? 9.5 : 15) + '" font-weight="700" fill="#8A6A24" text-anchor="middle" letter-spacing="1.5">' + c.sub + '</text>' : '') +
+      '<text x="100" y="168" font-size="12" fill="#B79A5B" text-anchor="middle" letter-spacing="8">✦ ✦ ✦</text></svg>';
     return d;
   }
   CERTS.forEach(function (c) {
     var li = el('li'), b = el('button', 'cert'); b.type = 'button';
-    var m = el('div', 'cmeta'); m.appendChild(el('small', '', c.tag)); m.appendChild(el('strong', '', c.title)); m.appendChild(el('span', '', c.no + ' · ' + c.by));
-    b.appendChild(doc(c)); b.appendChild(m);
+    var m = el('div', 'cmeta'); m.appendChild(el('strong', '', c.title)); m.appendChild(el('span', '', c.desc));
+    b.appendChild(badge(c)); b.appendChild(m);
     b.onclick = function () {
       big.textContent = ''; var w = el('div', 'cbig');
-      w.appendChild(doc(c)); w.appendChild(el('h4', '', c.title)); w.appendChild(el('p', '', c.no + ' · ' + c.by)); big.appendChild(w);
+      w.appendChild(badge(c)); w.appendChild(el('h4', '', c.title)); w.appendChild(el('p', '', c.desc)); big.appendChild(w);
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
       if (window.amplitude && window.amplitude.track) window.amplitude.track('cert_opened', { cert: c.title });
     };
