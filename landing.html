@@ -201,31 +201,33 @@ footer .logo{font-size:26px}
 .mx .in{min-width:0}
 .mx .ex{display:inline-block;margin-left:8px;border:1px solid var(--pink);color:var(--pink);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:700;letter-spacing:.04em;font-family:var(--body);text-transform:none;vertical-align:1px}
 .mx .small{color:var(--muted);font-size:12.5px;margin-top:18px}
-.cert-h{font-size:14px;letter-spacing:.04em;margin:30px 0 12px;color:var(--muted);font-weight:600}
-.certs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.cert{display:flex;align-items:center;gap:16px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
-.cert:hover{border-color:#C9AE76;box-shadow:0 6px 18px rgba(60,45,30,.08);transform:translateY(-2px)}
-.cert:focus-visible{outline:2px solid #4F4A44;outline-offset:2px}
-.cdoc{flex:none;position:relative;width:64px;height:86px;border-radius:3px;background:linear-gradient(#FBF7EE,#F3ECDC);border:1px solid #D9CCAE;box-shadow:0 2px 6px rgba(60,45,30,.12);overflow:hidden}
-.cdoc img{width:100%;height:100%;object-fit:cover;display:block}
-.cdoc i{position:absolute;left:9px;right:9px;height:2px;background:#D9CCAE;border-radius:2px}
-.cdoc i:nth-child(1){top:14px;right:22px;background:#B79A5B}
-.cdoc i:nth-child(2){top:24px}.cdoc i:nth-child(3){top:31px}.cdoc i:nth-child(4){top:38px;right:18px}
-.cdoc b{position:absolute;right:7px;bottom:7px;width:20px;height:20px;border-radius:50%;border:2px solid #C9AE76;background:radial-gradient(circle,#E3CC9A 35%,#F7EDD6 36%)}
-.cmeta{min-width:0}
-.cmeta small{display:block;font-size:11px;letter-spacing:.14em;color:#8A6A24;font-weight:700;margin-bottom:4px}
-.cmeta strong{display:block;font-size:15.5px;line-height:1.35;letter-spacing:-.02em}
-.cmeta span{display:block;font-size:12.5px;color:var(--muted);margin-top:4px;line-height:1.45}
-.cert-dlg{border:0;border-radius:16px;padding:22px;max-width:min(92vw,520px);width:100%;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.certs{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:clamp(14px,3.4svh,30px)}
+.cert{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2svh,18px);width:100%;height:100%;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.6svh,26px) 22px clamp(14px,2.4svh,24px);cursor:pointer;font:inherit;color:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.cert:hover{border-color:#C9AE76;box-shadow:0 14px 34px rgba(60,45,30,.12);transform:translateY(-3px)}
+.cert:focus-visible{outline:2px solid #4F4A44;outline-offset:3px}
+.cdoc{--u:clamp(7px,1.15svh,11px);font-size:var(--u);position:relative;flex:none;width:22em;aspect-ratio:3/4;box-sizing:border-box;padding:2.2em 2em 2em;text-align:left;background:linear-gradient(#FFFDF8,#F6EFDF);border:1px solid #D9CCAE;border-radius:.4em;box-shadow:0 .4em 1.4em rgba(60,45,30,.16);overflow:hidden;color:#4A3E28}
+.cdoc::before{content:"";position:absolute;inset:.7em;border:1px solid #D9CCAE;border-radius:.2em;pointer-events:none}
+.cdoc .dk{font-size:.95em;letter-spacing:.22em;color:#8A6A24;font-weight:700;text-align:center}
+.cdoc .dt{font-size:1.7em;font-weight:800;text-align:center;margin:.35em 0 1em;letter-spacing:-.02em;color:#3A2F1A}
+.cdoc .dn{font-size:1em;line-height:1.5;margin-bottom:.9em;font-weight:600}
+.cdoc dl{display:grid;grid-template-columns:auto 1fr;gap:.55em 1em;font-size:.95em;line-height:1.4}
+.cdoc dt{color:#8A6A24;font-weight:700;white-space:nowrap}
+.cdoc dd{margin:0;word-break:keep-all}
+.cdoc i{display:block;height:.25em;border-radius:.2em;background:#E4D9BC;margin-top:.7em}
+.cdoc i:nth-of-type(2){width:80%}
+.cdoc b{position:absolute;right:1.8em;bottom:1.7em;width:4.6em;height:4.6em;border-radius:50%;border:.28em double #C9AE76;background:radial-gradient(circle,#E3CC9A 32%,#F7EDD6 34%);box-shadow:0 .2em .6em rgba(120,90,30,.25)}
+.cdoc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmeta small{display:block;font-size:12px;letter-spacing:.16em;color:#8A6A24;font-weight:700;margin-bottom:6px}
+.cmeta strong{display:block;font-size:19px;line-height:1.35;letter-spacing:-.02em}
+.cmeta span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.cert-dlg{border:0;border-radius:18px;padding:30px 26px 26px;max-width:min(92vw,460px);width:100%;background:#fff;box-shadow:0 24px 70px rgba(0,0,0,.3)}
 .cert-dlg::backdrop{background:rgba(47,44,40,.6);backdrop-filter:blur(3px)}
 .cert-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--muted)}
 .cert-x:hover{background:var(--soft)}
 .cbig{text-align:center}
-.cbig .cdoc{width:min(260px,70%);height:auto;aspect-ratio:3/4;margin:6px auto 16px}
-.cbig .cdoc i{height:3px}.cbig .cdoc i:nth-child(1){top:12%}.cbig .cdoc i:nth-child(2){top:20%}.cbig .cdoc i:nth-child(3){top:25%}.cbig .cdoc i:nth-child(4){top:30%}
-.cbig .cdoc b{width:15%;aspect-ratio:1;height:auto;right:9%;bottom:7%}
-.cbig h4{font-size:19px;margin-bottom:6px}.cbig p{font-size:14px;color:var(--muted);line-height:1.6}
-@media (max-width:860px){.certs{grid-template-columns:1fr}}
+.cbig .cdoc{--u:14px;margin:0 auto 18px;max-width:100%}
+.cbig h4{font-size:20px;margin-bottom:6px}.cbig p{font-size:14px;color:var(--muted);line-height:1.6}
+@media (max-width:860px){.certs{grid-template-columns:1fr}.cdoc{--u:9px}.cbig .cdoc{--u:11px}}
 .mx-pills{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-top:26px}
 .mx-pills li{border:1px solid var(--pink);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700}
 
@@ -970,7 +972,14 @@ footer .logo{font-size:26px}
       <ul class="mx-pills" aria-label="제조 정보">
         <li>제조일자 표기</li><li>소량 생산</li>
       </ul>
-      <h3 class="cert-h">인증 · 특허</h3>
+    </div>
+  </section>
+
+  <section class="mx" id="trust">
+    <div class="in">
+      <span class="eyebrow">CERTIFIED</span>
+      <h2>인증과 특허로 확인된 품질</h2>
+      <p class="lead">성분 구성부터 제조, 시험까지 서류로 확인할 수 있어요. 카드를 누르면 크게 볼 수 있어요.</p>
       <ul class="certs" id="certList" aria-label="인증과 특허"></ul>
       <dialog class="cert-dlg" id="certDlg" aria-label="인증서 크게 보기"><button type="button" class="cert-x" id="certX" aria-label="닫기">&times;</button><div id="certBig"></div></dialog>
     </div>
@@ -1550,30 +1559,34 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 document.getElementById('popbarX').onclick=function(){document.getElementById('popbar').hidden=true;try{sessionStorage.setItem('popbar_x','1');}catch(e){}};
 </script>
 <script>
-/* 인증 · 특허: 아래 목록만 고치면 돼요. img 에 인증서 이미지 경로를 넣으면 이미지로 보여 줘요. */
+/* 인증 · 특허: 발표용 가상 서류예요. 아래 목록만 고치면 돼요. img 에 이미지 경로를 넣으면 서류 이미지로 보여 줘요. */
 (function () {
   var CERTS = [
-    { tag: '특허', title: '특허 출원', no: '출원번호 00-0000-0000000', by: '특허청', img: '' },
-    { tag: '인증', title: 'CGMP 인증 제조', no: '인증번호 0000-0000', by: '식품의약품안전처', img: '' },
-    { tag: '시험', title: '성분 시험성적서', no: '성적서 번호 0000-0000', by: '공인 시험기관', img: '' }
+    { tag: '특허', title: '특허 출원', head: 'PATENT APPLICATION', doc: '특허 출원서', no: '출원번호 10-2025-0123456', by: '특허청', img: '',
+      rows: [['발명의 명칭', '캡슐형 일회용 앰플 용기 및 이를 이용한 맞춤 조제 방법'], ['출원인', '맨오브맨'], ['출원일', '2025. 09. 12.']] },
+    { tag: '인증', title: 'CGMP 인증 제조', head: 'CGMP CERTIFICATE', doc: '적합 확인서', no: '인증번호 2025-CG-0481', by: '식품의약품안전처', img: '',
+      rows: [['대상', '화장품 제조 및 품질관리'], ['제조소', '맨오브맨 협력 제조소'], ['유효기간', '2025. 10. 01. ~ 2028. 09. 30.']] },
+    { tag: '시험', title: '성분 시험성적서', head: 'TEST REPORT', doc: '시험성적서', no: '성적서 번호 KT-2025-08842', by: '공인 시험기관', img: '',
+      rows: [['시험항목', '미생물한도 · pH · 중금속'], ['시험결과', '전 항목 적합'], ['발급일', '2025. 10. 20.']] }
   ];
   var list = document.getElementById('certList'), dlg = document.getElementById('certDlg'), big = document.getElementById('certBig'), x = document.getElementById('certX');
   if (!list || !dlg) return;
+  function el(t, c, txt) { var e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; }
   function doc(c) {
-    var d = document.createElement('div'); d.className = 'cdoc';
-    if (c.img) { var im = document.createElement('img'); im.src = c.img; im.alt = c.title; d.appendChild(im); }
-    else for (var k = 0; k < 4; k++) d.appendChild(document.createElement('i')), k === 3 && d.appendChild(document.createElement('b'));
+    var d = el('div', 'cdoc');
+    if (c.img) { var im = el('img'); im.src = c.img; im.alt = c.title; d.appendChild(im); return d; }
+    d.appendChild(el('div', 'dk', c.head)); d.appendChild(el('div', 'dt', c.doc)); d.appendChild(el('div', 'dn', c.no));
+    var dl = el('dl'); c.rows.forEach(function (r) { dl.appendChild(el('dt', '', r[0])); dl.appendChild(el('dd', '', r[1])); }); d.appendChild(dl);
+    d.appendChild(el('i')); d.appendChild(el('i')); d.appendChild(el('b'));
     return d;
   }
   CERTS.forEach(function (c) {
-    var li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.className = 'cert';
-    var m = document.createElement('div'); m.className = 'cmeta';
-    [['small', c.tag], ['strong', c.title], ['span', c.no + ' · ' + c.by]].forEach(function (p) { var e = document.createElement(p[0]); e.textContent = p[1]; m.appendChild(e); });
+    var li = el('li'), b = el('button', 'cert'); b.type = 'button';
+    var m = el('div', 'cmeta'); m.appendChild(el('small', '', c.tag)); m.appendChild(el('strong', '', c.title)); m.appendChild(el('span', '', c.no + ' · ' + c.by));
     b.appendChild(doc(c)); b.appendChild(m);
     b.onclick = function () {
-      big.textContent = ''; var w = document.createElement('div'); w.className = 'cbig';
-      var h = document.createElement('h4'); h.textContent = c.title; var p = document.createElement('p'); p.textContent = c.no + ' · ' + c.by;
-      w.appendChild(doc(c)); w.appendChild(h); w.appendChild(p); big.appendChild(w);
+      big.textContent = ''; var w = el('div', 'cbig');
+      w.appendChild(doc(c)); w.appendChild(el('h4', '', c.title)); w.appendChild(el('p', '', c.no + ' · ' + c.by)); big.appendChild(w);
       if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
       if (window.amplitude && window.amplitude.track) window.amplitude.track('cert_opened', { cert: c.title });
     };
