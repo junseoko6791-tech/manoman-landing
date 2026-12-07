@@ -14,6 +14,17 @@
 .terms-list .pr small{display:block;color:var(--muted);font-size:12px}
 .order .off{color:#e5383b}
 .order .off b{color:#e5383b}
+.summary .btn{margin-top:18px}
+.modal{position:fixed;inset:0;background:rgba(47,44,40,.55);backdrop-filter:blur(3px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--surface);border-radius:18px;padding:28px;max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h3{font-size:20px;margin-bottom:4px}
+.sheet .sub{font-size:14px;color:var(--muted);margin-bottom:18px}
+.sheet .sec{margin-bottom:20px}
+.sheet .row{display:flex;gap:10px;margin-top:18px}
+.sheet .row .btn{flex:1}
+.sheet .totalline{display:flex;justify-content:space-between;align-items:baseline;padding:14px 16px;border-radius:12px;background:var(--goldbg);margin-bottom:18px;font-size:14px;color:var(--muted)}
+.sheet .totalline b{font-size:20px;color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -31,19 +42,14 @@
 
     <div class="layout">
       <form class="card" id="f" novalidate>
-        <div class="sec"><h3>플랜</h3><div class="plans" id="plans"></div></div>
+        <!-- 나를 위한 구독: 플랜 = 구독 기간 -->
+        <div class="sec" data-for="sub"><h3>플랜</h3><div class="plans terms-list" id="terms"></div></div>
 
-        <div class="sec" data-for="sub"><h3>구독 기간</h3><div class="plans terms-list" id="terms"></div></div>
+        <!-- 구독권 선물하기 -->
+        <div class="sec" data-for="gift"><h3>플랜</h3><div class="plans" id="plans"></div></div>
 
         <div class="sec" data-for="gift"><h3>선물 기간</h3>
           <div class="field" style="margin:0"><select name="months" id="months"><option value="1">1개월</option><option value="3">3개월</option><option value="6">6개월</option><option value="12">12개월</option></select></div>
-        </div>
-
-        <div class="sec" data-for="sub"><h3>배송지</h3>
-          <div class="field"><label>받는 분</label><input type="text" name="rname" autocomplete="name" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
-          <div class="field"><label>연락처</label><input type="tel" name="rtel" autocomplete="tel" placeholder="010-0000-0000"><div class="err">연락처를 입력해 주세요.</div></div>
-          <div class="field"><label>주소</label><input type="text" name="addr" autocomplete="street-address" placeholder="도로명 주소"><div class="err">주소를 입력해 주세요.</div></div>
-          <div class="field"><label>상세 주소</label><input type="text" name="addr2" placeholder="동·호수 등"></div>
         </div>
 
         <div class="sec" data-for="gift"><h3>선물 정보</h3>
@@ -57,7 +63,7 @@
           </div>
         </div>
 
-        <div class="sec"><h3>결제 수단</h3>
+        <div class="sec" data-for="gift"><h3>결제 수단</h3>
           <div class="pays">
             <label><input type="radio" name="pay" value="카드" checked>신용·체크카드</label>
             <label><input type="radio" name="pay" value="카카오페이">카카오페이</label>
@@ -67,16 +73,22 @@
           <div class="field" style="margin:8px 0 0"><div class="hint">카드 번호는 이 페이지에서 입력하지 않고, 결제창에서 안전하게 입력해요.</div></div>
         </div>
 
-        <div class="terms"><label><input type="checkbox" id="agree"><span id="agreeTxt">(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
-        <div class="field" id="agreeErr" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
-        <button class="btn btn-gold block" type="submit" id="pay" style="margin-top:12px"></button>
-        <p class="demo">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
+        <div data-for="gift">
+          <div class="terms"><label><input type="checkbox" id="agree"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
+          <div class="field" id="agreeErr" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
+          <button class="btn btn-gold block" type="submit" id="pay" style="margin-top:12px"></button>
+          <p class="demo">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
+        </div>
       </form>
 
       <aside class="card summary">
         <h3 style="font-size:16px;margin-bottom:14px">주문 요약</h3>
         <div class="order" id="order"></div>
         <div class="hint" id="note" style="font-size:12.5px;color:var(--dim)"></div>
+        <div data-for="sub">
+          <button class="btn btn-gold block" type="button" id="openPay">결제하기</button>
+          <p class="demo" style="margin-top:12px">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
+        </div>
       </aside>
     </div>
   </div>
@@ -86,6 +98,36 @@
     <div class="row" id="doneRow"></div>
   </div>
 </div></main>
+
+<!-- 결제하기 창 (나를 위한 구독): 배송지 → 결제 수단 → 결제 -->
+<div class="modal" id="payModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="sheet">
+    <h3 id="pmTitle">결제하기</h3>
+    <p class="sub">배송지를 적고 결제를 진행해요.</p>
+    <form id="pf" novalidate>
+      <div class="totalline"><span id="pmLabel">결제 금액</span><b id="pmTotal"></b></div>
+      <div class="sec"><h3 style="font-size:16px;margin-bottom:12px">배송지</h3>
+        <div class="field"><label>받는 분</label><input type="text" name="rname" autocomplete="name" placeholder="받는 분 이름"><div class="err">받는 분 이름을 입력해 주세요.</div></div>
+        <div class="field"><label>연락처</label><input type="tel" name="rtel" autocomplete="tel" placeholder="010-0000-0000"><div class="err">연락처를 입력해 주세요.</div></div>
+        <div class="field"><label>주소</label><input type="text" name="addr" autocomplete="street-address" placeholder="도로명 주소"><div class="err">주소를 입력해 주세요.</div></div>
+        <div class="field" style="margin:0"><label>상세 주소</label><input type="text" name="addr2" placeholder="동·호수 등"></div>
+      </div>
+      <div class="sec"><h3 style="font-size:16px;margin-bottom:12px">결제 수단</h3>
+        <div class="pays">
+          <label><input type="radio" name="pay2" value="카드" checked>신용·체크카드</label>
+          <label><input type="radio" name="pay2" value="카카오페이">카카오페이</label>
+          <label><input type="radio" name="pay2" value="네이버페이">네이버페이</label>
+          <label><input type="radio" name="pay2" value="토스페이">토스페이</label>
+        </div>
+        <div class="field" style="margin:8px 0 0"><div class="hint">카드 번호는 이 페이지에서 입력하지 않고, 결제창에서 안전하게 입력해요.</div></div>
+      </div>
+      <div class="terms" style="margin-top:0"><label><input type="checkbox" id="agree2"><span>(필수) 주문 내용을 확인했고 결제·환불 규정에 동의해요 <small>· 보기</small></span></label></div>
+      <div class="field" id="agree2Err" hidden><div class="err" style="display:block">결제 진행에 동의해 주세요.</div></div>
+      <div class="row"><button type="button" class="btn btn-line" id="pmClose">닫기</button><button type="submit" class="btn btn-gold" id="pmPay"></button></div>
+      <p class="demo">데모 화면이에요. 금액은 예시이고 실제로 결제되지 않아요.</p>
+    </form>
+  </div>
+</div>
 
 <script src="account.js"></script>
 <script>
@@ -99,15 +141,16 @@ const PLAN_INFO = {
   STANDARD: { label:'STANDARD · 50ml',       desc:'매일 넉넉하게 쓰는 중간형',   price:29900 },
   PREMIUM:  { label:'PREMIUM · 50ml + 향수', desc:'피부와 향까지 완성하는 풀 패키지', price:39900 }
 };
-// 구독 기간별 할인율(%). 선결제 기준. 바꾸려면 이 표만 고치면 돼요. (선물 구독권에는 적용하지 않음)
+// 구독 기간(플랜)별 할인율(%). 선결제 기준. 바꾸려면 이 표만 고치면 돼요. (선물 구독권에는 적용하지 않음)
 const TERM_DISCOUNT = { 1: 0, 3: 5, 6: 10, 12: 15 };
 const won = n => n.toLocaleString('ko-KR') + '원';
 const priceFor = (plan, months, pct) => Math.round(PLAN_INFO[plan].price * months * (1 - pct / 100) / 10) * 10;
-const $ = id => document.getElementById(id), f = $('f');
+const $ = id => document.getElementById(id), f = $('f'), pf = $('pf');
 const qs = new URLSearchParams(location.search);
 let tab = qs.get('tab') === 'gift' ? 'gift' : 'sub';
 const startPlan = PLAN_INFO[qs.get('plan')] ? qs.get('plan') : 'STANDARD';
 
+// 선물 탭의 상품 플랜 선택 (나를 위한 구독 탭에는 보이지 않고, 기본 상품 기준으로 금액을 계산)
 Object.entries(PLAN_INFO).forEach(([k, v]) => {
   const l = document.createElement('label');
   l.innerHTML = '<input type="radio" name="plan"><span><b></b><small></small></span><span class="p"></span>';
@@ -115,7 +158,7 @@ Object.entries(PLAN_INFO).forEach(([k, v]) => {
   l.querySelector('b').textContent = v.label; l.querySelector('small').textContent = v.desc; l.querySelector('.p').textContent = '월 ' + won(v.price);
   $('plans').append(l);
 });
-f.rname.value = me ? me.name : ''; f.rtel.value = me && me.tel || ''; f.from.value = me ? me.name : '';
+pf.rname.value = me ? me.name : ''; pf.rtel.value = me && me.tel || ''; f.from.value = me ? me.name : '';
 
 const row = (k, v, cls) => { const d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('b'); s.textContent = k; b.textContent = v; d.append(s, b); if (cls) d.className = cls; return d; };
 const termVal = () => { const c = f.querySelector('input[name=term]:checked'); return c ? Number(c.value) : 1; };
@@ -126,7 +169,7 @@ const state = () => {
   const full = info.price * months, total = tab === 'gift' ? full : priceFor(plan, months, pct);
   return { plan, info, months, pct, full, total };
 };
-// 구독 기간 카드: 정가(취소선) 아래에 할인율(빨간 글씨), 그 아래에 할인 적용 금액
+// 플랜(구독 기간) 카드: 정가(취소선) 아래에 할인율(빨간 글씨), 그 아래에 할인 적용 금액
 function renderTerms() {
   const box = $('terms'), plan = f.plan.value, cur = String(termVal());
   box.textContent = '';
@@ -157,16 +200,14 @@ function refresh() {
   document.querySelectorAll('[data-for]').forEach(el => el.hidden = el.dataset.for !== tab);
   $('tabSub').setAttribute('aria-selected', String(tab === 'sub')); $('tabGift').setAttribute('aria-selected', String(tab === 'gift'));
   const o = $('order'); o.textContent = '';
-  o.append(row('플랜', info.label));
   if (tab === 'gift') {
-    o.append(row('기간', months + '개월'), row('받는 분', f.to.value.trim() || '-'), row('전달', f.when.value === 'date' ? (f.date.value || '날짜 선택') : '결제 직후'));
+    o.append(row('플랜', info.label), row('기간', months + '개월'), row('받는 분', f.to.value.trim() || '-'), row('전달', f.when.value === 'date' ? (f.date.value || '날짜 선택') : '결제 직후'));
     $('note').textContent = '선물 기간이 끝나면 자동으로 결제되지 않아요.';
     $('pay').textContent = won(total) + ' 결제하기';
   } else {
-    o.append(row('구독 기간', months + '개월 (선결제)'), row('배송', '월 1회 · 총 ' + months + '회'));
+    o.append(row('플랜', months + '개월 (선결제)'), row('배송', '월 1회 · 총 ' + months + '회'));
     if (pct) { o.append(row('정가', won(full)), row('기간 할인 ' + pct + '%', '-' + won(full - total), 'off')); }
     $('note').textContent = months + '개월치를 한 번에 결제하고 매월 1회 배송돼요. 중도 해지·환불 규정은 출시 시 안내드려요.';
-    $('pay').textContent = won(total) + ' 결제 · 구독 시작';
   }
   o.append(row('결제 금액', won(total), 'total'));
 }
@@ -179,32 +220,50 @@ refresh();
 track('subscribe_page_viewed', { tab, plan: startPlan });
 
 const bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
+const phone = v => v.replace(/\D/g, '').length >= 10;
+const done = (icon, title, text, buttons) => {
+  $('doneIcon').textContent = icon; $('doneTitle').textContent = title; $('doneText').textContent = text;
+  const r = $('doneRow'); r.textContent = '';
+  buttons.forEach(([label, href, cls]) => { const a = document.createElement('a'); a.className = 'btn ' + cls; a.textContent = label; a.href = href; r.append(a); });
+  $('main').hidden = true; $('doneBox').hidden = false; $('payModal').classList.remove('open'); scrollTo(0, 0);
+};
+
+/* 나를 위한 구독: 주문 요약 아래 "결제하기" → 결제 창(배송지·결제 수단·동의) → 결제 */
+const modal = $('payModal');
+const openPay = () => {
+  const { months, total } = state();
+  $('pmLabel').textContent = '플랜 ' + months + '개월 · 결제 금액'; $('pmTotal').textContent = won(total); $('pmPay').textContent = won(total) + ' 결제';
+  pf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree2').checked = false; $('agree2Err').hidden = true;
+  modal.classList.add('open'); track('checkout_opened', { months, amount: total });
+  setTimeout(() => (pf.rname.value ? pf.addr : pf.rname).focus(), 50);
+};
+const closePay = () => modal.classList.remove('open');
+$('openPay').addEventListener('click', openPay);
+$('pmClose').addEventListener('click', closePay);
+modal.addEventListener('click', e => { if (e.target === modal) closePay(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closePay(); });
+pf.addEventListener('submit', e => {
+  e.preventDefault();
+  const ok = [bad(pf.rname, !pf.rname.value.trim()), bad(pf.rtel, !phone(pf.rtel.value)), bad(pf.addr, !pf.addr.value.trim())].every(Boolean);
+  const agreed = $('agree2').checked; $('agree2Err').hidden = agreed;
+  if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
+  const { plan, months, pct, total } = state(), method = pf.pay2.value;
+  track('subscription_started', { plan, months, discount_pct: pct, amount: total, method, demo: true });
+  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(total)}. 이제 피부 진단으로 나에게 맞는 조제 방향을 확인해 보세요. (데모 화면 · 실제 결제는 되지 않아요)`, [['피부 진단 시작', 'landing.html#diagnosis', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
+});
+
+/* 구독권 선물하기 */
 f.addEventListener('submit', e => {
   e.preventDefault();
-  const phone = v => v.replace(/\D/g, '').length >= 10;
-  let ok;
-  if (tab === 'sub') ok = [bad(f.rname, !f.rname.value.trim()), bad(f.rtel, !phone(f.rtel.value)), bad(f.addr, !f.addr.value.trim())].every(Boolean);
-  else {
-    const today = new Date().toISOString().slice(0, 10), dateOk = f.when.value !== 'date' || (f.date.value && f.date.value >= today);
-    ok = [bad(f.to, !f.to.value.trim()), bad(f.gtel, !phone(f.gtel.value)), bad(f.from, !f.from.value.trim()), f.when.value === 'date' ? bad(f.date, !dateOk) : true].every(Boolean);
-  }
+  if (tab !== 'gift') return;
+  const today = new Date().toISOString().slice(0, 10), dateOk = f.when.value !== 'date' || (f.date.value && f.date.value >= today);
+  const ok = [bad(f.to, !f.to.value.trim()), bad(f.gtel, !phone(f.gtel.value)), bad(f.from, !f.from.value.trim()), f.when.value === 'date' ? bad(f.date, !dateOk) : true].every(Boolean);
   const agreed = $('agree').checked; $('agreeErr').hidden = agreed;
   if (!ok || !agreed) { track('checkout_validation_failed', { tab }); return; }
-  const { plan, info, months, pct, total } = state(), method = f.pay.value;
-  const done = (icon, title, text, buttons) => {
-    $('doneIcon').textContent = icon; $('doneTitle').textContent = title; $('doneText').textContent = text;
-    const r = $('doneRow'); r.textContent = '';
-    buttons.forEach(([label, href, cls]) => { const a = document.createElement('a'); a.className = 'btn ' + cls; a.textContent = label; a.href = href; r.append(a); });
-    $('main').hidden = true; $('doneBox').hidden = false; scrollTo(0, 0);
-  };
-  if (tab === 'sub') {
-    track('subscription_started', { plan, months, discount_pct: pct, amount: total, method, demo: true });
-    done('🎉', me.name + '님, 구독이 시작됐어요', `${info.label} 플랜 · ${months}개월 · 결제 ${won(total)}. 이제 피부 진단으로 나에게 맞는 조제 방향을 확인해 보세요. (데모 화면 · 실제 결제는 되지 않아요)`, [['피부 진단 시작', 'landing.html#diagnosis', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
-  } else {
-    const to = f.to.value.trim(), when = f.when.value === 'date' ? f.date.value + '에' : '곧';
-    track('gift_payment_completed', { plan, months, amount: total, method, scheduled: f.when.value === 'date', demo: true });
-    done('🎁', '선물이 준비됐어요', `${to}님께 ${info.label} ${months}개월 구독권이 ${when} 전달돼요. (데모 화면 · 실제 결제·발송은 되지 않아요)`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
-  }
+  const { plan, info, months, total } = state(), method = f.pay.value;
+  const to = f.to.value.trim(), when = f.when.value === 'date' ? f.date.value + '에' : '곧';
+  track('gift_payment_completed', { plan, months, amount: total, method, scheduled: f.when.value === 'date', demo: true });
+  done('🎁', '선물이 준비됐어요', `${to}님께 ${info.label} ${months}개월 구독권이 ${when} 전달돼요. (데모 화면 · 실제 결제·발송은 되지 않아요)`, [['또 선물하기', 'subscribe.html?tab=gift', 'btn-gold'], ['홈으로', 'landing.html', 'btn-line']]);
 });
 </script>
 </body>
