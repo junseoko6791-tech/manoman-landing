@@ -43,7 +43,19 @@
 .msgs .hintline{font-size:13px;color:var(--dim);padding:2px 2px}
 .field textarea{resize:vertical}
 .card.done{padding:36px 40px}
-.card.done.wide{max-width:700px}
+.card.done.wide{max-width:700px;padding:24px 40px}
+/* 구독 후 진단 결과 화면: 스크롤 없이 한 화면에 다 보이게 크기와 여백을 줄임 */
+main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
+.card.done.wide .big{font-size:34px;line-height:1.2;margin-bottom:2px}
+.card.done.wide h1{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
+.card.done.wide .lead{font-size:14.5px}
+.card.done.wide .dg{margin-top:16px;padding-top:18px}
+.card.done.wide .dg h2{font-size:19px;margin-bottom:8px}
+.card.done.wide .dg-cap{margin-bottom:6px}
+.card.done.wide .dg-res{grid-template-columns:96px 1fr;gap:22px}
+.card.done.wide .dg-res svg{max-height:min(250px,34vh)}
+.card.done.wide .dg .btns{margin-top:16px}
+.card.done.wide .dg .btns .btn{min-height:46px}
 @media (max-width:560px){.card.done{padding:28px 22px}}
 .dg{text-align:left;border-top:1px solid var(--line);margin-top:26px;padding-top:26px}
 .dg h2{font-size:21px;letter-spacing:-.03em;font-weight:600;margin-bottom:6px}
