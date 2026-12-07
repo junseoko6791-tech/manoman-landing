@@ -447,17 +447,22 @@ footer .logo{font-size:26px}
   background:radial-gradient(55% 30% at 38% 24%,rgba(255,255,255,.9),transparent 70%),var(--c);box-shadow:inset 0 -12px 16px rgba(0,0,0,.22),0 22px 22px -10px rgba(60,45,30,.4)}
 [data-sian="6"] .capcard ul{gap:4px}
 [data-sian="6"] .capcard li{border:0;background:var(--soft);font-weight:400}
-/* 캡슐 7종: 한 줄에 모두 보이게 카드 크기를 줄임 (좁은 화면은 옆으로 넘기는 한 줄) */
-[data-sian="6"] .grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;overflow:visible;scroll-snap-type:none;padding-bottom:0}
-[data-sian="6"] .capcard{flex:none;min-width:0}
-[data-sian="6"] .capcard .capimg{height:auto;aspect-ratio:5/6;border-radius:10px}
-[data-sian="6"] .capcard h3{font-size:16px}
-[data-sian="6"] .capcard p{font-size:12.5px;line-height:1.5}
-[data-sian="6"] .capcard li{font-size:11px;padding:2px 8px}
-@media (max-width:1100px){
-  [data-sian="6"] .grid7{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:14px}
-  [data-sian="6"] .capcard{flex:0 0 150px;scroll-snap-align:start}
-}
+/* 캡슐 7종: 사진을 키워 한 화면에 4장씩, 옆으로 넘기는 캐러셀 (좁은 화면은 더 적게) */
+#capsules .in{position:relative}
+.cap-arrows{position:absolute;right:0;top:6px;display:flex;gap:8px}
+.cap-arrows .lib-nav{transition:opacity .2s,background .2s}
+.cap-arrows .lib-nav:disabled{opacity:.3;cursor:default}
+.cap-arrows .lib-nav:disabled:hover{background:transparent}
+[data-sian="6"] .grid7{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding-bottom:6px;cursor:grab;overscroll-behavior-x:contain}
+[data-sian="6"] .grid7::-webkit-scrollbar{display:none}
+[data-sian="6"] .grid7.dragging{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+[data-sian="6"] .capcard{flex:0 0 calc((100% - 42px) / 4);min-width:0;scroll-snap-align:start}
+[data-sian="6"] .capcard .capimg{height:auto;aspect-ratio:5/6;border-radius:12px;pointer-events:none}
+[data-sian="6"] .capcard h3{font-size:18px}
+[data-sian="6"] .capcard p{font-size:14px;line-height:1.55}
+[data-sian="6"] .capcard li{font-size:12px;padding:3px 10px}
+@media (max-width:1100px){[data-sian="6"] .capcard{flex-basis:calc((100% - 14px) / 2.4)}}
+@media (max-width:620px){[data-sian="6"] .capcard{flex-basis:76%}.cap-arrows{display:none}}
 /* 캡슐 7종 소개 문구는 한 줄로 (아주 좁은 화면에서만 줄바꿈) */
 #capsules .lead{max-width:none}
 @media (min-width:700px){#capsules .lead{white-space:nowrap}}
@@ -807,8 +812,34 @@ footer .logo{font-size:26px}
       <span class="eyebrow">Capsule line-up</span>
       <h2>캡슐 7종, 고민별로 골라 담아</h2>
       <p class="lead">캡슐 색만 보면 무슨 성분인지 알 수 있어. 두 개를 골라 한 병에 담으면 그날의 앰플이 돼.</p>
+      <div class="cap-arrows">
+        <button type="button" class="lib-nav cap-prev" aria-label="이전 캡슐">‹</button>
+        <button type="button" class="lib-nav cap-next" aria-label="다음 캡슐">›</button>
+      </div>
       <div class="grid7" id="capgrid"></div>
     </div>
+    <script>
+    /* 캡슐 목록: 화살표(2장씩) · 마우스로 끌기 · 터치 스와이프 */
+    (function(){
+      var g = document.getElementById('capgrid'), prev = document.querySelector('.cap-prev'), next = document.querySelector('.cap-next'); if (!g || !prev || !next) return;
+      function step(){ var c = g.firstElementChild; return c ? (c.getBoundingClientRect().width + 14) * 2 : g.clientWidth / 2; }
+      function sync(){ prev.disabled = g.scrollLeft <= 2; next.disabled = g.scrollLeft >= g.scrollWidth - g.clientWidth - 2; }
+      prev.onclick = function(){ g.scrollBy({ left: -step() }); };
+      next.onclick = function(){ g.scrollBy({ left: step() }); };
+      g.addEventListener('scroll', sync, { passive: true }); window.addEventListener('resize', sync); window.addEventListener('load', sync); sync();
+      var down = false, sx = 0, sl = 0, moved = false;
+      g.addEventListener('pointerdown', function(e){ if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; });
+      window.addEventListener('pointermove', function(e){ if (!down) return; var dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; g.classList.add('dragging'); } if (moved) g.scrollLeft = sl - dx; });
+      window.addEventListener('pointerup', function(){
+        if (!down) return; down = false;
+        if (g.classList.contains('dragging')) {
+          g.classList.remove('dragging');
+          var w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 14 : 1;   // 가장 가까운 카드에 맞춤
+          g.scrollTo({ left: Math.round(g.scrollLeft / w) * w, behavior: 'smooth' });
+        }
+      });
+    })();
+    </script>
   </section>
 
   <section id="combos">
