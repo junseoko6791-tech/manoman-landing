@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>로그인 | MAN O MAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<nav><div class="wrap"><a href="landing.html" class="logo" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a><div class="navr" id="navr"></div></div></nav>
+
+<main><div class="wrap"><div class="narrow">
+  <div class="eyebrow">LOG IN</div>
+  <h1>로그인</h1>
+  <p class="lead">로그인하면 구독과 구독권 구매 페이지로 이동해요.</p>
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="formerr" id="formerr"></div>
+      <div class="field"><label>이메일</label><input type="email" name="email" autocomplete="email" placeholder="name@example.com"><div class="err">이메일을 입력해 주세요.</div></div>
+      <div class="field"><label>비밀번호</label><input type="password" name="pw" autocomplete="current-password" placeholder="비밀번호"><div class="err">비밀번호를 입력해 주세요.</div></div>
+      <button class="btn btn-gold block" type="submit" style="margin-top:8px">로그인</button>
+    </form>
+    <p class="switch">아직 계정이 없나요? <a href="signup.html" id="tosignup">회원가입</a></p>
+    <p class="demo">데모 화면이에요. 이 브라우저에서 가입한 계정으로만 로그인돼요.</p>
+  </div></div></div></main>
+
+<script src="account.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+const next = Auth.safeNext(qs.get('next'), 'subscribe.html');
+if (Auth.loggedIn()) location.replace(next);
+Auth.renderNav(document.getElementById('navr'));
+document.getElementById('tosignup').href = 'signup.html?next=' + encodeURIComponent(next);
+track('login_page_viewed');
+const f = document.getElementById('f'), $ = id => document.getElementById(id);
+const bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
+f.addEventListener('submit', async e => {
+  e.preventDefault(); $('formerr').classList.remove('show');
+  if (![bad(f.email, !f.email.value.trim()), bad(f.pw, !f.pw.value)].every(Boolean)) return;
+  const r = await Auth.login(f.email.value.trim(), f.pw.value);
+  if (!r.ok) { $('formerr').textContent = r.error; $('formerr').classList.add('show'); track('login_failed'); return; }
+  track('login_succeeded');
+  location.href = next;
+});
+</script>
+</body>
+</html>

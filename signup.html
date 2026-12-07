@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입 | MAN O MAN</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="account.css">
+</head>
+<body>
+<nav><div class="wrap"><a href="landing.html" class="logo" aria-label="MAN O MAN 홈"><img src="logo-wordmark.png" alt="MAN O MAN"></a><div class="navr" id="navr"></div></div></nav>
+
+<main><div class="wrap"><div class="narrow">
+  <div class="eyebrow">SIGN UP</div>
+  <h1>회원가입</h1>
+  <p class="lead">가입하고 나에게 맞는 맞춤 조제 구독을 시작해 보세요.</p>
+  <div class="card">
+    <form id="f" novalidate>
+      <div class="formerr" id="formerr"></div>
+      <div class="field"><label>이름</label><input type="text" name="uname" autocomplete="name" placeholder="홍길동"><div class="err">이름을 입력해 주세요.</div></div>
+      <div class="field"><label>이메일</label><input type="email" name="email" autocomplete="email" placeholder="name@example.com"><div class="err">올바른 이메일을 입력해 주세요.</div></div>
+      <div class="field"><label>비밀번호</label><input type="password" name="pw" autocomplete="new-password" placeholder="8자 이상"><div class="err">8자 이상 입력해 주세요.</div></div>
+      <div class="field"><label>비밀번호 확인</label><input type="password" name="pw2" autocomplete="new-password" placeholder="한 번 더 입력"><div class="err">비밀번호가 일치하지 않아요.</div></div>
+      <div class="field"><label>휴대폰 번호</label><input type="tel" name="tel" autocomplete="tel" placeholder="010-0000-0000"><div class="err">휴대폰 번호를 입력해 주세요.</div></div>
+      <div class="terms">
+        <label class="all"><input type="checkbox" id="all">전체 동의</label>
+        <label><input type="checkbox" class="req">(필수) 이용약관 동의 <small>· 보기</small></label>
+        <label><input type="checkbox" class="req">(필수) 개인정보 수집·이용 동의 <small>· 보기</small></label>
+        <label><input type="checkbox" name="mkt">(선택) 혜택·소식 수신 동의</label>
+      </div>
+      <div class="field" id="termerr" hidden><div class="err" style="display:block">필수 약관에 동의해 주세요.</div></div>
+      <button class="btn btn-gold block" type="submit" style="margin-top:12px">가입하기</button>
+    </form>
+    <p class="switch">이미 계정이 있나요? <a href="login.html" id="tologin">로그인</a></p>
+    <p class="demo">데모 화면이에요. 입력한 정보는 이 브라우저에만 저장되고 서버로 전송되지 않아요.</p>
+  </div></div></div></main>
+
+<script src="account.js"></script>
+<script>
+const qs = new URLSearchParams(location.search);
+const plan = ['BASIC','STANDARD','PREMIUM'].includes(qs.get('plan')) ? qs.get('plan') : '';
+const nextDefault = 'subscribe.html' + (plan || qs.get('tab') ? '?' + new URLSearchParams({ ...(plan && { plan }), ...(qs.get('tab') === 'gift' && { tab: 'gift' }) }) : '');
+const next = Auth.safeNext(qs.get('next'), nextDefault);
+if (Auth.loggedIn()) location.replace(next);
+Auth.renderNav(document.getElementById('navr'));
+document.getElementById('tologin').href = 'login.html?next=' + encodeURIComponent(next);
+track('signup_page_viewed', { plan: plan || null });
+
+const f = document.getElementById('f'), $ = id => document.getElementById(id);
+const bad = (el, b) => { el.closest('.field').classList.toggle('bad', b); return !b; };
+$('all').addEventListener('change', e => f.querySelectorAll('.terms input').forEach(c => c.checked = e.target.checked));
+f.querySelector('.terms').addEventListener('change', e => { if (e.target.id !== 'all') $('all').checked = [...f.querySelectorAll('.terms input:not(#all)')].every(c => c.checked); });
+f.addEventListener('submit', async e => {
+  e.preventDefault(); $('formerr').classList.remove('show');
+  const ok = [
+    bad(f.uname, !f.uname.value.trim()),
+    bad(f.email, !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)),
+    bad(f.pw, f.pw.value.length < 8),
+    bad(f.pw2, !f.pw2.value || f.pw2.value !== f.pw.value),
+    bad(f.tel, f.tel.value.replace(/\D/g, '').length < 10)
+  ].every(Boolean);
+  const terms = [...f.querySelectorAll('.req')].every(c => c.checked);
+  $('termerr').hidden = terms;
+  if (!ok || !terms) { track('signup_validation_failed'); return; }
+  const r = await Auth.signup({ name: f.uname.value.trim(), email: f.email.value.trim(), tel: f.tel.value.trim(), pw: f.pw.value, mkt: f.mkt.checked });
+  if (!r.ok) { $('formerr').textContent = r.error; $('formerr').classList.add('show'); return; }
+  track('signup_submitted', { plan: plan || null, marketing_opt_in: f.mkt.checked });
+  location.href = next;
+});
+</script>
+</body>
+</html>

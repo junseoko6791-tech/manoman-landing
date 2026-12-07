@@ -373,6 +373,10 @@ footer .logo{font-size:26px}
 [data-sian] .res svg.bottle{width:auto;height:340px;max-width:150px;filter:drop-shadow(-14px 18px 16px rgba(80,62,45,.25))}
 @media (max-width:860px){[data-sian] .capcard .capimg{height:300px}}
 /* 시안 선택 바 */
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-auth{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav-auth:hover{text-decoration:underline}
+@media (max-width:760px){.nav-auth{display:none}}
 .sian{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(20,20,22,.9);backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:calc(100% - 24px);font-family:"Noto Sans KR",sans-serif}
 .sian b{color:#9a9aa1;font-size:11px;padding:0 6px 0 8px;white-space:nowrap}
 .sian button{color:#d6d6da;font-size:12px;font-weight:700;padding:6px 10px;border-radius:999px;display:flex;align-items:center;gap:6px;white-space:nowrap}
@@ -498,7 +502,7 @@ footer .logo{font-size:26px}
       <li><a href="#combos">추천 조합</a></li>
       <li><a href="#ingredients">성분</a></li>
     </ul>
-    <a class="btn" href="#diagnosis">구독하기</a>
+    <div class="nav-r"><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독하기</a></div>
   </div>
 </header>
 
@@ -510,9 +514,9 @@ footer .logo{font-size:26px}
         <h1>“고르기 귀찮지?<br><em>내가 해줄게.</em>”</h1>
         <p class="lead">피부 타입에 맞춘 성분을 매달 집 앞까지,</p>
         <div class="cta">
-          <!-- 구독 결제 페이지가 생기면 href 를 바꿔 주세요 -->
-          <a class="btn sub-btn" href="#diagnosis"><span class="ribbon">첫 구독 30% 할인</span>구독하기</a>
+          <a class="btn sub-btn" href="signup.html" data-subscribe="hero"><span class="ribbon">첫 구독 30% 할인</span>구독하기</a>
           <a class="btn line" href="#capsules">캡슐 7종 보기</a>
+          <a class="btn line gift-btn" href="signup.html?tab=gift" data-gift="hero">🎁 구독권 선물하기</a>
         </div>
         <div class="facts">
           <div><b>7종</b>성분 캡슐</div>
@@ -1187,5 +1191,6 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   });
 })();
 </script>
+<script src="sub-route.js"></script>
 </body>
 </html>
