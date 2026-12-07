@@ -468,6 +468,28 @@ footer .logo{font-size:26px}
 .cp-perf{display:block;height:0;border-top:2px dashed #D6C8A6;margin:clamp(14px,2.8svh,24px) -4px clamp(10px,2svh,16px)}
 .cp-f{display:block;font:500 11.5px/1 ui-monospace,Menlo,monospace;letter-spacing:.22em;color:#9A9288}
 @media (max-width:860px){.cp-ticket{transform:none;width:min(100%,320px)}}
+/* 크리스마스 분위기: 눈, 포인세티아 레드·소나무 그린, 리본 */
+[data-sian="6"] .hero .in.cp{background:radial-gradient(900px 520px at 88% 30%,rgba(120,150,120,.22),transparent 62%),radial-gradient(700px 480px at 6% 96%,rgba(183,52,46,.12),transparent 60%),linear-gradient(135deg,#EFE9DE,#E4DACB 55%,#DCE0D2)}
+.cp-snow{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none;z-index:0}
+.cp-snow i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:#fff;opacity:var(--o);box-shadow:0 0 6px rgba(255,255,255,.9);animation:cpFall var(--d) linear var(--l) infinite}
+@keyframes cpFall{0%{transform:translate3d(0,-10px,0)}50%{transform:translate3d(var(--w),48vh,0)}100%{transform:translate3d(calc(var(--w) * -.6),105vh,0)}}
+@media (prefers-reduced-motion:reduce){.cp-snow i{animation:none;top:var(--y)}}
+.cp-text{position:relative;z-index:1}
+.cp-art{z-index:1}
+@media (max-width:860px){.cp-art{position:relative}}
+.cp-kick{color:#2F5D46!important;font-weight:600}
+[data-sian="6"] .hero .in.cp h1 em{color:#A8322D;font-style:normal}
+.hero .in.cp .sub-btn{background:#2F5D46;border-color:#2F5D46}
+.hero .in.cp .sub-btn:hover{background:#264C39}
+.cp-ticket{border-color:#D8C48E}
+.cp-ticket::before,.cp-ticket::after{background:#E5E0D2}
+.cp-bow{position:absolute;left:50%;top:-30px;transform:translateX(-50%);filter:drop-shadow(0 3px 4px rgba(120,30,25,.3))}
+.cp-ticket .cp-k{color:#2F5D46;margin-top:8px}
+.cp-big{color:#A8322D}
+.cp-big small{color:#B08A2E}
+.cp-d{color:#2F5D46}
+.cp-f{color:#B08A2E;letter-spacing:.2em}
+.cp-ticket::marker{content:""}
 .hs-ctl{position:absolute;right:34px;bottom:34px;z-index:5;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.62);backdrop-filter:blur(8px);border-radius:999px;padding:6px 8px 6px 14px;font-size:12.5px;color:#4F4A44;letter-spacing:.06em}
 .hs-ctl button{width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#2F2C28;display:grid;place-items:center;cursor:pointer}
 .hs-ctl button:hover{background:rgba(47,44,40,.08)}
@@ -747,10 +769,10 @@ footer .logo{font-size:26px}
     </div>
 
     <div class="in hs cp" data-hs="2" aria-roledescription="slide" aria-label="3 / 3" inert>
-      <div>
-        <span class="pop-kicker">FIRST SUBSCRIPTION EVENT</span>
-        <h1>“첫 달은<br><em>30% 할인해 줄게.</em>”</h1>
-        <p class="lead">선착순 쿠폰으로 맞춤 캡슐 앰플을 부담 없이 시작해 보세요.</p>
+      <div class="cp-text">
+        <span class="pop-kicker cp-kick">✦ CHRISTMAS EVENT · FIRST SUBSCRIPTION</span>
+        <h1>“크리스마스엔<br><em>첫 달 30% 할인.</em>”</h1>
+        <p class="lead">선착순 쿠폰으로 겨울 피부에 맞는 캡슐 앰플을 부담 없이 시작해 보세요.</p>
         <div class="cta">
           <a class="btn sub-btn" href="signup.html" data-subscribe="coupon">구독/구독권</a>
         </div>
@@ -758,13 +780,15 @@ footer .logo{font-size:26px}
       </div>
       <div class="cp-art" aria-hidden="true">
         <div class="cp-ticket">
-          <span class="cp-k">EVENT COUPON</span>
+          <svg class="cp-bow" viewBox="0 0 120 70" width="104" height="60"><path d="M60 40C42 12 12 8 10 26c-2 16 30 16 50 14Z" fill="#B7342E"/><path d="M60 40C78 12 108 8 110 26c2 16-30 16-50 14Z" fill="#B7342E"/><path d="M60 40C45 24 24 22 22 30c-1 8 22 9 38 10ZM60 40c15-16 36-18 38-10 1 8-22 9-38 10Z" fill="#8F2420"/><path d="M52 44 36 66l14-6 6 8 6-24Zm16 0 16 22-14-6-6 8-6-24Z" fill="#B7342E"/><circle cx="60" cy="40" r="9" fill="#D9453D"/></svg>
+          <span class="cp-k">CHRISTMAS COUPON</span>
           <div class="cp-big"><b>30</b><span>%<small>OFF</small></span></div>
           <span class="cp-d">첫 달 구독 · 선착순</span>
           <i class="cp-perf"></i>
-          <span class="cp-f">FIRST SUBSCRIPTION</span>
+          <span class="cp-f">MERRY CHRISTMAS ✦</span>
         </div>
       </div>
+      <div class="cp-snow" id="cpSnow" aria-hidden="true"></div>
     </div>
 
     <div class="hs-ctl" role="group" aria-label="슬라이드 이동">
@@ -1641,6 +1665,16 @@ document.getElementById('popbarX').onclick=function(){document.getElementById('p
 })();
 </script>
 <script src="sub-route.js"></script>
+<script>
+(function(){
+  var box=document.getElementById('cpSnow'); if(!box) return;
+  for(var i=0;i<34;i++){
+    var f=document.createElement('i'), sz=2+Math.random()*4;
+    f.style.cssText='--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+sz.toFixed(1)+'px;--o:'+(.45+Math.random()*.5).toFixed(2)+';--d:'+(9+Math.random()*9).toFixed(1)+'s;--l:-'+(Math.random()*14).toFixed(1)+'s;--w:'+(Math.random()*60-30).toFixed(0)+'px;--y:'+(Math.random()*100).toFixed(0)+'%';
+    box.appendChild(f);
+  }
+})();
+</script>
 <script src="login-modal.js"></script>
 
 <script>
