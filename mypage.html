@@ -75,6 +75,20 @@ header .r button{background:none;border:0;color:var(--muted)}
 .pv{background:var(--soft);border-radius:6px;padding:18px 20px;font-size:14.5px;margin-bottom:12px}
 .pv b{font-weight:600}
 .note{font-size:13px;color:var(--muted)}
+/* 쿠폰함 */
+.cpns{display:grid;gap:12px}
+.cpn{display:flex;gap:0;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.cpn .amt{flex:0 0 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#B7342E;color:#fff;padding:18px 8px;text-align:center}
+.cpn .amt b{font-size:28px;font-weight:700;line-height:1}.cpn .amt small{font-size:11.5px;letter-spacing:.12em;margin-top:6px;opacity:.9}
+.cpn .body{flex:1;min-width:0;padding:16px 18px;display:grid;gap:4px}
+.cpn .body h3{font-size:15.5px;font-weight:600}
+.cpn .code{font:600 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:var(--ink)}
+.cpn .meta{font-size:12.5px;color:var(--muted)}
+.cpn .acts2{display:flex;gap:8px;margin-top:6px;flex-wrap:wrap;align-items:center}
+.cpn .st{font-size:12px;border-radius:99px;padding:3px 10px;background:#E4EBDD;color:#3f5b2c}
+.cpn.off{opacity:.55}.cpn.off .amt{background:#9A948C}.cpn.off .st{background:var(--soft);color:var(--muted)}
+.cpn .mini{background:none;border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12.5px;color:var(--ink);cursor:pointer;text-decoration:none}
+.cpn-empty{text-align:center;padding:36px 20px}
 .lock{position:relative}
 .lock .veil{position:absolute;inset:0;background:rgba(246,244,241,.88);backdrop-filter:blur(3px);z-index:2;display:grid;place-items:center;text-align:center;padding:24px;border-radius:6px}
 .lock .veil div{max-width:360px}
@@ -108,6 +122,7 @@ th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{c
       <button class="on" data-p="sub">내 구독</button>
       <button data-p="combo">내 캡슐 조합</button>
       <button data-p="order">주문·배송</button>
+      <button data-p="coupon">쿠폰함</button>
       <button data-p="addr">배송지·결제</button>
       <button data-p="info">내 정보</button>
     </nav>
@@ -150,6 +165,12 @@ th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{c
         <div class="box"><table><tr><th>배송일</th><th>구성</th><th>금액</th><th>상태</th></tr><tbody id="ord"></tbody></table></div>
       </div>
 
+      <!-- 쿠폰함 -->
+      <div class="panel hide" id="p-coupon">
+        <h2>쿠폰함</h2><p class="lead">받은 쿠폰을 확인하고, 결제창의 쿠폰 코드 란에 입력해 쓰세요.</p>
+        <div class="cpns" id="cpns"></div>
+      </div>
+
       <!-- 배송지 -->
       <div class="panel hide" id="p-addr">
         <h2>배송지·결제</h2><p class="lead">카드 번호는 이 시안에 입력하지 않아요.</p>
@@ -178,7 +199,10 @@ th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{c
 </main>
 <div class="toast" id="toast"></div>
 
+<script src="https://cdn.amplitude.com/script/fe99366055dca6248dbec2785a7ab030.js"></script>
+<script>if(window.amplitude){window.amplitude.init('fe99366055dca6248dbec2785a7ab030',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
 <script src="login-modal.js"></script>
+<script src="coupon.js"></script>
 <script>
 const CAPS={
  bright:{n:"브라이트닝",d:"칙칙하고 피곤해 보이는 톤을 맑게 정돈해."},
@@ -234,11 +258,36 @@ function renderGrid(){
 $("#save").onclick=()=>{st.prev=st.combo.slice();st.hist.unshift(`오늘 · ${st.combo.map(k=>CAPS[k].n).join(" + ")} → ${pick.map(k=>CAPS[k].n).join(" + ")} (${NEXT} 배송부터)`);st.combo=pick.slice();pick=[];save();show();toast(`${NEXT} 배송부터 새 조합으로 나가요`)};
 $("#reset").onclick=()=>{pick=[];renderGrid()};
 $("#out").onclick=()=>{try{localStorage.removeItem("mom_session")}catch(x){}location.href="landing.html"};
-function go(p){$$("#side button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));["sub","combo","order","addr","info"].forEach(x=>$("#p-"+x).classList.toggle("hide",x!==p))}
+function go(p){$$("#side button").forEach(x=>x.classList.toggle("on",x.dataset.p===p));["sub","combo","order","coupon","addr","info"].forEach(x=>$("#p-"+x).classList.toggle("hide",x!==p));if(p==="coupon")renderCoupons()}
+/* 쿠폰함: coupon.js(localStorage) 에 저장된 내 쿠폰 목록 */
+function renderCoupons(){
+  const box=$("#cpns");box.textContent="";
+  const list=window.MomCoupon?MomCoupon.list().slice().reverse():[];
+  const LABEL={available:"사용 가능",used:"사용 완료",expired:"기간 만료"};
+  try{window.amplitude&&amplitude.track("coupon_box_viewed",{count:list.length,available:list.filter(c=>MomCoupon.status(c)==="available").length})}catch(x){}
+  if(!list.length){box.innerHTML='<div class="box cpn-empty"><b style="font-size:16px;font-weight:600">아직 받은 쿠폰이 없어요</b><p class="note" style="margin:6px 0 16px">크리스마스 이벤트에서 첫 달 30% 할인 쿠폰을 받을 수 있어요.</p><a class="btn sm" href="landing.html" style="text-decoration:none">크리스마스 쿠폰 받으러 가기</a></div>';return}
+  list.forEach(c=>{
+    const st=MomCoupon.status(c),el=document.createElement("div");
+    el.className="cpn"+(st==="available"?"":" off");
+    el.innerHTML='<div class="amt"><b>'+c.pct+'%</b><small>첫 달 할인</small></div><div class="body"><h3></h3><div class="code"></div><div class="meta"></div><div class="acts2"><span class="st"></span></div></div>';
+    el.querySelector("h3").textContent=c.name;
+    el.querySelector(".code").textContent=c.code;
+    el.querySelector(".meta").textContent=c.benefit+" · "+c.expires.replace(/-/g,".")+"까지"+(c.usedAt?" · "+c.usedAt.slice(0,10).replace(/-/g,".")+" 사용":"");
+    el.querySelector(".st").textContent=LABEL[st];
+    if(st==="available"){
+      const acts=el.querySelector(".acts2");
+      const cp=document.createElement("button");cp.className="mini";cp.textContent="코드 복사";cp.onclick=()=>MomCoupon.copy(c.code,cp);
+      const use=document.createElement("a");use.className="mini";use.href="subscribe.html";use.textContent="구독하고 쓰기";
+      acts.append(cp,use);
+    }
+    box.append(el);
+  });
+}
 $("#togSub").onclick=e=>{e.preventDefault();st.sub=!st.sub;save();show();toast(st.sub?"구독 중 화면":"구독 전 화면")};
 $$("#side button").forEach(b=>b.onclick=()=>go(b.dataset.p));
 $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
 show();
+if(/[?&]tab=coupon/.test(location.search))go("coupon");
 </script>
 </body>
 </html>
