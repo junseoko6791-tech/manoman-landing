@@ -735,7 +735,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
     <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="btn" href="signup.html" data-subscribe="nav">구독/구독권</a></div>
   </div>
 </header>
-<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내">
+<div class="popbar" id="popbar" role="region" aria-label="팝업스토어 안내" tabindex="0" data-href="popup-store.html">
   <p><b>POP-UP STORE</b><span class="pb-main">Why MAN O MAN 팝업스토어 오픈</span><span class="pb-info">00월 00일 – 00일 · 장소 미정</span><span class="pb-perk">방문하면 캡슐 샘플 · 현장 피부진단</span></p>
   <button type="button" class="pb-x" id="popbarX" aria-label="팝업스토어 안내 닫기">&times;</button>
 </div>
@@ -1644,7 +1644,11 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   function sync(){ root.style.setProperty('--pb', bar.hidden ? '0px' : bar.offsetHeight+'px'); }
   sync(); addEventListener('resize',sync); addEventListener('load',sync);
   if(window.ResizeObserver) new ResizeObserver(sync).observe(bar);
-  document.getElementById('popbarX').onclick=function(){ bar.hidden=true; try{sessionStorage.setItem('popbar_x','1');}catch(e){} sync(); };
+  bar.style.cursor='pointer';
+  function goPop(e){ if(e.target.closest&&e.target.closest('.pb-x')) return; try{ window.momTrack&&momTrack('popbar_click',{}); }catch(x){} location.href='popup-store.html'; }
+  bar.addEventListener('click',goPop);
+  bar.addEventListener('keydown',function(e){ if((e.key==='Enter'||e.key===' ')&&e.target===bar){ e.preventDefault(); goPop(e); } });
+  document.getElementById('popbarX').onclick=function(e){ e.stopPropagation(); bar.hidden=true; try{sessionStorage.setItem('popbar_x','1');}catch(e){} sync(); };
 })();
 </script>
 <script>
@@ -1721,16 +1725,19 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   box.addEventListener('mouseenter',function(){ if(!stopped){ cancelAnimationFrame(raf); } });
   box.addEventListener('mouseleave',function(){ if(!stopped) restart(); });
   box.addEventListener('focusin',stop);
-  /* 팝업스토어 슬라이드: 버튼이 아닌 배경을 눌러도 팝업 페이지로 이동 */
-  var popSl=box.querySelector('.hs.pop');
-  if(popSl){
-    popSl.style.cursor='pointer';
-    popSl.addEventListener('click',function(e){
+  /* 슬라이드의 버튼이 아닌 배경을 눌러도 이동: 1번 → 피부진단 섹션, 2번 → 팝업 페이지, 3번 → 구독/구독권 */
+  var BG={ subscribe:function(){ var d=document.getElementById('diagnosis'); if(d) d.scrollIntoView({behavior:'smooth'}); else location.hash='#diagnosis'; },
+           popup:function(){ location.href='popup-store.html'; },
+           coupon:function(){ location.href='subscribe.html'; } };
+  sl.forEach(function(el,i){
+    var key=['subscribe','popup','coupon'][i]; if(!BG[key]) return;
+    el.style.cursor='pointer';
+    el.addEventListener('click',function(e){
       if(e.target.closest('a,button')) return;
-      try{ window.momTrack&&momTrack('hero_slide_click',{slide:'popup',target:'background'}); }catch(x){}
-      location.href='popup-store.html';
+      try{ window.momTrack&&momTrack('hero_slide_click',{slide:key,target:'background'}); }catch(x){}
+      BG[key]();
     });
-  }
+  });
   var al=document.getElementById('popAlert');
   if(al) al.addEventListener('click',function(e){ e.preventDefault(); alert('시안: 여기서 오픈 알림 신청 창이 열려요.'); });
   go(0);
