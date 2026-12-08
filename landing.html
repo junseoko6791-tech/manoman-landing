@@ -816,9 +816,9 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
         <h1>“크리스마스엔<br><em>첫 달 30% 할인.</em>”</h1>
         <p class="lead">선착순 쿠폰으로 겨울 피부에 맞는 캡슐 앰플을 부담 없이 시작해 보세요.</p>
         <div class="cta">
-          <a class="btn sub-btn" href="signup.html" data-subscribe="coupon">구독/구독권</a>
+          <button type="button" class="btn sub-btn" id="cpClaim">쿠폰 발급받기</button>
         </div>
-        <p class="pop-when">쿠폰은 첫 구독 결제 시 자동으로 적용돼요</p>
+        <p class="pop-when">발급받은 쿠폰 코드를 결제창에 입력하면 적용돼요</p>
       </div>
       <div class="cp-art" aria-hidden="true">
         <div class="cp-stage">
@@ -1736,6 +1736,18 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 })();
 </script>
 <script src="login-modal.js"></script>
+<script src="coupon.js"></script>
+<script>
+/* 3번째 슬라이드: 쿠폰 발급받기 (로그인 후 돌아오면 ?coupon=1 로 바로 발급) */
+(function(){
+  var b=document.getElementById('cpClaim');
+  if(b) b.addEventListener('click',function(){ try{ window.momTrack&&momTrack('hero_slide_click',{slide:'coupon',target:'coupon_claim'}); }catch(x){} MomCoupon.claim('hero'); });
+  if(/[?&]coupon=1/.test(location.search) && localStorage.getItem('mom_session')){
+    history.replaceState(null,'',location.pathname+location.hash);
+    MomCoupon.claim('after_login');
+  }
+})();
+</script>
 
 <script>
 (function(){
