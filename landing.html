@@ -1721,6 +1721,16 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   box.addEventListener('mouseenter',function(){ if(!stopped){ cancelAnimationFrame(raf); } });
   box.addEventListener('mouseleave',function(){ if(!stopped) restart(); });
   box.addEventListener('focusin',stop);
+  /* 팝업스토어 슬라이드: 버튼이 아닌 배경을 눌러도 팝업 페이지로 이동 */
+  var popSl=box.querySelector('.hs.pop');
+  if(popSl){
+    popSl.style.cursor='pointer';
+    popSl.addEventListener('click',function(e){
+      if(e.target.closest('a,button')) return;
+      try{ window.momTrack&&momTrack('hero_slide_click',{slide:'popup',target:'background'}); }catch(x){}
+      location.href='popup-store.html';
+    });
+  }
   var al=document.getElementById('popAlert');
   if(al) al.addEventListener('click',function(e){ e.preventDefault(); alert('시안: 여기서 오픈 알림 신청 창이 열려요.'); });
   go(0);
