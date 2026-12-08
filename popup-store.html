@@ -23,6 +23,22 @@ h3{font-weight:600;letter-spacing:-.03em}
 .top img{height:20px;filter:invert(1);mix-blend-mode:multiply}
 .top nav{display:flex;gap:20px;font-size:14px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
 .top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+#cta{padding:40px 0 72px}
+.cta-card{position:relative;overflow:hidden;text-align:center;border-radius:28px;padding:clamp(44px,8vw,84px) clamp(20px,5vw,60px);background:radial-gradient(520px 320px at 85% 10%,rgba(255,255,255,.55),transparent 70%),linear-gradient(135deg,#E9E3DA,#D9CFBF)}
+.cta-card .eyebrow{letter-spacing:.2em;font-size:12px;margin-bottom:16px}
+.cta-card h2{font-size:clamp(28px,4.2vw,46px);margin-bottom:16px}
+.cta-card p{color:#5F5A53;font-size:clamp(14.5px,1.4vw,17px);line-height:1.75}
+.cta-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:32px}
+.cta-btns a{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 30px;border-radius:99px;font-size:16px;font-weight:700;text-decoration:none;letter-spacing:-.02em;transition:transform .2s,box-shadow .2s,background .2s}
+.cta-main{background:#4F4A44;color:#fff}
+.cta-main:hover{background:#3d3935;transform:translateY(-2px);box-shadow:0 10px 24px rgba(60,45,30,.25)}
+.cta-sub{background:rgba(255,255,255,.7);color:#2F2C28;border:1px solid rgba(47,44,40,.18)}
+.cta-sub:hover{background:#fff;transform:translateY(-2px)}
+.cta-btns a:focus-visible{outline:3px solid #2F2C28;outline-offset:3px}
+.pfoot{padding:26px 0 40px}
+.pfoot .in{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
+.pfoot img{height:18px;filter:invert(1);mix-blend-mode:multiply}
+@media (max-width:520px){.cta-btns a{width:100%}}
 .hero{padding:10px}
 .hero .box{position:relative;border-radius:16px;overflow:hidden;min-height:min(80vh,720px);background:linear-gradient(90deg,rgba(233,227,218,.94) 0,rgba(233,227,218,.9) 24%,rgba(233,227,218,0) 52%),url(popup-store/ps_building_wide.jpg) 62% 50%/cover no-repeat #e9e3da;display:flex;align-items:flex-end}
 .hero .txt{padding:clamp(24px,5vw,56px);max-width:640px}
@@ -270,7 +286,18 @@ footer a{color:var(--muted)}
   </div>
 </div></section>
 
-<footer><div class="in">MAN O MAN 팝업스토어 시안 v3 · 구상안이에요. 사진은 사이트의 제품 사진을 합성한 것이고 실제 시공 이미지가 아니에요. <em class="assume">가정</em> 표시는 팀이 확정하지 않은 값이에요. 비용 범위는 대행사 글 기준이라 정확한 견적이 아니에요.
-<br>참고: <a href="https://letter.wepick.kr/post/23596" target="_blank" rel="noopener">뷰티 브랜드 팝업 성공 전략</a> · <a href="https://www.newstomato.com/readnews.aspx?no=1235144" target="_blank" rel="noopener">성수동 하루 1,000만원</a> · <a href="https://letter.wepick.kr/post/25286" target="_blank" rel="noopener">성수동 팝업스토어 대행</a></div></footer>
+<section id="cta"><div class="in">
+  <div class="cta-card">
+    <span class="eyebrow">POP-UP STORE · 성수</span>
+    <h2>둘이 같이 와서<br>내 앰플을 만들어 봐요</h2>
+    <p>피부 진단부터 직접 터뜨려 보기까지 약 13분.<br>현장에서 받는 전용 QR로 첫 구독도 바로 시작할 수 있어요.</p>
+    <div class="cta-btns">
+      <a class="cta-main" href="subscribe.html">구독/구독권 보러 가기</a>
+      <a class="cta-sub" href="landing.html#diagnosis">내 피부타입 먼저 알아보기</a>
+    </div>
+  </div>
+</div></section>
+
+<footer class="pfoot"><div class="in"><img src="popup-store/logo-wordmark.png" alt="MAN O MAN"><span>© MAN O MAN</span></div></footer>
 </body>
 </html>
