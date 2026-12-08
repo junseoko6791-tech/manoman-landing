@@ -39,6 +39,36 @@ h3{font-weight:600;letter-spacing:-.03em}
 .pfoot .in{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:var(--muted)}
 .pfoot img{height:18px;filter:invert(1);mix-blend-mode:multiply}
 @media (max-width:520px){.cta-btns a{width:100%}}
+.nav-r{display:flex;align-items:center;gap:16px;flex:none}
+.nav-auth{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink);white-space:nowrap}
+.nav-auth:hover{text-decoration:underline}
+.nbtn{display:inline-flex;align-items:center;min-height:38px;padding:0 18px;border-radius:99px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.nbtn:hover{background:#3d3935}
+@media (max-width:760px){.nav-auth{display:none}.top nav{display:none}}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hbtn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:99px;font-family:inherit;font-size:15px;font-weight:700;line-height:1;text-decoration:none;cursor:pointer;border:1.5px solid transparent;background:rgba(255,255,255,.78);color:var(--ink);backdrop-filter:blur(8px);transition:transform .2s,background .2s}
+.hbtn:hover{transform:translateY(-1px);background:#fff}
+.hbtn.main{background:var(--accent);color:#fff}
+.hbtn.main:hover{background:#3d3935}
+.hbtn:focus-visible,.cta-btns button:focus-visible{outline:3px solid #2F2C28;outline-offset:3px}
+.cta-btns button{font-family:inherit;border:0;cursor:pointer}
+.alert-dlg{border:0;border-radius:22px;padding:34px 30px 28px;width:min(92vw,420px);background:#fff;color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.3)}
+.alert-dlg::backdrop{background:rgba(47,44,40,.6);backdrop-filter:blur(3px)}
+.alert-dlg h3{font-size:22px;margin-bottom:6px}
+.alert-dlg .sub{color:var(--muted);font-size:14.5px;margin-bottom:20px}
+.alert-dlg label.f{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.alert-dlg input[type=text]{width:100%;height:50px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:15px;background:#fff}
+.alert-dlg input[type=text]:focus{outline:none;border-color:var(--accent)}
+.alert-dlg .ag{display:flex;gap:8px;align-items:flex-start;margin:14px 0 4px;font-size:13px;color:var(--muted);cursor:pointer}
+.alert-dlg .ag input{margin-top:3px;accent-color:var(--accent)}
+.alert-dlg .err{color:#B7342E;font-size:13px;min-height:20px;margin-top:6px}
+.alert-dlg .go{width:100%;height:52px;border:0;border-radius:99px;background:var(--accent);color:#fff;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer;margin-top:8px}
+.alert-dlg .go:hover{background:#3d3935}
+.alert-x{position:absolute;right:12px;top:10px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;font-size:24px;line-height:1;cursor:pointer;color:var(--muted)}
+.alert-x:hover{background:var(--soft)}
+.alert-done{text-align:center;padding:10px 0 4px}
+.alert-done b{display:block;font-size:20px;margin-bottom:8px}
+.alert-done p{color:var(--muted);font-size:14.5px}
 .hero{padding:10px}
 .hero .box{position:relative;border-radius:16px;overflow:hidden;min-height:min(80vh,720px);background:linear-gradient(90deg,rgba(233,227,218,.94) 0,rgba(233,227,218,.9) 24%,rgba(233,227,218,0) 52%),url(popup-store/ps_building_wide.jpg) 62% 50%/cover no-repeat #e9e3da;display:flex;align-items:flex-end}
 .hero .txt{padding:clamp(24px,5vw,56px);max-width:640px}
@@ -133,6 +163,7 @@ footer a{color:var(--muted)}
 <header class="top"><div class="in">
   <img src="popup-store/logo-wordmark.png" alt="MAN O MAN">
   <nav><a href="#concept">컨셉</a><a href="#plan">평면·동선</a><a href="#zones">5코너</a></nav>
+  <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="nbtn" href="subscribe.html" data-subscribe="nav">구독/구독권</a></div>
 </div></header>
 
 <div class="hero"><div class="box">
@@ -141,6 +172,7 @@ footer a{color:var(--muted)}
     <h1>Why<br>MAN O MAN</h1>
     <p>여자친구가 남자친구를 데려와 피부를 진단하고,<br>내 앰플이 어떻게 만들어지는지 눈앞에서 봐요.</p>
     <div class="meta"><span>남자친구 피부 진단</span><span>조합 과정 보기</span><span>캡슐 사격 · 앰플 볼링</span><span>직접 터뜨려 섞기</span></div>
+    <div class="hero-cta"><button type="button" class="hbtn main" data-open-alert="hero">오픈 알림 받기</button><a class="hbtn" href="#concept">체험 둘러보기</a></div>
   </div>
 </div></div>
 
@@ -292,12 +324,50 @@ footer a{color:var(--muted)}
     <h2>둘이 같이 와서<br>내 앰플을 만들어 봐요</h2>
     <p>피부 진단부터 직접 터뜨려 보기까지 약 13분.<br>현장에서 받는 전용 QR로 첫 구독도 바로 시작할 수 있어요.</p>
     <div class="cta-btns">
-      <a class="cta-main" href="subscribe.html">구독/구독권 보러 가기</a>
+      <button type="button" class="cta-main" data-open-alert="cta">오픈 알림 받기</button>
       <a class="cta-sub" href="landing.html#diagnosis">내 피부타입 먼저 알아보기</a>
+      <a class="cta-sub" href="subscribe.html" data-subscribe="popup_cta">구독/구독권 보러 가기</a>
     </div>
   </div>
 </div></section>
 
 <footer class="pfoot"><div class="in"><img src="popup-store/logo-wordmark.png" alt="MAN O MAN"><span>© MAN O MAN</span></div></footer>
+<dialog class="alert-dlg" id="alertDlg" aria-labelledby="alTitle">
+  <button type="button" class="alert-x" id="alertX" aria-label="닫기">&times;</button>
+  <form id="alertForm" novalidate>
+    <h3 id="alTitle">오픈 알림 받기</h3>
+    <p class="sub">일정과 장소가 정해지면 가장 먼저 알려 드릴게요.</p>
+    <label class="f" for="alContact">휴대폰 번호 또는 이메일</label>
+    <input type="text" id="alContact" inputmode="email" autocomplete="off" placeholder="010-0000-0000 또는 name@example.com">
+    <label class="ag"><input type="checkbox" id="alAgree">(필수) 오픈 소식 수신에 동의해요</label>
+    <div class="err" id="alErr" role="alert"></div>
+    <button type="submit" class="go">알림 신청하기</button>
+  </form>
+  <div class="alert-done" id="alertDone" hidden><b>신청이 완료됐어요</b><p>팝업스토어 일정이 정해지면 알려 드릴게요.</p></div>
+</dialog>
+<script src="https://cdn.amplitude.com/script/fe99366055dca6248dbec2785a7ab030.js"></script>
+<script>if(window.amplitude){window.amplitude.init('fe99366055dca6248dbec2785a7ab030',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
+<script src="mom-track.js"></script>
+<script src="login-modal.js"></script>
+<script src="sub-route.js"></script>
+<script>
+(function(){
+  var dlg=document.getElementById('alertDlg'),form=document.getElementById('alertForm'),done=document.getElementById('alertDone'),inp=document.getElementById('alContact'),ag=document.getElementById('alAgree'),err=document.getElementById('alErr');
+  function track(n,p){ try{ if(window.amplitude&&window.amplitude.track) window.amplitude.track(n,p); }catch(e){} }
+  function open(src){ form.hidden=false; done.hidden=true; err.textContent=''; inp.value=''; ag.checked=false; track('popup_alert_opened',{placement:src}); if(dlg.showModal) dlg.showModal(); else dlg.setAttribute('open',''); setTimeout(function(){ inp.focus(); },50); }
+  document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-open-alert]'); if(b){ e.preventDefault(); open(b.getAttribute('data-open-alert')); } });
+  document.getElementById('alertX').onclick=function(){ dlg.close(); };
+  dlg.addEventListener('click',function(e){ if(e.target===dlg) dlg.close(); });
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var v=inp.value.trim(), digits=v.replace(/\D/g,''), isMail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), isTel=/^[\d\-\s+]+$/.test(v)&&digits.length>=10&&digits.length<=12;
+    if(!isMail&&!isTel){ err.textContent='올바른 휴대폰 번호나 이메일을 입력해 주세요.'; inp.focus(); return; }
+    if(!ag.checked){ err.textContent='수신 동의에 체크해 주세요.'; return; }
+    try{ var list=JSON.parse(localStorage.getItem('mom_popup_alerts')||'[]'); list.push({contact:v,at:Date.now()}); localStorage.setItem('mom_popup_alerts',JSON.stringify(list)); }catch(x){}
+    track('popup_alert_submitted',{type:isMail?'email':'phone'});
+    form.hidden=true; done.hidden=false;
+  });
+})();
+</script>
 </body>
 </html>
