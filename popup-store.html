@@ -165,7 +165,8 @@ h3{font-weight:600;letter-spacing:-.03em}
 .zones{display:grid;gap:12px}
 .zone{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;background:#fff;border-radius:16px;overflow:hidden}
 .zone .vis{background:linear-gradient(#EFEBE5,#DFD8CD);display:grid;place-items:center;padding:22px;min-height:320px;position:relative}
-.zone .info{padding:30px 32px}
+.zone .info{padding:30px 32px;align-self:center}
+.zone .info p:last-child{margin-bottom:0}
 .zone .no{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:600;margin-right:10px;vertical-align:middle}
 .zone h3{font-size:22px;margin-bottom:6px}
 .zone .time{font-size:13px;color:var(--muted);margin-bottom:14px}
@@ -175,6 +176,11 @@ h3{font-weight:600;letter-spacing:-.03em}
 .zone .meas{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .zone:nth-child(even){grid-template-columns:1.1fr minmax(260px,.9fr)}.zone:nth-child(even) .vis{order:2}
 @media(max-width:820px){.zone,.zone:nth-child(even){grid-template-columns:1fr}.zone:nth-child(even) .vis{order:0}.zone .info{padding:24px 22px}}
+.zone.games,.zone.games:nth-child(even){grid-template-columns:1fr}
+.zone.games .info{order:-1;align-self:auto}
+.zone.games .vis{order:0;min-height:0;background:none;padding:0 22px 14px}
+.zone.games .gm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:620px){.zone.games .gm{grid-template-columns:1fr}}
 .caps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
 .caps img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:8px}
 .photo{width:100%;max-width:340px;border-radius:10px;display:block}
@@ -360,41 +366,33 @@ footer a{color:var(--muted)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="s1" cx=".35" cy=".3"><stop offset="0" stop-color="#fff9c8"/><stop offset=".45" stop-color="#f2d43a"/><stop offset="1" stop-color="#b79b12"/></radialGradient><radialGradient id="s2" cx=".35" cy=".3"><stop offset="0" stop-color="#c9f3d2"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#17652d"/></radialGradient><radialGradient id="s3" cx=".35" cy=".3"><stop offset="0" stop-color="#d6ecff"/><stop offset=".45" stop-color="#3a9be8"/><stop offset="1" stop-color="#1b5d99"/></radialGradient><radialGradient id="s4" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe0c5"/><stop offset=".45" stop-color="#f0803a"/><stop offset="1" stop-color="#a34a14"/></radialGradient><radialGradient id="s5" cx=".35" cy=".3"><stop offset="0" stop-color="#c8f5f2"/><stop offset=".45" stop-color="#1fb3ad"/><stop offset="1" stop-color="#0d6561"/></radialGradient><radialGradient id="s6" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd3e5"/><stop offset=".45" stop-color="#e8508f"/><stop offset="1" stop-color="#9c1e53"/></radialGradient><radialGradient id="s7" cx=".35" cy=".3"><stop offset="0" stop-color="#e5d3fb"/><stop offset=".45" stop-color="#8a4fd8"/><stop offset="1" stop-color="#4b248a"/></radialGradient></defs></svg>
 <section id="zones" style="background:var(--soft)"><div class="in">
   <span class="eyebrow">5 Zones</span>
-  <h2>데려와서, 조합을 보고, 게임 한 판 하고,<br>진단받고 직접 터뜨려 봐요</h2>
-  <p class="lead">주인공은 남자친구예요. 여자친구는 옆에서 "너 이거 맞지?" 하고 같이 답해 주고, 먼저 캡슐이 어떻게 섞여 앰플이 되는지 눈앞에서 보고, 진단에서 내 조합을 확인해요.</p>
+  <h2>둘이 즐기는 5단계</h2>
+  <p class="lead">만드는 걸 보고, 놀고, 내 피부를 진단해요.</p>
   <div class="zones">
 
     <div class="zone"><div class="vis"><div class="caps">
       <img src="img/cap_bright.jpg" alt=""><img src="img/cap_calm.jpg" alt=""><img src="img/cap_hydra.jpg" alt=""><img src="img/cap_barrier.jpg" alt=""><img src="img/cap_sebum.jpg" alt=""><img src="img/cap_firm.jpg" alt=""><img src="img/cap_multi.jpg" alt="">
     </div></div><div class="info">
-      <h3><span class="no">1</span>커플 입장 + 캡슐 월</h3><div class="time">약 1분 · 입장 직후</div>
-      <p>둘이 같이 들어오면 "오늘의 미션 카드"를 받아요. 여자친구는 <b>"남자친구 피부, 내가 알아볼게"</b>, 남자친구는 <b>"끌려왔지만 한번 해볼게"</b>. 벽에는 7가지 캡슐이 색별로 걸려 있어요.</p>
-      <ul><li>색별 캡슐 + "이런 피부에 좋아" 한 줄</li><li>대형 앰플 앞 커플 포토</li><li>미션 카드는 진단 때 이름표가 돼요</li></ul>
-      <div class="meas">측정: 입장 팀 수 (예약과 현장 접수)</div>
+      <h3><span class="no">1</span>커플 입장</h3><div class="time">약 1분</div>
+      <p>미션 카드를 받고, 7가지 색 캡슐을 구경해요.</p>
     </div></div>
 
     <div class="zone"><div class="vis" style="padding:18px"><div class="mix">
       <div class="mixrow"><img src="img/cap_calm.jpg" alt=""><i>+</i><img src="img/cap_hydra.jpg" alt=""><i>+</i><div class="base">베이스<br>세럼</div><i>=</i><img src="popup-store/ps_amp.png" alt="" class="amp"></div>
       <small>진정 캡슐 + 수분 캡슐 + 베이스 세럼</small>
     </div></div><div class="info">
-      <h3><span class="no">2</span>조합 랩: 앰플이 만들어지는 과정</h3><div class="time">약 3분 · 전시 + 직원 설명</div>
-      <p>입장하면 먼저 <b>"우리가 어떻게 만드는지"</b>를 보여줘요. 대형 스크린이 예시 캡슐 두 개가 베이스 세럼과 섞이는 모습과 캡슐마다 하는 일을 한 장씩 보여줘요.</p>
-      <ul><li>캡슐 2개를 고르는 기준: 피부 고민별로 설명</li><li>캡슐은 쓰기 직전에 터뜨려 섞어서 성분이 신선해요</li><li>피부 타입별 조합 구경</li></ul>
-      <div class="meas">측정: 조합 설명 체류, 직원 질문 카운트 (현장 집계)</div>
+      <h3><span class="no">2</span>조합 랩</h3><div class="time">약 3분</div>
+      <p>예시 캡슐 2개가 앰플이 되는 과정을<br>대형 스크린으로 봐요.</p>
     </div></div>
 
-    <div class="zone"><div class="vis"><div class="gm">
+    <div class="zone games"><div class="vis"><div class="gm"><figure>
       <img src="popup-store/ps_booth.jpg" width="1200" height="896" loading="lazy" alt="캡슐 사격 게임: 남자친구가 캡슐 과녁을 조준하고 여자친구가 옆에서 응원하는 모습" style="width:100%;height:auto;border-radius:12px;display:block">
-      <small>캡슐 사격</small>
+      <small>캡슐 사격</small></figure><figure>
       <img src="popup-store/ps_bowling.jpg" width="1200" height="896" loading="lazy" alt="앰플 볼링 게임: 남자친구가 공을 굴리고 여자친구가 옆에서 응원하는 모습" style="width:100%;height:auto;border-radius:12px;display:block">
-      <small>앰플 볼링</small>
+      <small>앰플 볼링</small></figure>
     </div></div><div class="info">
-      <h3><span class="no">3</span>게임존: 캡슐 사격 · 앰플 볼링</h3><div class="time">약 3분 · 둘 중 하나만 해도 돼요</div>
-      <p>랩을 보고 나면 커플이 게임으로 넘어가요. <b>남자친구는 쏘고 던지고, 여자친구는 방향을 알려 줘요.</b> 랩에서 본 캡슐과 연결해서, 게임이 설명 코너 역할을 해요.</p>
-      <p><b>캡슐 사격.</b> 벽에 7색 캡슐 과녁이 걸려 있어요. 폼 볼 3발로 랩에서 눈여겨본 <b>캡슐 2개의 색</b>을 맞히면 명중 카드를 받아요. 총 모양보다 새총이나 던지기 방식이 안전해요.</p>
-      <p><b>앰플 볼링.</b> 색별 앰플 모양 핀 7개를 공으로 쓰러뜨려요. <b>쓰러뜨린 핀 색의 캡슐 설명 카드</b>를 받고, 스트라이크는 7장을 다 봐요.</p>
-      <ul><li>점수는 경품이 아니라 카드와 스티커로만 줘요</li><li>줄이 길면 사격만 운영해요</li><li>소프트 소재 도구, 직원 상시 배치</li></ul>
-      <div class="meas">측정: 게임 참여 팀 수, 명중·카드 수 (직원 집계)</div>
+      <h3><span class="no">3</span>게임존</h3><div class="time">약 3분 · 하나만 골라도 돼요</div>
+      <p><b>캡슐 사격</b>은 눈여겨본 캡슐 색 맞히기, <b>앰플 볼링</b>은 핀을 쓰러뜨리고 캡슐 설명 카드 받기.</p>
     </div></div>
 
     <div class="zone"><div class="vis"><div class="tab"><div>
@@ -402,17 +400,13 @@ footer a{color:var(--muted)}
       <b>면도하고 나면<br>피부 어때?</b>
       <span>별 느낌 없어</span><span class="on">좀 따끔하고 붉어져</span><span>따갑고 붉고 뾰루지까지 올라와</span>
     </div></div></div><div class="info">
-      <h3><span class="no">4</span>남자친구 피부 진단</h3><div class="time">약 3분 · 의자 2개씩 태블릿 3대</div>
-      <p>남자친구가 앉아서 사이트와 같은 6문항에 답해요. 옆자리 여자친구는 <b>"이 사람 세수만 하고 끝이야"</b> 같은 힌트를 줄 수 있어요. 답이 안 맞으면 둘이 토론하는 것도 재미예요.</p>
-      <ul><li>화면 옆에 얼굴 지도로 "이 캡슐이 닿는 곳" 보여주기</li><li>답을 마치면 내 캡슐 2개를 바로 확인</li><li>직원은 옆에서 도와주기만</li></ul>
-      <div class="meas">측정: 현장 진단 체험 수 (진단 완료 이벤트 + 현장 전용 주소)</div>
+      <h3><span class="no">4</span>피부 진단</h3><div class="time">약 3분</div>
+      <p>남자친구가 6문항에 답하고, 여자친구는 힌트를 줘요.<br>끝나면 내 캡슐 2개를 바로 확인해요.</p>
     </div></div>
 
     <div class="zone"><div class="vis"><div class="pair"><img src="img/how1.jpg" alt="캡슐이 터지는 모습"><img src="img/how4.jpg" alt="앰플과 얼굴"></div></div><div class="info">
-      <h3><span class="no">5</span>직접 터뜨리기 + 결과 카드 + 구독</h3><div class="time">약 3~4분</div>
-      <p>체험용 앰플을 둘이 같이 눌러 터뜨리고 흔들어 섞어요. 마지막에 <b>남자친구 피부 결과 카드</b>를 받고, 여자친구가 QR로 그 자리에서 첫 구독을 해줘요. <b>"고르기 귀찮지? 내가 해줄게."</b></p>
-      <ul><li>섞이는 순간 커플 포토</li><li>결과 카드 (피부 타입, 내 조합, 전용 QR)</li><li>샘플 캡슐 2개 증정</li><li>못 정했으면 카드만 들고 가서 나중에 구독</li></ul>
-      <div class="meas">측정: QR 스캔 수 → 첫 구독 수 → 체험 후 구독 전환율</div>
+      <h3><span class="no">5</span>터뜨리기 + 결과 카드</h3><div class="time">약 3분</div>
+      <p>직접 터뜨려 섞고, 결과 카드와 샘플 2개를 받아요.<br>구독은 써보고 나중에 정해도 돼요.</p>
     </div></div>
 
   </div>
