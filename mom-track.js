@@ -131,17 +131,20 @@
       track('diagnosis_completed', { capsule_1: caps[0], capsule_2: caps[1] });
     }).observe(qbox, { childList: true });
 
-    /* 섹션 노출: 섹션(또는 화면 높이)의 절반 이상 보이면 방문당 1회 */
-    var ids = ['capsules', 'how', 'diagnosis', 'combos', 'ingredients', 'made', 'reviews'], seen = {}, waiting = false;
+    /* 섹션 노출: 페이지의 <section id="..."> 를 자동으로 전부 찾음 (구간이 늘어나도 빠지지 않음).
+     * 섹션(또는 화면 높이)의 절반 이상 보이면 방문당 1회, section_index 는 페이지 위에서부터 몇 번째인지 */
+    var seen = {}, waiting = false;
     function checkSections() {
       waiting = false;
-      ids.forEach(function (id) {
-        var s = document.getElementById(id);
-        if (seen[id] || !s) return;
+      var list = document.querySelectorAll('section[id]');
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i], id = s.id;
+        if (seen[id]) continue;
         var r = s.getBoundingClientRect();
+        if (!r.height) continue;
         var visible = Math.min(r.bottom, innerHeight) - Math.max(r.top, 0);
-        if (visible >= Math.min(r.height, innerHeight) * 0.5) { seen[id] = true; track('section_viewed', { section_id: id }); }
-      });
+        if (visible >= Math.min(r.height, innerHeight) * 0.5) { seen[id] = true; track('section_viewed', { section_id: id, section_index: i + 1 }); }
+      }
     }
     window.addEventListener('scroll', function () { if (!waiting) { waiting = true; setTimeout(checkSections, 400); } }, { passive: true });
     setTimeout(checkSections, 800);
