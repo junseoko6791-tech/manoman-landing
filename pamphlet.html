@@ -99,7 +99,8 @@ h3{font-size:16px;font-weight:650}
 .slot.done .nm,.slot.done .no{display:none}
 .slot.pop .st{animation:stamp .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes stamp{0%{transform:rotate(-12deg) scale(2.6);opacity:0}55%{transform:rotate(-12deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1)}}
-.slot.gift{border-color:var(--gold)}
+.slot.gift{border-color:var(--gold);grid-column:1/-1;aspect-ratio:auto;min-height:84px}
+.slot.gift.done .st{position:relative;inset:auto;width:68px;height:68px}
 .slot.gift .nm{color:var(--gold)}
 .slot.locked{opacity:.55}
 
@@ -222,12 +223,12 @@ h3.sec{margin:30px 0 12px;font-size:18px}
     <div class="stamps" id="stamps"></div>
   </div>
 
-  <h3 class="sec">5 ZONES</h3>
+  <h3 class="sec">6 STEPS</h3>
   <div id="zones"></div>
 
   <h3 class="sec">샘플 &amp; 설문 쿠폰</h3>
   <div class="reward" id="reward">
-    <h3 id="rwTitle">도장 5개를 모으면 샘플을 받아요</h3>
+    <h3 id="rwTitle">도장 6개를 모으면 샘플을 받아요</h3>
     <p id="rwSub">체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.</p>
     <button class="btn" id="sampleBtn" disabled>샘플 수령하기 (직원 확인)</button>
     <ul class="steps" id="steps"></ul>
@@ -270,7 +271,7 @@ var CONFIG = {
   OPERATOR: 'MAN O MAN',
   RETENTION: '설문 및 쿠폰 발송 완료 후 30일 이내 파기',
   // 직원용 확인 코드 (존별 4자리). 바꿔서 직원에게만 알려주세요.
-  PIN: { z1: '1111', z2: '2222', z3: '3333', z4: '4444', z5: '5555', sample: '9999' }
+  PIN: { z1: '1111', z2: '2222', z3: '3333', z4: '4444', z5: '5555', z6: '6666', sample: '9999' }
 };
 
 var IMG = 'https://manoman-landing.vercel.app/';
@@ -279,23 +280,28 @@ var ZONES = [
     img:null, caps:['bright','calm','hydra','barrier','sebum','firm','multi'],
     desc:'벽에 걸린 7가지 색 캡슐이 각각 어떤 피부에 좋은지 구경해요.',
     list:['색별 캡슐 + "이런 피부에 좋아" 한 줄','대형 앰플 앞 커플 포토','내 피부에 맞는 색을 미리 찾아보세요'] },
-  { id:'z2', col:'#2fa84f', name:'캡슐 사격', time:'약 2분 · 직원이 안내해요', st:'SHOOTING',
+  { id:'z2', col:'#8a4fd8', name:'조합 랩 영상 시청', time:'약 3분 · 영상 시청', st:'MIX LAB',
+    img:'popup-store/ps_amp.png',
+    desc:'영상으로 캡슐 2개가 베이스 세럼과 섞여 내 앰플이 되는 과정을 봐요. 캡슐마다 하는 일도 한 장씩 보여줘요.',
+    list:['왜 이 캡슐 2개인지, 피부 고민과 연결해서 설명','캡슐은 쓰기 직전에 터뜨려 섞어서 성분이 신선해요','궁금한 건 직원에게 편하게 물어보세요'] },
+  { id:'z3', col:'#2fa84f', name:'캡슐 사격', time:'약 2분 · 직원이 안내해요', st:'SHOOTING',
     img:'popup-store/ps_booth.jpg',
     desc:'벽에 걸린 7색 캡슐 과녁을 폼 볼로 맞혀 봐요. 점수는 경품이 아니라 카드와 스티커로만 줘요.',
     list:['폼 볼 3발로 캡슐 색 맞히기','명중하면 해당 캡슐 설명 카드 받기','소프트 소재 도구, 직원 상시 배치'] },
-  { id:'z3', col:'#3a9be8', name:'앰플 볼링', time:'약 2분 · 직원이 안내해요', st:'BOWLING',
+  { id:'z4', col:'#3a9be8', name:'앰플 볼링', time:'약 2분 · 직원이 안내해요', st:'BOWLING',
     img:'popup-store/ps_bowling.jpg',
     desc:'색별 앰플 모양 핀 7개를 공으로 쓰러뜨려요. 쓰러뜨린 핀 색의 캡슐 설명 카드를 받아요.',
     list:['쓰러뜨린 핀 색의 캡슐 설명 카드','스트라이크는 7장을 모두 확인','소프트 소재 도구, 직원 상시 배치'] },
-  { id:'z4', col:'#f0803a', name:'피부 진단 받기', time:'약 3분 · 태블릿 6문항', st:'DIAGNOSIS',
+  { id:'z5', col:'#f0803a', name:'피부 진단 받기', time:'약 3분 · 태블릿 6문항', st:'DIAGNOSIS',
     img:null,
     desc:'6문항에 답하면 내 피부에 맞는 캡슐 2개가 나와요. 옆에서 여자친구가 힌트를 줘도 좋아요.',
     list:['면도 후 피부 상태 등 6문항','얼굴 지도로 "이 캡슐이 닿는 곳" 확인','직원은 옆에서 도와주기만 해요'] },
-  { id:'z5', col:'#e8508f', name:'직접 터뜨리기', time:'약 3~4분', st:'BURST',
+  { id:'z6', col:'#e8508f', name:'직접 터뜨리기', time:'약 3~4분', st:'BURST',
     img:'img/how1.jpg',
     desc:'체험용 앰플을 직접 눌러 터뜨리고 흔들어 섞어요. 마지막에 내 피부 결과 카드를 받아요.',
     list:['섞이는 순간 커플 포토','결과 카드 (피부 타입, 내 조합, 전용 QR)','못 정했으면 카드만 들고 가서 나중에 구독'] }
 ];
+var TOTAL = ZONES.length;
 
 /* ===================== 저장소 ===================== */
 var KEY_USERS = 'mom_pamphlet_users_v1', KEY_CUR = 'mom_pamphlet_cur_v1', KEY_Q = 'mom_pamphlet_queue_v1';
@@ -427,30 +433,30 @@ function renderStamps(popId){
     el.appendChild(s);
   });
   var g = document.createElement('div'); var got = !!u.sampleAt;
-  g.className = 'slot gift' + (got ? ' done' : (n<5 ? ' locked' : '')); g.style.setProperty('--col', '#B8893B');
+  g.className = 'slot gift' + (got ? ' done' : (n<TOTAL ? ' locked' : '')); g.style.setProperty('--col', '#B8893B');
   g.innerHTML = '<span class="no">★</span><span class="nm">샘플 캡슐 2개</span><div class="st"><b>★</b>SAMPLE</div>';
-  g.onclick = function(){ if(n>=5 && !got) $('reward').scrollIntoView({behavior:'smooth',block:'center'}); else if(n<5) toast('도장 5개를 모으면 받을 수 있어요'); };
+  g.onclick = function(){ if(n>=TOTAL && !got) $('reward').scrollIntoView({behavior:'smooth',block:'center'}); else if(n<TOTAL) toast('도장 '+TOTAL+'개를 모으면 받을 수 있어요'); };
   el.appendChild(g);
-  $('progBar').style.width = (n/5*100) + '%';
+  $('progBar').style.width = (n/TOTAL*100) + '%';
   if(u.sampleAt){ $('cardTitle').textContent = '체험 끝! 즐거우셨나요?'; $('cardSub').textContent = '샘플을 받아가셨어요. 설문 문자를 기다려 주세요.'; }
-  else if(n===5){ $('cardTitle').textContent = '도장 5개 완성!'; $('cardSub').textContent = '출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; }
-  else { $('cardTitle').textContent = '존을 돌며 도장을 모아요'; $('cardSub').textContent = n+'/5 완료 · 각 존 체험 뒤 직원에게 도장을 받으세요.'; }
+  else if(n===TOTAL){ $('cardTitle').textContent = '도장 '+TOTAL+'개 완성!'; $('cardSub').textContent = '출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; }
+  else { $('cardTitle').textContent = '존을 돌며 도장을 모아요'; $('cardSub').textContent = n+'/'+TOTAL+' 완료 · 각 존 체험 뒤 직원에게 도장을 받으세요.'; }
   return n;
 }
 function renderReward(n){
   var u = me(), r = $('reward'), got = !!u.sampleAt;
-  r.classList.toggle('ready', n===5 && !got);
+  r.classList.toggle('ready', n===TOTAL && !got);
   var btn = $('sampleBtn');
   if(got){
     $('rwTitle').textContent = '샘플 수령 완료'; $('rwSub').textContent = '이제 일주일 뒤 문자만 기다리면 돼요.'; btn.hidden = true;
-  } else if(n===5){
+  } else if(n===TOTAL){
     $('rwTitle').textContent = '샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = false;
   } else {
-    $('rwTitle').textContent = '도장 5개를 모으면 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(5-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; btn.hidden = false; btn.disabled = true;
+    $('rwTitle').textContent = '도장 '+TOTAL+'개를 모으면 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(TOTAL-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; btn.hidden = false; btn.disabled = true;
   }
   var due = got ? u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000 : null;
   $('steps').innerHTML =
-    '<li class="'+(n===5?'on':'')+'"><span class="dot">1</span><div>도장 5개 모으기<small>'+n+'/5</small></div></li>'+
+    '<li class="'+(n===TOTAL?'on':'')+'"><span class="dot">1</span><div>도장 '+TOTAL+'개 모으기<small>'+n+'/'+TOTAL+'</small></div></li>'+
     '<li class="'+(got?'on':'')+'"><span class="dot">2</span><div>샘플 캡슐 2개 수령<small>'+(got?fmtDate(u.sampleAt)+' 수령':'출구 데스크')+'</small></div></li>'+
     '<li><span class="dot">3</span><div>'+CONFIG.SURVEY_AFTER_DAYS+'일 뒤 설문 문자 받기<small>'+(got?fmtDate(due)+' 무렵 · '+fmtPhone(u.phone)+' 로 발송':'샘플 받은 뒤 일주일 후, 등록한 번호로 발송')+'</small></div></li>'+
     '<li><span class="dot">4</span><div>설문 참여하면 '+CONFIG.COUPON_NAME+'<small>설문 완료 후 문자로 쿠폰 안내</small></div></li>';
@@ -479,7 +485,7 @@ function stamp(zid){
   send({ type:'stamp', phone:u.phone, name:u.name, zone:zid, at:u.stamps[zid] });
   render(zid);
   toast('도장이 찍혔어요!');
-  if(ZONES.every(function(z){ return u.stamps[z.id]; })) setTimeout(function(){ toast('도장 5개 완성! 샘플을 받으러 가요'); }, 2300);
+  if(ZONES.every(function(z){ return u.stamps[z.id]; })) setTimeout(function(){ toast('도장 '+TOTAL+'개 완성! 샘플을 받으러 가요'); }, 2300);
 }
 $('sampleBtn').onclick = function(){
   var u = me(); if(u.sampleAt) return;
