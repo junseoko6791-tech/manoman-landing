@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4F1">
+<title>MAN O MAN 팝업스토어 모바일 팜플렛</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F6F4F1;--soft:#ECE8E2;--line:#E1DCD5;--ink:#2F2C28;--muted:#77716A;--accent:#4F4A44;--gold:#B8893B;--ok:#2F7D4F;--err:#B3402F;
+--c1:#f2d43a;--c2:#2fa84f;--c3:#3a9be8;--c4:#f0803a;--c5:#1fb3ad;--c6:#e8508f;--c7:#8a4fd8}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.screen{display:none;padding:0 20px 40px}
+.screen.on{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.logo{display:block;height:20px;margin:22px auto 0;filter:invert(1);mix-blend-mode:multiply}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+h1{font-size:34px;line-height:1.2;font-weight:700;letter-spacing:-.05em}
+h2{font-size:22px;line-height:1.35;font-weight:700;letter-spacing:-.04em}
+h3{font-size:16px;font-weight:650}
+.lead{color:var(--muted);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:650;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#c9c3bb;color:#fff;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:42px;font-size:14px;width:auto;padding:0 18px}
+
+/* intro */
+.hero{margin-top:26px;border-radius:28px;padding:34px 24px 28px;background:radial-gradient(360px 240px at 90% 0,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#E9E3DA,#D9CFBF);position:relative;overflow:hidden}
+.hero .caps{display:flex;gap:6px;margin-bottom:22px}
+.hero .caps i{width:22px;height:34px;border-radius:11px;display:block;box-shadow:inset -3px -3px 0 rgba(0,0,0,.1)}
+.hero p{margin-top:14px;color:#5F5A53;font-size:15px}
+.flow{list-style:none;margin:26px 0 24px;display:grid;gap:10px}
+.flow li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px}
+.flow .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center}
+.flow b{display:block;font-size:15px}
+.flow span{font-size:13px;color:var(--muted)}
+.perk-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tag{background:#fff;border-radius:99px;padding:5px 13px;font-size:13px}
+
+/* login */
+.back{margin-top:14px;font-size:14px;color:var(--muted);padding:8px 0}
+.form{margin-top:22px;display:grid;gap:16px}
+.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.fld input[type=text],.fld input[type=tel]{width:100%;height:54px;border-radius:14px;border:1.5px solid var(--line);background:#fff;padding:0 16px;font-size:17px;outline:0;transition:border-color .15s}
+.fld input:focus{border-color:var(--accent)}
+.fld.bad input{border-color:var(--err)}
+.msg{font-size:13px;color:var(--err);min-height:18px;margin-top:6px}
+.consent{background:#fff;border-radius:18px;padding:6px 16px;border:1px solid var(--line)}
+.consent .row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.consent .row:last-child{border-bottom:0}
+.consent input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #bdb5a9;background:#fff;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.consent input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.consent input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.consent label{flex:1;font-size:14.5px;cursor:pointer}
+.consent .req{color:var(--err);font-weight:650;font-size:12.5px;margin-right:4px}
+.consent .opt{color:var(--muted);font-weight:650;font-size:12.5px;margin-right:4px}
+.consent .view{flex:none;font-size:12.5px;color:var(--muted);text-decoration:underline;padding:2px 0}
+.consent .all{font-weight:700}
+.note{font-size:12.5px;color:var(--muted)}
+
+/* sheet */
+.dim{position:fixed;inset:0;background:rgba(30,26,22,.5);z-index:90;display:none}
+.dim.on{display:block;animation:dimin .2s}
+@keyframes dimin{from{opacity:0}}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,100%);width:min(480px,100%);max-height:86dvh;overflow:auto;background:var(--bg);border-radius:26px 26px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom));z-index:100;transition:transform .3s cubic-bezier(.2,.9,.3,1)}
+.sheet.on{transform:translate(-50%,0)}
+.sheet h3{font-size:19px;margin-bottom:12px}
+.sheet .body{font-size:14px;color:#4a453f}
+.sheet .body h4{font-size:14px;margin:14px 0 4px}
+.sheet .body ul{padding-left:18px}
+.sheet .btn{margin-top:20px}
+
+/* home */
+.top{display:flex;justify-content:space-between;align-items:center;padding:20px 0 4px}
+.top .who{font-size:14px;color:var(--muted)}
+.top .who b{color:var(--ink)}
+.top .out{font-size:13px;color:var(--muted);text-decoration:underline}
+.card-main{margin-top:14px;border-radius:26px;padding:24px 20px 22px;background:linear-gradient(135deg,#E9E3DA,#D9CFBF)}
+.card-main h2{margin:6px 0 4px}
+.prog{height:8px;border-radius:99px;background:rgba(255,255,255,.65);margin:14px 0 18px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .6s cubic-bezier(.2,.9,.3,1)}
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.slot{aspect-ratio:1;border-radius:20px;background:rgba(255,255,255,.7);border:2px dashed #c4baa9;position:relative;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--muted);line-height:1.3;padding:6px;overflow:hidden}
+.slot .no{position:absolute;top:8px;left:11px;font-size:11px;font-weight:700;color:#a49a8a}
+.slot .nm{margin-top:12px;font-weight:600}
+.slot.done{border:2px solid transparent;background:#fff}
+.slot .st{display:none;position:absolute;inset:8px;border-radius:50%;border:3.5px double var(--col);color:var(--col);align-items:center;justify-content:center;flex-direction:column;font-weight:800;font-size:11px;letter-spacing:.04em;transform:rotate(-12deg);background:rgba(255,255,255,.4)}
+.slot .st b{font-size:20px;line-height:1}
+.slot.done .st{display:flex}
+.slot.done .nm,.slot.done .no{display:none}
+.slot.pop .st{animation:stamp .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{0%{transform:rotate(-12deg) scale(2.6);opacity:0}55%{transform:rotate(-12deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1)}}
+.slot.gift{border-color:var(--gold)}
+.slot.gift .nm{color:var(--gold)}
+.slot.locked{opacity:.55}
+
+h3.sec{margin:30px 0 12px;font-size:18px}
+.zone{background:#fff;border-radius:20px;margin-bottom:12px;overflow:hidden;border:1px solid transparent}
+.zone.done{border-color:var(--col)}
+.zone>button.head{display:flex;gap:12px;align-items:center;width:100%;padding:16px;text-align:left}
+.zone .zn{flex:none;width:34px;height:34px;border-radius:50%;background:var(--col);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.zone .tt{flex:1}
+.zone .tt b{display:block;font-size:15.5px;line-height:1.35}
+.zone .tt span{font-size:12.5px;color:var(--muted)}
+.zone .chk{font-size:12px;font-weight:700;color:var(--ok);background:#e3f1e8;border-radius:99px;padding:3px 10px;display:none}
+.zone.done .chk{display:block}
+.zone .chev{flex:none;width:10px;height:10px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}
+.zone.open .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.zone .det{display:none;padding:0 16px 18px}
+.zone.open .det{display:block}
+.zone .det img.hero-img{width:100%;border-radius:14px;display:block;margin-bottom:12px;background:var(--soft)}
+.zone .det p{font-size:14px;color:#4a453f;margin-bottom:8px}
+.zone .det ul{padding-left:18px;font-size:13.5px;color:#5F5A53;margin-bottom:14px}
+.capstrip{display:flex;gap:6px;margin-bottom:12px}
+.capstrip img{flex:1;min-width:0;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--soft)}
+.stampbtn{background:var(--ink);color:#fff;border-radius:99px;min-height:46px;width:100%;font-size:15px;font-weight:650}
+.zone.done .stampbtn{background:#e3f1e8;color:var(--ok);pointer-events:none}
+
+.reward{border-radius:22px;padding:22px 20px;background:#fff;border:1.5px dashed #c4baa9}
+.reward.ready{border:1.5px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#f8ecd3)}
+.reward h3{font-size:17px;margin-bottom:4px}
+.reward p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.steps{list-style:none;display:grid;gap:12px;margin-top:6px}
+.steps li{display:flex;gap:12px;font-size:14px}
+.steps .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
+.steps li.on .dot{background:var(--ok);color:#fff}
+.steps li small{display:block;color:var(--muted);font-size:12.5px}
+.coupon{margin-top:14px;border-radius:16px;background:var(--ink);color:#fff;padding:16px;text-align:center;font-size:14px}
+.coupon b{display:block;font-size:17px;margin-bottom:2px}
+.foot{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}
+.foot a{color:inherit}
+
+/* PIN */
+.pin{display:flex;gap:10px;justify-content:center;margin:18px 0 6px}
+.pin input{width:54px;height:62px;border-radius:14px;border:1.5px solid var(--line);background:#fff;text-align:center;font-size:26px;font-weight:700;outline:0}
+.pin input:focus{border-color:var(--accent)}
+.pin.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pinmsg{text-align:center;font-size:13px;color:var(--err);min-height:20px}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:200;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- 1. 인트로 -->
+<section class="screen" id="s-intro">
+  <img class="logo" src="https://manoman-landing.vercel.app/popup-store/logo-wordmark.png" alt="MAN O MAN" onerror="this.style.display='none'">
+  <div class="hero">
+    <div class="caps"><i style="background:var(--c1)"></i><i style="background:var(--c2)"></i><i style="background:var(--c3)"></i><i style="background:var(--c4)"></i><i style="background:var(--c5)"></i><i style="background:var(--c6)"></i><i style="background:var(--c7)"></i></div>
+    <span class="eyebrow">POP-UP STORE · 성수</span>
+    <h1 style="margin-top:8px">Why<br>MAN O MAN</h1>
+    <p>남자친구 피부를 진단하고,<br>내 앰플이 만들어지는 과정을 직접 체험해 보세요.</p>
+  </div>
+  <ol class="flow">
+    <li><span class="n">1</span><div><b>간단 로그인</b><span>이름 + 전화번호면 끝</span></div></li>
+    <li><span class="n">2</span><div><b>5개 존 체험하고 도장 받기</b><span>존마다 직원에게 도장을 받아요 · 약 13분</span></div></li>
+    <li><span class="n">3</span><div><b>샘플 캡슐 2개 받기</b><span>도장 5개를 모으면 샘플 수령</span></div></li>
+    <li><span class="n">4</span><div><b>일주일 뒤 설문 → 추가 할인쿠폰</b><span>문자로 보내드려요</span></div></li>
+  </ol>
+  <button class="btn" id="goLogin">시작하기</button>
+</section>
+
+<!-- 2. 로그인 + 개인정보 동의 -->
+<section class="screen" id="s-login">
+  <button class="back" id="backIntro">← 처음으로</button>
+  <h2>이름과 전화번호를 알려주세요</h2>
+  <p class="lead" style="margin-top:6px">도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.</p>
+  <form class="form" id="loginForm" novalidate autocomplete="on">
+    <div class="fld" id="fName">
+      <label for="inName">이름</label>
+      <input type="text" id="inName" name="name" autocomplete="name" placeholder="홍길동" maxlength="20">
+    </div>
+    <div class="fld" id="fPhone">
+      <label for="inPhone">휴대폰 번호</label>
+      <input type="tel" id="inPhone" name="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" maxlength="13">
+      <div class="msg" id="loginMsg" role="alert"></div>
+    </div>
+
+    <div class="consent">
+      <div class="row">
+        <input type="checkbox" id="cAll"><label for="cAll" class="all">전체 동의</label>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="c1" class="cc" data-req="1">
+        <label for="c1"><span class="req">(필수)</span>개인정보 수집·이용 동의</label>
+        <button type="button" class="view" data-doc="privacy">보기</button>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="c2" class="cc" data-req="1">
+        <label for="c2"><span class="req">(필수)</span>설문·쿠폰 안내 문자 수신 동의</label>
+        <button type="button" class="view" data-doc="sms">보기</button>
+      </div>
+      <div class="row">
+        <input type="checkbox" id="c3" class="cc">
+        <label for="c3"><span class="opt">(선택)</span>신제품·이벤트 소식 수신 동의</label>
+        <button type="button" class="view" data-doc="mkt">보기</button>
+      </div>
+    </div>
+    <p class="note">필수 항목에 동의하지 않으면 도장 카드 이용과 샘플·쿠폰 혜택을 받을 수 없어요. 동의는 언제든 직원에게 요청해 철회할 수 있어요.</p>
+    <button class="btn" id="loginBtn" type="submit" disabled>동의하고 시작하기</button>
+  </form>
+</section>
+
+<!-- 3. 홈: 도장 카드 -->
+<section class="screen" id="s-home">
+  <div class="top">
+    <img src="https://manoman-landing.vercel.app/popup-store/logo-wordmark.png" alt="MAN O MAN" style="height:16px;filter:invert(1);mix-blend-mode:multiply" onerror="this.style.display='none'">
+    <div><span class="who"><b id="whoName"></b>님</span> · <button class="out" id="logout">나가기</button></div>
+  </div>
+
+  <div class="card-main">
+    <span class="eyebrow">STAMP CARD</span>
+    <h2 id="cardTitle">존을 돌며 도장을 모아요</h2>
+    <p class="lead" id="cardSub" style="font-size:14px">각 존 체험이 끝나면 직원에게 도장을 받으세요.</p>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="stamps" id="stamps"></div>
+  </div>
+
+  <h3 class="sec">5 ZONES</h3>
+  <div id="zones"></div>
+
+  <h3 class="sec">샘플 &amp; 설문 쿠폰</h3>
+  <div class="reward" id="reward">
+    <h3 id="rwTitle">도장 5개를 모으면 샘플을 받아요</h3>
+    <p id="rwSub">체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.</p>
+    <button class="btn" id="sampleBtn" disabled>샘플 수령하기 (직원 확인)</button>
+    <ul class="steps" id="steps"></ul>
+    <div class="coupon" id="coupon" hidden></div>
+  </div>
+
+  <p class="foot">문의: 현장 직원에게 말씀해 주세요<br><a href="https://manoman-landing.vercel.app/popup-store.html" target="_blank" rel="noopener">팝업스토어 소개 보기</a></p>
+</section>
+
+</div>
+
+<!-- 시트들 -->
+<div class="dim" id="dim"></div>
+<div class="sheet" id="docSheet" role="dialog" aria-modal="true">
+  <h3 id="docTitle"></h3><div class="body" id="docBody"></div>
+  <button class="btn" id="docClose">확인</button>
+</div>
+<div class="sheet" id="pinSheet" role="dialog" aria-modal="true">
+  <h3 id="pinTitle">직원 확인</h3>
+  <p class="note" id="pinSub">직원이 확인 코드 4자리를 입력해요.</p>
+  <div class="pin" id="pinBox">
+    <input inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="1번째 자리">
+    <input inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="2번째 자리">
+    <input inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="3번째 자리">
+    <input inputmode="numeric" maxlength="1" pattern="[0-9]" autocomplete="off" aria-label="4번째 자리">
+  </div>
+  <div class="pinmsg" id="pinMsg" role="alert"></div>
+  <button class="btn ghost" id="pinCancel">취소</button>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===================== 설정 (운영 전에 꼭 바꾸세요) ===================== */
+var CONFIG = {
+  // 수집한 이름·전화번호·도장 기록을 받을 주소 (Google Apps Script 웹앱, Make/Zapier 웹훅 등).
+  // 비워두면 이 기기(브라우저)에만 저장돼요 → 운영 전 반드시 설정!
+  ENDPOINT: '',
+  SURVEY_AFTER_DAYS: 7,
+  COUPON_NAME: '추가 할인쿠폰',
+  OPERATOR: 'MAN O MAN',
+  RETENTION: '설문 및 쿠폰 발송 완료 후 30일 이내 파기',
+  // 직원용 확인 코드 (존별 4자리). 바꿔서 직원에게만 알려주세요.
+  PIN: { z1: '1111', z2: '2222', z3: '3333', z4: '4444', z5: '5555', sample: '9999' }
+};
+
+var IMG = 'https://manoman-landing.vercel.app/';
+var ZONES = [
+  { id:'z1', col:'#f2d43a', name:'커플 입장 + 캡슐 월', time:'약 1분 · 입장 직후', st:'ENTRY',
+    img:null, caps:['bright','calm','hydra','barrier','sebum','firm','multi'],
+    desc:'미션 카드를 받고, 벽에 걸린 7가지 색 캡슐이 각각 어떤 피부에 좋은지 구경해요.',
+    list:['색별 캡슐 + "이런 피부에 좋아" 한 줄','대형 앰플 앞 커플 포토','미션 카드는 진단 때 이름표가 돼요'] },
+  { id:'z2', col:'#2fa84f', name:'남자친구 피부 진단', time:'약 3분 · 태블릿 6문항', st:'DIAGNOSIS',
+    img:null,
+    desc:'6문항에 답하면 내 피부에 맞는 캡슐 2개가 나와요. 옆에서 여자친구가 힌트를 줘도 좋아요.',
+    list:['면도 후 피부 상태 등 6문항','얼굴 지도로 "이 캡슐이 닿는 곳" 확인','직원은 옆에서 도와주기만 해요'] },
+  { id:'z3', col:'#3a9be8', name:'게임존: 캡슐 사격 · 앰플 볼링', time:'약 3분 · 둘 중 하나만 해도 돼요', st:'GAME',
+    img:'popup-store/ps_booth.jpg',
+    desc:'진단에서 나온 캡슐 색을 맞혀 보는 게임이에요. 점수는 경품이 아니라 카드와 스티커로만 줘요.',
+    list:['캡슐 사격: 폼 볼로 내 캡슐 색 맞히기','앰플 볼링: 쓰러뜨린 핀 색의 설명 카드 받기','소프트 소재 도구, 직원 상시 배치'] },
+  { id:'z4', col:'#f0803a', name:'조합 랩: 내 앰플 만들어지는 과정', time:'약 3분 · 전시 + 직원 설명', st:'MIX LAB',
+    img:'popup-store/ps_amp.png',
+    desc:'캡슐 2개가 베이스 세럼과 섞여 내 앰플이 되는 과정을 눈앞에서 봐요. 왜 이 조합인지도 설명해 드려요.',
+    list:['캡슐은 쓰기 직전에 터뜨려 신선해요','다른 피부 타입의 조합도 구경','궁금한 건 직원에게 편하게 물어보세요'] },
+  { id:'z5', col:'#e8508f', name:'직접 터뜨리기 + 결과 카드', time:'약 3~4분', st:'BURST',
+    img:'img/how1.jpg',
+    desc:'체험용 앰플을 직접 눌러 터뜨리고 흔들어 섞어요. 마지막에 내 피부 결과 카드를 받아요.',
+    list:['섞이는 순간 커플 포토','결과 카드 (피부 타입, 내 조합, 전용 QR)','못 정했으면 카드만 들고 가서 나중에 구독'] }
+];
+
+/* ===================== 저장소 ===================== */
+var KEY_USERS = 'mom_pamphlet_users_v1', KEY_CUR = 'mom_pamphlet_cur_v1', KEY_Q = 'mom_pamphlet_queue_v1';
+function load(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+function save(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+var users = load(KEY_USERS, {});
+var curPhone = load(KEY_CUR, null);
+function persist(){ save(KEY_USERS, users); save(KEY_CUR, curPhone); }
+function me(){ return curPhone ? users[curPhone] : null; }
+
+/* 서버 전송 (실패하면 큐에 쌓아 두고 다음에 재전송) */
+function send(evt){
+  if(!CONFIG.ENDPOINT) return;
+  var q = load(KEY_Q, []); q.push(evt); save(KEY_Q, q); flush();
+}
+function flush(){
+  if(!CONFIG.ENDPOINT) return;
+  var q = load(KEY_Q, []); if(!q.length) return;
+  var evt = q[0];
+  fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(evt), keepalive:true })
+    .then(function(){ var q2 = load(KEY_Q, []); q2.shift(); save(KEY_Q, q2); if(q2.length) flush(); })
+    .catch(function(){});
+}
+window.addEventListener('online', flush);
+
+/* ===================== 유틸 ===================== */
+function $(id){ return document.getElementById(id); }
+function fmtPhone(v){
+  var d = v.replace(/\D/g,'').slice(0,11);
+  if(d.length < 4) return d;
+  if(d.length < 8) return d.slice(0,3)+'-'+d.slice(3);
+  return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);
+}
+function validPhone(v){ return /^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')); }
+function toast(t){ var e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){e.classList.remove('on');},2200); }
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){ s.classList.toggle('on', s.id===id); });
+  window.scrollTo(0,0);
+}
+function fmtDate(ts){ var d=new Date(ts); return (d.getMonth()+1)+'월 '+d.getDate()+'일'; }
+function nowISO(){ return new Date().toISOString(); }
+
+/* ===================== 동의 문서 ===================== */
+var DOCS = {
+  privacy:{ t:'개인정보 수집·이용 동의', b:
+    '<h4>1. 수집 항목</h4><ul><li>이름, 휴대폰 번호</li><li>체험 기록(존별 도장 일시, 샘플 수령 일시)</li></ul>'+
+    '<h4>2. 수집·이용 목적</h4><ul><li>도장 카드 로그인 및 본인 확인</li><li>샘플 수령 확인</li><li>샘플 수령 '+CONFIG.SURVEY_AFTER_DAYS+'일 후 만족도 설문 문자 발송</li><li>설문 참여자에게 '+CONFIG.COUPON_NAME+' 지급</li></ul>'+
+    '<h4>3. 보유·이용 기간</h4><ul><li>'+CONFIG.RETENTION+'</li></ul>'+
+    '<h4>4. 동의 거부 권리 및 불이익</h4><ul><li>동의를 거부할 수 있어요. 다만 필수 항목에 동의하지 않으면 도장 카드, 샘플, 설문 쿠폰 혜택을 이용할 수 없어요.</li></ul>'+
+    '<h4>5. 처리 주체</h4><ul><li>'+CONFIG.OPERATOR+'</li></ul>' },
+  sms:{ t:'설문·쿠폰 안내 문자 수신 동의', b:
+    '<h4>발송 내용</h4><ul><li>샘플 수령 약 '+CONFIG.SURVEY_AFTER_DAYS+'일 후 만족도 설문 링크</li><li>설문 완료 시 '+CONFIG.COUPON_NAME+' 발급 안내</li></ul>'+
+    '<h4>발송 횟수</h4><ul><li>설문 안내 및 쿠폰 안내에 한해 발송해요. 광고성 문자는 별도 선택 동의가 있을 때만 보내요.</li></ul>' },
+  mkt:{ t:'신제품·이벤트 소식 수신 동의 (선택)', b:
+    '<h4>내용</h4><ul><li>신제품, 구독 혜택, 이벤트 소식 등 광고성 정보</li></ul>'+
+    '<h4>안내</h4><ul><li>선택 항목이라 동의하지 않아도 모든 체험과 혜택을 똑같이 이용할 수 있어요.</li><li>언제든 수신을 거부할 수 있어요.</li></ul>' }
+};
+var lastFocus = null;
+function openSheet(id){ lastFocus = document.activeElement; $('dim').classList.add('on'); $(id).classList.add('on'); }
+function closeSheets(){ $('dim').classList.remove('on'); ['docSheet','pinSheet'].forEach(function(i){ $(i).classList.remove('on'); }); if(lastFocus && lastFocus.focus) try{lastFocus.focus({preventScroll:true});}catch(e){} pinCb=null; }
+document.querySelectorAll('.view').forEach(function(b){
+  b.addEventListener('click', function(){ var d = DOCS[b.dataset.doc]; $('docTitle').textContent = d.t; $('docBody').innerHTML = d.b; openSheet('docSheet'); });
+});
+$('docClose').onclick = closeSheets;
+$('dim').onclick = closeSheets;
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSheets(); });
+
+/* ===================== 로그인 ===================== */
+function checkForm(){
+  var reqOk = Array.prototype.every.call(document.querySelectorAll('.cc[data-req]'), function(c){ return c.checked; });
+  var all = Array.prototype.every.call(document.querySelectorAll('.cc'), function(c){ return c.checked; });
+  $('cAll').checked = all;
+  $('loginBtn').disabled = !(reqOk && $('inName').value.trim() && validPhone($('inPhone').value));
+}
+$('inPhone').addEventListener('input', function(){ this.value = fmtPhone(this.value); checkForm(); });
+$('inName').addEventListener('input', checkForm);
+document.querySelectorAll('.cc').forEach(function(c){ c.addEventListener('change', checkForm); });
+$('cAll').addEventListener('change', function(){ var v=this.checked; document.querySelectorAll('.cc').forEach(function(c){ c.checked=v; }); checkForm(); });
+
+$('loginForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var name = $('inName').value.trim(), raw = $('inPhone').value.replace(/\D/g,'');
+  $('fName').classList.remove('bad'); $('fPhone').classList.remove('bad'); $('loginMsg').textContent='';
+  if(!name){ $('fName').classList.add('bad'); $('inName').focus(); return; }
+  if(!validPhone(raw)){ $('fPhone').classList.add('bad'); $('loginMsg').textContent='휴대폰 번호를 다시 확인해 주세요.'; $('inPhone').focus(); return; }
+  if(!$('c1').checked || !$('c2').checked){ $('loginMsg').textContent='필수 항목에 동의해 주세요.'; return; }
+  var u = users[raw];
+  if(u && u.name !== name){ $('fName').classList.add('bad'); $('loginMsg').textContent='이 번호로 등록된 이름과 달라요. 이름을 다시 확인해 주세요.'; return; }
+  if(!u){
+    u = users[raw] = { name:name, phone:raw, stamps:{}, sampleAt:null,
+      consent:{ privacy:true, sms:true, marketing:$('c3').checked, at:nowISO(), doc:'v1' }, createdAt:nowISO() };
+    send({ type:'register', name:name, phone:raw, consent:u.consent, createdAt:u.createdAt });
+  } else if($('c3').checked && !u.consent.marketing){
+    u.consent.marketing = true;
+  }
+  curPhone = raw; persist(); enterHome();
+});
+$('goLogin').onclick = function(){ show('s-login'); };
+$('backIntro').onclick = function(){ show('s-intro'); };
+$('logout').onclick = function(){ curPhone = null; persist(); $('loginForm').reset(); checkForm(); show('s-intro'); };
+
+/* ===================== 홈 렌더 ===================== */
+function renderZones(){
+  var u = me(), el = $('zones'); el.innerHTML = '';
+  ZONES.forEach(function(z, i){
+    var done = !!u.stamps[z.id];
+    var d = document.createElement('div');
+    d.className = 'zone' + (done ? ' done' : ''); d.id = 'zone-'+z.id; d.style.setProperty('--col', z.col);
+    var visual = '';
+    if(z.caps){ visual = '<div class="capstrip">' + z.caps.map(function(c){ return '<img loading="lazy" src="'+IMG+'img/cap_'+c+'.jpg" alt="" onerror="this.style.visibility=\'hidden\'">'; }).join('') + '</div>'; }
+    else if(z.img){ visual = '<img class="hero-img" loading="lazy" src="'+IMG+z.img+'" alt="'+z.name+'" onerror="this.style.display=\'none\'">'; }
+    d.innerHTML =
+      '<button class="head" aria-expanded="false"><span class="zn">'+(i+1)+'</span><span class="tt"><b>'+z.name+'</b><span>'+z.time+'</span></span><span class="chk">도장 완료</span><span class="chev"></span></button>'+
+      '<div class="det">'+visual+'<p>'+z.desc+'</p><ul>'+z.list.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>'+
+      '<button class="stampbtn" data-z="'+z.id+'">'+(done ? '도장 받았어요' : '체험 완료 · 직원에게 도장 받기')+'</button></div>';
+    d.querySelector('.head').onclick = function(){ var o = d.classList.toggle('open'); this.setAttribute('aria-expanded', o); };
+    d.querySelector('.stampbtn').onclick = function(){ if(!me().stamps[z.id]) askPin('z'+(i+1), z.name, function(){ stamp(z.id); }); };
+    el.appendChild(d);
+  });
+}
+function renderStamps(popId){
+  var u = me(), el = $('stamps'); el.innerHTML = '';
+  var n = ZONES.filter(function(z){ return u.stamps[z.id]; }).length;
+  ZONES.forEach(function(z, i){
+    var s = document.createElement('div'); var done = !!u.stamps[z.id];
+    s.className = 'slot' + (done ? ' done' : '') + (popId===z.id ? ' pop' : ''); s.style.setProperty('--col', z.col);
+    s.innerHTML = '<span class="no">'+(i+1)+'</span><span class="nm">'+z.name.split(':')[0].split('+')[0].trim()+'</span><div class="st"><b>'+(i+1)+'</b>'+z.st+'</div>';
+    if(!done){ s.style.cursor='pointer'; s.onclick = function(){ openZone(z.id); }; }
+    el.appendChild(s);
+  });
+  var g = document.createElement('div'); var got = !!u.sampleAt;
+  g.className = 'slot gift' + (got ? ' done' : (n<5 ? ' locked' : '')); g.style.setProperty('--col', '#B8893B');
+  g.innerHTML = '<span class="no">★</span><span class="nm">샘플 캡슐 2개</span><div class="st"><b>★</b>SAMPLE</div>';
+  g.onclick = function(){ if(n>=5 && !got) $('reward').scrollIntoView({behavior:'smooth',block:'center'}); else if(n<5) toast('도장 5개를 모으면 받을 수 있어요'); };
+  el.appendChild(g);
+  $('progBar').style.width = (n/5*100) + '%';
+  if(u.sampleAt){ $('cardTitle').textContent = '체험 끝! 즐거우셨나요?'; $('cardSub').textContent = '샘플을 받아가셨어요. 설문 문자를 기다려 주세요.'; }
+  else if(n===5){ $('cardTitle').textContent = '도장 5개 완성!'; $('cardSub').textContent = '출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; }
+  else { $('cardTitle').textContent = '존을 돌며 도장을 모아요'; $('cardSub').textContent = n+'/5 완료 · 각 존 체험 뒤 직원에게 도장을 받으세요.'; }
+  return n;
+}
+function renderReward(n){
+  var u = me(), r = $('reward'), got = !!u.sampleAt;
+  r.classList.toggle('ready', n===5 && !got);
+  var btn = $('sampleBtn');
+  if(got){
+    $('rwTitle').textContent = '샘플 수령 완료'; $('rwSub').textContent = '이제 일주일 뒤 문자만 기다리면 돼요.'; btn.hidden = true;
+  } else if(n===5){
+    $('rwTitle').textContent = '샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = false;
+  } else {
+    $('rwTitle').textContent = '도장 5개를 모으면 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(5-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; btn.hidden = false; btn.disabled = true;
+  }
+  var due = got ? u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000 : null;
+  $('steps').innerHTML =
+    '<li class="'+(n===5?'on':'')+'"><span class="dot">1</span><div>도장 5개 모으기<small>'+n+'/5</small></div></li>'+
+    '<li class="'+(got?'on':'')+'"><span class="dot">2</span><div>샘플 캡슐 2개 수령<small>'+(got?fmtDate(u.sampleAt)+' 수령':'출구 데스크')+'</small></div></li>'+
+    '<li><span class="dot">3</span><div>'+CONFIG.SURVEY_AFTER_DAYS+'일 뒤 설문 문자 받기<small>'+(got?fmtDate(due)+' 무렵 · '+fmtPhone(u.phone)+' 로 발송':'샘플 받은 뒤 일주일 후, 등록한 번호로 발송')+'</small></div></li>'+
+    '<li><span class="dot">4</span><div>설문 참여하면 '+CONFIG.COUPON_NAME+'<small>설문 완료 후 문자로 쿠폰 안내</small></div></li>';
+  var c = $('coupon');
+  if(got){ c.hidden = false; c.innerHTML = '<b>설문 후 '+CONFIG.COUPON_NAME+' 지급</b>'+fmtDate(due)+' 무렵 문자를 확인해 주세요'; } else c.hidden = true;
+}
+function render(popId){
+  var u = me(); $('whoName').textContent = u.name;
+  var n = renderStamps(popId); renderReward(n);
+  document.querySelectorAll('.zone').forEach(function(zel, i){
+    var done = !!u.stamps[ZONES[i].id]; zel.classList.toggle('done', done);
+    zel.querySelector('.stampbtn').textContent = done ? '도장 받았어요' : '체험 완료 · 직원에게 도장 받기';
+  });
+}
+function enterHome(){ renderZones(); render(); show('s-home'); flush(); }
+function openZone(id){
+  var z = $('zone-'+id); if(!z) return;
+  z.classList.add('open'); z.querySelector('.head').setAttribute('aria-expanded','true');
+  z.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+/* ===================== 도장 / 샘플 ===================== */
+function stamp(zid){
+  var u = me(); if(u.stamps[zid]) return;
+  u.stamps[zid] = nowISO(); persist();
+  send({ type:'stamp', phone:u.phone, name:u.name, zone:zid, at:u.stamps[zid] });
+  render(zid);
+  toast('도장이 찍혔어요!');
+  if(ZONES.every(function(z){ return u.stamps[z.id]; })) setTimeout(function(){ toast('도장 5개 완성! 샘플을 받으러 가요'); }, 2300);
+}
+$('sampleBtn').onclick = function(){
+  var u = me(); if(u.sampleAt) return;
+  askPin('sample', '샘플 수령 확인', function(){
+    u.sampleAt = Date.now(); persist();
+    send({ type:'sample', phone:u.phone, name:u.name, at:new Date(u.sampleAt).toISOString(), surveyDue:new Date(u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000).toISOString(), marketing:u.consent.marketing });
+    render(); toast('샘플 수령 완료!');
+  });
+};
+
+/* ===================== 직원 PIN ===================== */
+var pinCb = null, pinKey = null, pins = Array.prototype.slice.call(document.querySelectorAll('#pinBox input'));
+function askPin(key, label, cb){
+  pinKey = key; pinCb = cb;
+  $('pinTitle').textContent = '직원 확인 · ' + label;
+  $('pinMsg').textContent = ''; pins.forEach(function(p){ p.value=''; });
+  openSheet('pinSheet'); setTimeout(function(){ pins[0].focus(); }, 320);
+}
+pins.forEach(function(p, i){
+  p.addEventListener('input', function(){
+    p.value = p.value.replace(/\D/g,'').slice(-1);
+    if(p.value && i < 3) pins[i+1].focus();
+    var code = pins.map(function(x){return x.value;}).join('');
+    if(code.length === 4) verify(code);
+  });
+  p.addEventListener('keydown', function(e){ if(e.key==='Backspace' && !p.value && i>0){ pins[i-1].focus(); pins[i-1].value=''; } });
+  p.addEventListener('paste', function(e){
+    var t = (e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
+    if(!t) return; e.preventDefault(); t.split('').forEach(function(c,k){ pins[k].value=c; });
+    if(t.length===4) verify(t);
+  });
+});
+function verify(code){
+  if(code === CONFIG.PIN[pinKey]){ var cb = pinCb; closeSheets(); if(cb) cb(); }
+  else{
+    $('pinMsg').textContent = '확인 코드가 맞지 않아요. 직원에게 다시 확인해 주세요.';
+    var b = $('pinBox'); b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    pins.forEach(function(p){ p.value=''; }); pins[0].focus();
+  }
+}
+$('pinCancel').onclick = closeSheets;
+
+/* ===================== 시작 ===================== */
+(function init(){
+  if(curPhone && users[curPhone]) enterHome(); else { curPhone = null; show('s-intro'); }
+  // QR로 열면 ?z=z3 처럼 특정 존으로 바로 이동 가능
+  var z = new URLSearchParams(location.search).get('z');
+  if(z && me()) setTimeout(function(){ openZone(z); }, 300);
+})();
+</script>
+</body>
+</html>
