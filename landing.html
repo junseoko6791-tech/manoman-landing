@@ -747,6 +747,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .lib-card video,.lib-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .lib-card video{filter:sepia(.14) saturate(.96)}
 .lib-card>button.open:hover>*{transform:scale(1.035)}
+.lib-card.playing .lib-play{opacity:0}.lib-play{transition:opacity .2s}
 .lib-play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(75,70,64,.7);pointer-events:none}
 .lib-play:after{content:"";position:absolute;left:23px;top:18px;border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent}
 .lib-tag{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);color:var(--ink);font-size:11.5px;font-weight:500;border-radius:99px;padding:3px 10px;pointer-events:none}
@@ -1713,8 +1714,8 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     { src:"review/doctor.webp", cap:"전문의가 알려주는 사용법", who:"@dr_lee", role:"전문의 설명", q:"캡슐 두 알이면 아침 루틴은 끝나요.", item:"브라이트닝 + 수분" },
     { src:"review/unbox.mp4", t:4,  cap:"상자를 열면",          who:"@user_03", q:"열자마자 앰플이 가지런히 보여서, 선물 받는 기분이 났어요.", item:"브라이트닝 + 수분" },
     { src:"review/mix.mp4", t:3,    cap:"두 색이 섞이는 순간", who:"@user_01", q:"남자친구 생일에 보냈는데, 두 색이 섞이는 게 신기하대요.", item:"진정 + 수분" },
-    { src:"review/apply.mp4", t:6, p:"70% 50%",   cap:"아침 세안 후",        who:"@user_02", q:"세수하고 두 알만 섞어 바르면 끝. 끈적임이 없어요.", item:"브라이트닝 + 수분" },
-    { src:"popup-store/ps_building.jpg", cap:"성수 팝업스토어", who:"@user_05", role:"방문 후기", q:"샘플도 받고 현장 피부진단도 해봤어요. 바로 알려줘서 편했어요.", item:"진정 + 수분" }
+    { src:"review/apply.mp4", t:3, p:"35% 50%",   cap:"아침 세안 후",        who:"@user_02", q:"세수하고 두 알만 섞어 바르면 끝. 끈적임이 없어요.", item:"브라이트닝 + 수분" },
+    { src:"popup-store/ps_building.jpg", fake:true, cap:"성수 팝업스토어", who:"@user_05", role:"방문 후기", q:"샘플도 받고 현장 피부진단도 해봤어요. 바로 알려줘서 편했어요.", item:"진정 + 수분" }
   ];
   const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
   const isVideo = s => /\.(mp4|webm)$/i.test(s);
@@ -1725,7 +1726,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   const buyer = i => i%2===0;
   row.innerHTML = LIB.map((r,i)=>`<li data-who="${buyer(i)?"buyer":"user"}">
     <div class="lib-card">
-      <button type="button" class="open" data-i="${i}" aria-label="${r.cap} 크게 보기">${media(r.src,r.cap,false,r.t,r.p)}${isVideo(r.src)?'<span class="lib-play" aria-hidden="true"></span>':""}</button>
+      <button type="button" class="open" data-i="${i}" aria-label="${r.cap} 크게 보기">${media(r.src,r.cap,false,r.t,r.p)}${isVideo(r.src)||r.fake?'<span class="lib-play" aria-hidden="true"></span>':""}</button>
     </div>
     <b class="lib-cap">${r.cap}</b>
     ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
@@ -1736,8 +1737,16 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
   let now = 0;
   const show = i => { now=i; box.innerHTML = media(LIB[i].src, LIB[i].cap, true); const v=box.querySelector("video"); if(v) v.muted=true; };
   row.addEventListener("click", e=>{
-    const b=e.target.closest(".open"); if(b){ show(Number(b.dataset.i)); view.showModal(); }
+    const b=e.target.closest(".open"); if(!b) return;
+    const v=b.querySelector("video");
+    if(!v){ show(Number(b.dataset.i)); view.showModal(); return; }
+    const card=b.closest(".lib-card");
+    if(!v.paused){ v.pause(); card.classList.remove("playing"); return; }   // 다시 누르면 멈춤
+    row.querySelectorAll("video").forEach(o=>{ if(o!==v && !o.paused){ o.pause(); o.closest(".lib-card").classList.remove("playing"); } });
+    if(!card.classList.contains("started")){ v.currentTime=0; card.classList.add("started"); }   // 처음부터 재생
+    v.loop=false; v.play().then(()=>card.classList.add("playing")).catch(()=>{});
   });
+  row.querySelectorAll("video").forEach(v=>{ const card=v.closest(".lib-card"); v.addEventListener("ended",()=>{ card.classList.remove("playing","started"); v.load(); }); });
   view.addEventListener("click", e=>{
     if(e.target===view) return view.close();
     const b=e.target.closest("[data-s]"); if(!b) return;
