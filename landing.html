@@ -1711,7 +1711,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     { src:"review/unbox.mp4",  cap:"캡슐 두 알",          who:"@user_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
     { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@user_04", q:"톡 터지는 맛에 아침에 일어남. 이거 하나로 세수 끝나고 할 일이 끝나요.", item:"진정 + 장벽·영양" },
     { src:"review/live.mp4",   cap:"흔들어서 섞기",       who:"@user_05", q:"남편이 흔들어서 섞는 게 재밌대요. 귀찮아하던 사람이 요즘은 먼저 챙겨요.", item:"진정 + 수분" },
-    { src:"review/product.webp", cap:"MAN O MAN",        who:"@user_06", q:"향이 없어서 부담 없고, 바르고 나서 끈적임도 덜해서 좋아요.", item:"브라이트닝 + 수분" },
+    { src:"review/doctor.webp", cap:"전문의가 알려주는 사용법", who:"@dr_lee", role:"전문의 설명", q:"캡슐 두 알이면 아침 루틴은 끝나요. 고르는 건 저희가 도와드릴게요.", item:"브라이트닝 + 수분" }
   ];
   const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
   const isVideo = s => /\.(mp4|webm)$/i.test(s);
@@ -1727,7 +1727,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     </div>
     <b class="lib-cap">${r.cap}</b>
     ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
-    <span class="lib-who">${buyer(i)?"사준 사람":"쓰는 사람"}</span>
+    <span class="lib-who">${r.role||(buyer(i)?"사준 사람":"쓰는 사람")}</span>
     <span class="lib-combo">${r.item.split(" + ").map(n=>`<i style="background:${COLOR[n]}"></i>`).join("")}${r.item}</span>
   </li>`).join("");
   const io = new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.5});
