@@ -63,5 +63,13 @@
       '<image href="img/bot_' + b + '.webp" y="367.5" width="352" height="940.5"/>' +
       '<image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/></svg>';
   }
-  window.Diag = { CAPS: CAPS, QS: QS, pick: pick, note: note, load: load, save: save, bottle: bottle };
+  // 랜딩 "Best pairs" 와 같은 추천 조합
+  var BEST = [
+    ['calm', 'hydra', '가장 순한 데일리', '면도 후 매일 써도 편해'],
+    ['bright', 'calm', '순한 톤 케어', '칙칙한데 예민할 때'],
+    ['calm', 'barrier', '예민한 날 SOS', '쉽게 뒤집어질 때'],
+    ['hydra', 'barrier', '겨울 보습', '건조하고 당길 때'],
+    ['hydra', 'firm', '탄력 베이스', '피곤해 보이는 아침']
+  ];
+  window.Diag = { CAPS: CAPS, QS: QS, BEST: BEST, pick: pick, note: note, load: load, save: save, bottle: bottle };
 })();

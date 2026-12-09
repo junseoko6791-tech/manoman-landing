@@ -123,6 +123,27 @@ main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
 .dg-cap i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:5px}
 .dg-cap b{color:var(--text)}
 .dg-note{font-size:14px;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;color:var(--text)}
+.pk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;margin:14px 0 16px}
+.pk-tabs button{padding:10px 8px;border-radius:9px;font-size:14px;background:transparent;border:0;color:var(--muted)}
+.pk-tabs button[aria-selected=true]{background:var(--goldbg);color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pk-hint{font-size:13px;color:var(--muted);margin-bottom:10px}
+.pk-caps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-caps button,.pk-pairs button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-size:14px;transition:.15s}
+.pk-caps button:hover:not(:disabled),.pk-pairs button:hover{border-color:var(--gold)}
+.pk-caps button[aria-pressed=true],.pk-pairs button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
+.pk-caps button.off{opacity:.45;cursor:not-allowed}
+.pk-warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fbeeea;color:#a8322d;font-size:13.5px;line-height:1.5;animation:pkshake .3s}
+@keyframes pkshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media (prefers-reduced-motion:reduce){.pk-warn{animation:none}}
+.pk-caps i,.pk-pairs i{width:22px;height:12px;border-radius:99px;flex:none}
+.pk-pairs{display:grid;gap:8px}
+.pk-pairs button{align-items:flex-start;flex-wrap:wrap}
+.pk-pairs .pp{display:flex;flex:none;gap:3px;margin-top:6px}
+.pk-pairs span{display:block;flex:1;min-width:0}
+.pk-pairs small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px}
+.pk-sum{min-height:44px;font-size:14px;margin:14px 0 0;border-left:2px solid var(--gold);padding-left:12px;color:var(--muted)}
+.pk-sum b{color:var(--text)}
+.dg .btns .btn:disabled{opacity:.4;cursor:not-allowed}
 @media (max-width:560px){.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
 </style>
 </head>
@@ -525,8 +546,68 @@ function renderResult(d, returning) {
   info.append(dEl('div', 'dg-note', D.note(d.caps)));
   wrap.append(fig, info); a.append(wrap);
   const btns = dEl('div', 'btns');
-  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => confirmFormula(d, returning)), dBtn('재진단하기', 'btn-line', () => { track('post_checkout_rediagnosis_clicked'); renderIntro(true); }));
+  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => confirmFormula(d, returning)), dBtn('직접 고르기', 'btn-line', () => { track('post_checkout_manual_pick_clicked'); renderPicker(d, returning); }));
   a.append(btns);
+}
+// 직접 고르기: 캡슐 7개 중 2개, 또는 Best pairs 조합
+function renderPicker(d, returning, tab) {
+  const a = diagBox(), caps = Object.keys(D.CAPS), has = (x, y) => D.BEST.some(p => p.includes(x) && p.includes(y));
+  let sel = d.manual ? d.caps.slice() : [], mode = tab || 'caps', warn = '';
+  a.append(dEl('div', 'kick', '내 마음대로 정해요'), dEl('h2', '', '어떤 조합으로 할까요?'));
+  const tabs = dEl('div', 'pk-tabs'); tabs.setAttribute('role', 'tablist');
+  const body = dEl('div'), sum = dEl('p', 'pk-sum'), ok = dBtn('이 조합으로 정하기', 'btn-gold', () => {
+    const nd = { caps: sel.slice(), ans: d.ans || {}, at: Date.now(), manual: true }; D.save(nd);
+    track('post_checkout_manual_picked', { capsule_1: sel[0], capsule_2: sel[1], source: mode === 'pairs' && D.BEST.some(p => p[0] === sel[0] && p[1] === sel[1]) ? 'best_pair' : 'capsules', returning });
+    confirmFormula(nd, returning);
+  });
+  const sync = () => {
+    ok.disabled = sel.length < 2; sum.textContent = '';
+    if (sel.length === 2) { sum.append(dEl('b', '', D.CAPS[sel[0]].name + ' + ' + D.CAPS[sel[1]].name), document.createTextNode(' · ' + D.note(sel))); }
+    else sum.textContent = mode === 'caps' ? '캡슐을 ' + (2 - sel.length) + '개 더 골라 주세요.' : '마음에 드는 조합을 눌러 주세요.';
+  };
+  const same = p => sel.length === 2 && sel.slice().sort().join() === p.slice(0, 2).sort().join();
+  const draw = () => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === mode)));
+    body.textContent = '';
+    if (mode === 'caps') {
+      body.append(dEl('p', 'pk-hint', '캡슐 7개 중 2개를 골라요. (' + sel.length + '/2)'));
+      const g = dEl('div', 'pk-caps'); g.setAttribute('role', 'group');
+      caps.forEach(k => {
+        const b = dEl('button'), pill = dEl('i'), on = sel.includes(k);
+        pill.style.background = D.CAPS[k].color; b.type = 'button'; b.append(pill, document.createTextNode(D.CAPS[k].name)); b.setAttribute('aria-pressed', String(on));
+        // 고를 수 없는 캡슐도 눌러지게 두고, 눌렀을 때 이유를 알려 줘요 (브라이트닝+탄력은 함께 쓰지 않아요)
+        const full = !on && sel.length === 2, clash = !on && sel.length === 1 && [sel[0], k].sort().join('+') === 'bright+firm';
+        if (full || clash) { b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); }
+        b.onclick = () => {
+          if (full) { warn = '캡슐은 최대 2개까지 고를 수 있어요. 다른 캡슐을 고르려면 먼저 하나를 해제해 주세요.'; return draw(); }
+          if (clash) { warn = '브라이트닝과 탄력은 함께 쓰지 않는 걸 권해요. 다른 캡슐을 골라 주세요.'; return draw(); }
+          warn = ''; sel = on ? sel.filter(x => x !== k) : sel.concat(k); draw();
+        };
+        g.append(b);
+      });
+      body.append(g);
+      if (warn) { const w = dEl('p', 'pk-warn', warn); w.setAttribute('role', 'alert'); body.append(w); }
+    } else {
+      body.append(dEl('p', 'pk-hint', '잘 어울리는 조합이에요. 하나를 골라 주세요.'));
+      const g = dEl('div', 'pk-pairs');
+      D.BEST.forEach(p => {
+        const b = dEl('button'), pp = dEl('span', 'pp'), t = dEl('span'); b.type = 'button'; b.setAttribute('aria-pressed', String(same(p)));
+        p.slice(0, 2).forEach(k => { const i = dEl('i'); i.style.background = D.CAPS[k].color; pp.append(i); });
+        t.append(dEl('b', '', D.CAPS[p[0]].name + ' + ' + D.CAPS[p[1]].name), dEl('small', '', p[2] + ' · ' + p[3])); b.append(pp, t);
+        b.onclick = () => { sel = p.slice(0, 2); draw(); };
+        g.append(b);
+      });
+      body.append(g);
+    }
+    sync();
+  };
+  [['caps', '캡슐 2개 고르기'], ['pairs', '추천 조합']].forEach(([m, label]) => {
+    const b = dEl('button', '', label); b.type = 'button'; b.dataset.m = m; b.setAttribute('role', 'tab');
+    b.onclick = () => { if (mode !== m) { mode = m; sel = []; warn = ''; draw(); } };
+    tabs.append(b);
+  });
+  const btns = dEl('div', 'btns'); btns.append(ok, dBtn('돌아가기', 'btn-line', () => renderResult(d, returning)));
+  a.append(tabs, body, sum, btns); draw();
 }
 // 이대로 진행하기
 function confirmFormula(d, returning) {
