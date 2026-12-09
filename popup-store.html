@@ -181,6 +181,16 @@ h3{font-weight:600;letter-spacing:-.03em}
 .zone.games .vis{order:0;min-height:0;background:none;padding:0 22px 14px}
 .zone.games .gm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:620px){.zone.games .gm{grid-template-columns:1fr}}
+.cc-head{text-align:center}
+.cc-head .lead{margin-left:auto;margin-right:auto}
+.cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:920px;margin:0 auto}
+.cc{background:#fff;border-radius:18px;padding:34px 18px 30px;text-align:center}
+.cc svg{color:#8A6A24;margin:0 auto 14px;display:block}
+.cc b{display:block;font-size:20px;letter-spacing:-.03em;font-weight:600;margin-bottom:8px}
+.cc p{color:var(--muted);font-size:15px;line-height:1.6}
+.cc-info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:14px;color:var(--muted)}
+.cc-info span+span::before{content:"·";margin:0 12px}
+@media(max-width:700px){.cc-grid{grid-template-columns:1fr}.cc{padding:26px 18px}}
 .caps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
 .caps img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:8px}
 .photo{width:100%;max-width:340px;border-radius:10px;display:block}
@@ -254,16 +264,17 @@ footer a{color:var(--muted)}
 </div></div>
 
 <section id="concept"><div class="in">
-  <span class="eyebrow">Concept</span>
-  <h2>둘이 같이 오세요.<br>남자친구가 진단받고, 여자친구가 옆에서 알려줘요</h2>
-  <p class="lead"><b>앰플 만드는 과정 → 게임 → 피부 진단 → 직접 터뜨리기</b>, 한 팀이 약 13분이면 돌아요.</p>
-  <div class="grid4">
-    <div class="card"><small>함께 오세요</small><b>둘이 함께 오는<br>커플을 위한 체험</b><p>남자친구와 같이 오면 더 재미있어요. 혼자 오셔도 체험할 수 있어요.</p></div>
-    <div class="card"><small>한 줄 소개</small><b>"남자친구 피부 타입,<br>여기서 바로 진단해 보세요"</b><p>30초면 끝나는 진단이에요. 따라온 남자친구도 부담 없이 해볼 수 있어요.</p></div>
-    <div class="card"><small>볼 수 있는 것</small><b>내 앰플이 만들어지는 과정</b><p>"맞춤형"이라는 말을 설명하지 않고 눈앞에서 보여줘요. 터뜨려 섞는 순간은 사진 찍기 좋은 장면이에요.</p></div>
-    <div class="card"><small>가져가는 것</small><b>샘플 캡슐 2개와<br>나의 피부 결과</b><p>체험을 마치면 현장 전용 QR로 첫 구독까지 바로 이어갈 수 있어요.</p></div>
+  <div class="cc-head">
+    <span class="eyebrow">Concept</span>
+    <h2>둘이 같이 오세요</h2>
+    <p class="lead">약 13분, 놀면서 남자친구 피부를 알아가요.</p>
   </div>
-  <p style="margin-top:22px"><span class="tag">성수 · 장소 곧 공개</span><span class="tag">운영 기간 곧 공개</span><span class="tag">12:00~20:00</span><span class="tag">예약제 + 웨이팅 알림</span></p>
+  <div class="cc-grid">
+    <div class="cc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 20c.4-4 2.7-6 5.7-6s5.3 2 5.7 6"/><circle cx="16.8" cy="9.2" r="2.6"/><path d="M16 14.2c3 0 4.900 1.900 5.2 5.3"/></svg><b>함께 즐기고</b><p>앰플 만드는 과정을 보고<br>게임 한 판</p></div>
+    <div class="cc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8V5.500A1.500 1.500 0 0 1 5.500 4H8M16 4h2.500A1.500 1.500 0 0 1 20 5.500V8M20 16v2.500a1.500 1.500 0 0 1-1.500 1.500H16M8 20H5.500A1.500 1.500 0 0 1 4 18.500V16"/><path d="M9 10v.5M15 10v.5M9 15c.8.8 1.800 1.200 3 1.200s2.200-.4 3-1.200"/></svg><b>피부를 알아보고</b><p>남자친구가 답하고<br>여자친구가 거들어요</p></div>
+    <div class="cc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="1.5"/><path d="M3 7h18v3H3zM12 7v13M12 7C10 3 6.500 3.500 7.500 5.8 8 6.800 10 7 12 7Zm0 0c2-4 5.500-3.500 4.500-1.2-.5 1-2.500 1.2-4.500 1.2Z"/></svg><b>받아가요</b><p>피부 결과 카드와<br>샘플 캡슐 2개</p></div>
+  </div>
+  <p class="cc-info"><span>성수</span><span>12:00~20:00</span><span>예약제 + 현장 대기</span><span>기간 곧 공개</span></p>
 </div></section>
 
 <section id="visit" style="background:var(--soft)"><div class="in">
