@@ -1431,7 +1431,7 @@ function renderCaps(mine){
   g.innerHTML = order.map(k=>{ const c = CAPS[k], i = mine ? mine.indexOf(k) : -1; return `
   <article class="capcard${i>=0?" mine":""}">
     ${i>=0?`<span class="mine-badge">내 추천 ${i+1}</span>`:""}
-    <img class="capimg" src="img/cap_${k}.jpg" alt="${c.name} 캡슐" width="600" height="720" loading="lazy">
+    <img class="capimg" src="img/capx_${k}.jpg" alt="${c.name} 캡슐" width="600" height="720" loading="lazy">
     <h3>${c.name}</h3>
     <p>${c.desc}</p>
     <ul>${c.ing.map(x=>`<li>${x}</li>`).join("")}</ul>
