@@ -127,7 +127,11 @@ main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
 .pk-tabs button{padding:10px 8px;border-radius:9px;font-size:14px;background:transparent;border:0;color:var(--muted)}
 .pk-tabs button[aria-selected=true]{background:var(--goldbg);color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--gold)}
 .pk-hint{font-size:13px;color:var(--muted);margin-bottom:10px}
-.pk-caps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-caps{display:grid;grid-template-columns:1fr;gap:8px}
+.pk-caps button{align-items:flex-start}
+.pk-caps i{margin-top:5px}
+.pk-caps span{display:block;min-width:0}
+.pk-caps small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.45}
 .pk-caps button,.pk-pairs button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-size:14px;transition:.15s}
 .pk-caps button:hover:not(:disabled),.pk-pairs button:hover{border-color:var(--gold)}
 .pk-caps button[aria-pressed=true],.pk-pairs button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
@@ -574,7 +578,7 @@ function renderPicker(d, returning, tab) {
       const g = dEl('div', 'pk-caps'); g.setAttribute('role', 'group');
       caps.forEach(k => {
         const b = dEl('button'), pill = dEl('i'), on = sel.includes(k);
-        pill.style.background = D.CAPS[k].color; b.type = 'button'; b.append(pill, document.createTextNode(D.CAPS[k].name)); b.setAttribute('aria-pressed', String(on));
+        pill.style.background = D.CAPS[k].color; b.type = 'button'; const tx = dEl('span'); tx.append(dEl('b', '', D.CAPS[k].name), dEl('small', '', D.CAPS[k].desc)); b.append(pill, tx); b.setAttribute('aria-pressed', String(on));
         // 고를 수 없는 캡슐도 눌러지게 두고, 눌렀을 때 이유를 알려 줘요 (브라이트닝+탄력은 함께 쓰지 않아요)
         const full = !on && sel.length === 2, clash = !on && sel.length === 1 && [sel[0], k].sort().join('+') === 'bright+firm';
         if (full || clash) { b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); }
