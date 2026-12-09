@@ -582,6 +582,10 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 [data-sian="6"] .stage{position:absolute;right:6%;top:0;bottom:0;width:48%;min-height:0}
 [data-sian="6"] .stage canvas.hero-spin{height:min(80%,600px);transform:rotate(9deg);filter:drop-shadow(-30px 34px 30px rgba(80,62,45,.32))}
 [data-sian="6"] .stage .tag{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:0;font-weight:500}
+/* 첫 화면 빈 곳: 한 달치 상자. 흰 배경은 multiply로 베이지 판에 녹이고, 앰플은 상자 앞에 겹침 */
+[data-sian="6"] .hero-box{position:absolute;left:19%;top:1%;height:66%;width:auto;aspect-ratio:1200/896;z-index:0;mix-blend-mode:multiply;pointer-events:none;filter:brightness(1.07) contrast(1.04);-webkit-mask-image:radial-gradient(ellipse 54% 52% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 54% 52% at 50% 50%,#000 62%,transparent 100%);animation:boxFloat 7s ease-in-out infinite}
+@keyframes boxFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){[data-sian="6"] .hero-box{animation:none}}
 [data-sian="6"] .hero .in>div:first-child{position:absolute;left:44px;bottom:44px;z-index:3;max-width:48%}
 [data-sian="6"] .hero h1{margin-bottom:12px}
 [data-sian="6"] .hero h1 em{color:inherit}
@@ -635,6 +639,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 [data-sian="6"] .final .logo img{filter:invert(1);mix-blend-mode:multiply;height:auto}
 @media (max-width:860px){
   [data-sian="6"] .hero .in{min-height:0;display:flex;flex-direction:column}
+  [data-sian="6"] .hero-box{position:relative;order:-2;left:auto;top:auto;height:auto;width:100%;max-width:460px;margin:34px auto -64px}
   [data-sian="6"] .stage{position:relative;order:-1;right:auto;width:100%;padding:48px 0}
   [data-sian="6"] .stage canvas.hero-spin{height:360px}
   [data-sian="6"] .hero .in>div:first-child{position:static;max-width:none;padding:0 22px 30px}
@@ -801,6 +806,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
           <div><b>1회</b>개봉 즉시 사용</div>
         </div>
       </div>
+      <img class="hero-box" src="hero-box.webp" width="1200" height="896" alt="한 달치 캡슐 앰플이 들어 있는 MAN O MAN 슬라이드 상자" decoding="async">
       <div class="stage" id="stage" aria-live="polite">
       </div>
     </div>
