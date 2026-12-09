@@ -176,11 +176,6 @@ h3{font-weight:600;letter-spacing:-.03em}
 .zone .meas{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .zone:nth-child(even){grid-template-columns:1.1fr minmax(260px,.9fr)}.zone:nth-child(even) .vis{order:2}
 @media(max-width:820px){.zone,.zone:nth-child(even){grid-template-columns:1fr}.zone:nth-child(even) .vis{order:0}.zone .info{padding:24px 22px}}
-.zone.games,.zone.games:nth-child(even){grid-template-columns:1fr}
-.zone.games .info{order:-1;align-self:auto}
-.zone.games .vis{order:0;min-height:0;background:none;padding:0 22px 14px}
-.zone.games .gm{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media(max-width:620px){.zone.games .gm{grid-template-columns:1fr}}
 .cc-head{text-align:center}
 .cc-head .lead{margin-left:auto;margin-right:auto}
 .cc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:920px;margin:0 auto}
@@ -240,7 +235,7 @@ h3{font-weight:600;letter-spacing:-.03em}
 .phone-row ul{list-style:none;display:grid;gap:8px;font-size:14.5px}
 .phone-row li::before{content:"—";margin-right:8px;color:var(--accent)}
 @media(max-width:820px){.phone-row{grid-template-columns:1fr;padding:26px 20px;justify-items:center}}
-.gm{width:100%;text-align:center}.gm svg{display:block;width:100%;max-width:300px;margin:0 auto}.gm small{display:block;margin:6px 0 16px;color:var(--muted);font-size:12.5px}.mix{width:100%;text-align:center}.mixrow{display:flex;align-items:center;justify-content:center;gap:6px}.mixrow img{width:64px;aspect-ratio:5/6;object-fit:cover;border-radius:8px}.mixrow .amp{width:50px;aspect-ratio:auto;border-radius:0}.mixrow i{font-style:normal;color:var(--muted)}.base{background:#fff;border-radius:8px;padding:12px 8px;font-size:12px;line-height:1.3}.mix small{display:block;margin-top:14px;color:var(--muted);font-size:12.5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 div{background:#fff;border-radius:12px;padding:8px;text-align:center;font-size:12.5px}.grid2 img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}.code{background:#2F2C28;color:#ECE8E2;border-radius:12px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;overflow-x:auto;margin:16px 0;line-height:1.7}
+.gm{width:100%;text-align:center}.gm svg{display:block;width:100%;max-width:300px;margin:0 auto}.gm img{max-width:460px;margin:0 auto}.gm small{display:block;margin:6px 0 16px;color:var(--muted);font-size:12.5px}.mix{width:100%;text-align:center}.mixrow{display:flex;align-items:center;justify-content:center;gap:6px}.mixrow img{width:64px;aspect-ratio:5/6;object-fit:cover;border-radius:8px}.mixrow .amp{width:50px;aspect-ratio:auto;border-radius:0}.mixrow i{font-style:normal;color:var(--muted)}.base{background:#fff;border-radius:8px;padding:12px 8px;font-size:12px;line-height:1.3}.mix small{display:block;margin-top:14px;color:var(--muted);font-size:12.5px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 div{background:#fff;border-radius:12px;padding:8px;text-align:center;font-size:12.5px}.grid2 img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:8px;display:block;margin-bottom:6px}.code{background:#2F2C28;color:#ECE8E2;border-radius:12px;padding:16px 18px;font-family:Consolas,monospace;font-size:13px;overflow-x:auto;margin:16px 0;line-height:1.7}
 table{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
 th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--soft);font-weight:600;font-size:13px}
@@ -264,7 +259,7 @@ footer a{color:var(--muted)}
 
 <header class="top"><div class="in">
   <a class="plogo" href="landing.html" aria-label="MAN O MAN 홈"><img src="popup-store/logo-wordmark.png" alt="MAN O MAN"></a>
-  <nav><a href="#concept">컨셉</a><a href="#visit">방문 안내</a><a href="#plan">평면·동선</a><a href="#zones">5코너</a><a href="#perks">혜택</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#concept">컨셉</a><a href="#visit">방문 안내</a><a href="#plan">평면·동선</a><a href="#zones">6코너</a><a href="#perks">혜택</a><a href="#faq">FAQ</a></nav>
   <div class="nav-r"><a class="nav-auth" href="mypage.html">마이페이지</a><a class="nav-auth" id="authNav" href="login.html">로그인</a><a class="nbtn" href="subscribe.html" data-subscribe="nav">구독/구독권</a></div>
 </div></header>
 
@@ -282,7 +277,7 @@ footer a{color:var(--muted)}
   <div class="cc-head">
     <span class="eyebrow">Concept</span>
     <h2>둘이 같이 오세요</h2>
-    <p class="lead">약 13분, 놀면서 남자친구 피부를 알아가요.</p>
+    <p class="lead">약 15분, 놀면서 남자친구 피부를 알아가요.</p>
   </div>
   <div class="cc-grid">
     <div class="cc"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2"/><path d="M2.8 20c.4-4 2.7-6 5.7-6s5.3 2 5.7 6"/><circle cx="16.8" cy="9.2" r="2.6"/><path d="M16 14.2c3 0 4.900 1.900 5.2 5.3"/></svg><b>함께 즐기고</b><p>앰플 만드는 과정을 보고<br>게임 한 판</p></div>
@@ -321,8 +316,8 @@ footer a{color:var(--muted)}
 
 <section id="plan"><div class="in">
   <span class="eyebrow">Floor plan</span>
-  <h2>한 방향으로 걷다 보면<br>13분 만에 만드는 과정부터 게임, 진단까지</h2>
-  <p class="lead">입구에서 시계 방향으로 돌아요. 게임은 둘 중 하나만 해도 돼요.</p>
+  <h2>한 방향으로 걷다 보면<br>15분 만에 만드는 과정부터 게임, 진단까지</h2>
+  <p class="lead">입구에서 시계 방향으로 돌면서 도장 6개를 모아요.</p>
   <div class="two">
     <div class="plate">
       <svg viewBox="0 0 1000 700" role="img" aria-label="팝업스토어 평면도">
@@ -370,9 +365,10 @@ footer a{color:var(--muted)}
         <rect x="723" y="363" width="104" height="34" rx="12" fill="#4F4A44"/><text x="775" y="386" font-size="17" font-weight="600" fill="#fff" text-anchor="middle">터뜨리기</text>
         <circle cx="134" cy="560" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="134" y="566" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
         <circle cx="292" cy="305" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="292" y="311" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
-        <circle cx="560" cy="452" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="560" y="458" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
-        <circle cx="775" cy="232" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="775" y="238" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
-        <circle cx="884" cy="290" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="884" y="296" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+        <circle cx="372" cy="192" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="372" y="198" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+        <circle cx="558" cy="370" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="558" y="376" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+        <circle cx="775" cy="232" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="775" y="238" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+        <circle cx="884" cy="290" r="16" fill="#2F2C28" stroke="#fff" stroke-width="3"/><text x="884" y="296" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">6</text>
         <!-- 캡슐 열차 -->
         <g class="train"><g transform="scale(1.35)"><rect x="-25" y="-9" width="24" height="18" rx="9" fill="#3a9be8" stroke="#4F4A44" stroke-width="1.5"/><ellipse cx="-16" cy="-4" rx="5" ry="2.5" fill="#fff" opacity=".65"/><path d="M-1 0H2" stroke="#4F4A44" stroke-width="3"/><rect x="1" y="-9" width="24" height="18" rx="9" fill="#f2d43a" stroke="#4F4A44" stroke-width="1.5"/><ellipse cx="10" cy="-4" rx="5" ry="2.5" fill="#fff" opacity=".65"/></g><animateMotion path="M195 658V622H165V150H320V424H640V260H912V622H835V656" rotate="auto" calcMode="linear" keyTimes="0.0000;0.0240;0.1364;0.2716;0.3839;0.4363;0.5486;0.6349;0.7472;0.7844;0.8967;0.9741;1.0000" keyPoints="0.0000;0.0583;0.0583;0.3862;0.3862;0.5132;0.5132;0.7222;0.7222;0.8124;0.8124;1.0000;1.0000" dur="23.15s" repeatCount="indefinite"/></g>
         <text x="195" y="692" font-size="16" font-weight="600" text-anchor="middle">입구</text><text x="835" y="692" font-size="16" font-weight="600" text-anchor="middle">출구</text>
@@ -382,24 +378,25 @@ footer a{color:var(--muted)}
     <ul class="legend">
       <li><i>1</i><div><b>커플 입장 + 캡슐 월</b><span>미션 카드를 받고 7색 캡슐을 둘러봐요.</span><img class="stopimg" src="popup-store/ps_key.jpg" alt=""></div></li>
       <li><i>2</i><div><b>조합 랩</b><span>예시 캡슐 2개가 어떻게 섞이는지 봐요.</span><img class="stopimg" src="img/how1.jpg" alt=""></div></li>
-      <li><i>3</i><div><b>게임존</b><span>캡슐 사격이나 앰플 볼링으로 커플 한 판.</span><img class="stopimg" src="popup-store/ps_booth.jpg" alt=""></div></li>
-      <li><i>4</i><div><b>남자친구 피부 진단</b><span>남자친구가 답하고, 여자친구가 옆에서 도와요.</span><img class="stopimg" src="img/how4.jpg" alt=""></div></li>
-      <li><i>5</i><div><b>터뜨리기 + 결과 카드</b><span>같이 터뜨려 보고 카드와 QR로 구독해요.</span><img class="stopimg" src="img/how3.jpg" alt=""></div></li>
+      <li><i>3</i><div><b>캡슐 사격</b><span>폼 볼로 캡슐 색을 맞혀요.</span><img class="stopimg" src="popup-store/ps_booth.jpg" alt=""></div></li>
+      <li><i>4</i><div><b>앰플 볼링</b><span>핀을 쓰러뜨리고 설명 카드를 받아요.</span><img class="stopimg" src="popup-store/ps_bowling.jpg" alt=""></div></li>
+      <li><i>5</i><div><b>남자친구 피부 진단</b><span>남자친구가 답하고, 여자친구가 옆에서 도와요.</span><img class="stopimg" src="img/how4.jpg" alt=""></div></li>
+      <li><i>6</i><div><b>터뜨리기 + 결과 카드</b><span>같이 터뜨려 보고 카드와 QR로 구독해요.</span><img class="stopimg" src="img/how3.jpg" alt=""></div></li>
     </ul>
   </div>
 </div></section>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="s1" cx=".35" cy=".3"><stop offset="0" stop-color="#fff9c8"/><stop offset=".45" stop-color="#f2d43a"/><stop offset="1" stop-color="#b79b12"/></radialGradient><radialGradient id="s2" cx=".35" cy=".3"><stop offset="0" stop-color="#c9f3d2"/><stop offset=".45" stop-color="#2fa84f"/><stop offset="1" stop-color="#17652d"/></radialGradient><radialGradient id="s3" cx=".35" cy=".3"><stop offset="0" stop-color="#d6ecff"/><stop offset=".45" stop-color="#3a9be8"/><stop offset="1" stop-color="#1b5d99"/></radialGradient><radialGradient id="s4" cx=".35" cy=".3"><stop offset="0" stop-color="#ffe0c5"/><stop offset=".45" stop-color="#f0803a"/><stop offset="1" stop-color="#a34a14"/></radialGradient><radialGradient id="s5" cx=".35" cy=".3"><stop offset="0" stop-color="#c8f5f2"/><stop offset=".45" stop-color="#1fb3ad"/><stop offset="1" stop-color="#0d6561"/></radialGradient><radialGradient id="s6" cx=".35" cy=".3"><stop offset="0" stop-color="#ffd3e5"/><stop offset=".45" stop-color="#e8508f"/><stop offset="1" stop-color="#9c1e53"/></radialGradient><radialGradient id="s7" cx=".35" cy=".3"><stop offset="0" stop-color="#e5d3fb"/><stop offset=".45" stop-color="#8a4fd8"/><stop offset="1" stop-color="#4b248a"/></radialGradient></defs></svg>
 <section id="zones" style="background:var(--soft)"><div class="in">
-  <span class="eyebrow">5 Zones</span>
-  <h2>둘이 즐기는 5단계</h2>
+  <span class="eyebrow">6 Zones</span>
+  <h2>둘이 즐기는 6단계</h2>
   <p class="lead">만드는 걸 보고, 놀고, 내 피부를 진단해요.</p>
   <div class="zones">
 
     <div class="zone"><div class="vis"><div class="caps">
       <img src="img/cap_bright.jpg" alt=""><img src="img/cap_calm.jpg" alt=""><img src="img/cap_hydra.jpg" alt=""><img src="img/cap_barrier.jpg" alt=""><img src="img/cap_sebum.jpg" alt=""><img src="img/cap_firm.jpg" alt=""><img src="img/cap_multi.jpg" alt="">
     </div></div><div class="info">
-      <h3><span class="no">1</span>커플 입장</h3><div class="time">약 1분</div>
+      <h3><span class="no">1</span>캡슐 월</h3><div class="time">약 2분</div>
       <p>미션 카드를 받고, 7가지 색 캡슐을 구경해요.</p>
     </div></div>
 
@@ -411,14 +408,18 @@ footer a{color:var(--muted)}
       <p>예시 캡슐 2개가 앰플이 되는 과정을<br>대형 스크린으로 봐요.</p>
     </div></div>
 
-    <div class="zone games"><div class="vis"><div class="gm"><figure>
+    <div class="zone"><div class="vis"><div class="gm">
       <img src="popup-store/ps_booth.jpg" width="1200" height="896" loading="lazy" alt="캡슐 사격 게임: 남자친구가 캡슐 과녁을 조준하고 여자친구가 옆에서 응원하는 모습" style="width:100%;height:auto;border-radius:12px;display:block">
-      <small>캡슐 사격</small></figure><figure>
-      <img src="popup-store/ps_bowling.jpg" width="1200" height="896" loading="lazy" alt="앰플 볼링 게임: 남자친구가 공을 굴리고 여자친구가 옆에서 응원하는 모습" style="width:100%;height:auto;border-radius:12px;display:block">
-      <small>앰플 볼링</small></figure>
     </div></div><div class="info">
-      <h3><span class="no">3</span>게임존</h3><div class="time">약 3분 · 하나만 골라도 돼요</div>
-      <p><b>캡슐 사격</b>은 눈여겨본 캡슐 색 맞히기, <b>앰플 볼링</b>은 핀을 쓰러뜨리고 캡슐 설명 카드 받기.</p>
+      <h3><span class="no">3</span>캡슐 사격</h3><div class="time">약 2분</div>
+      <p>눈여겨본 캡슐 색을 폼 볼 3발로 맞혀요.</p>
+    </div></div>
+
+    <div class="zone"><div class="vis"><div class="gm">
+      <img src="popup-store/ps_bowling.jpg" width="1200" height="896" loading="lazy" alt="앰플 볼링 게임: 남자친구가 공을 굴리고 여자친구가 옆에서 응원하는 모습" style="width:100%;height:auto;border-radius:12px;display:block">
+    </div></div><div class="info">
+      <h3><span class="no">4</span>앰플 볼링</h3><div class="time">약 2분</div>
+      <p>핀을 쓰러뜨리고<br>그 색 캡슐의 설명 카드를 받아요.</p>
     </div></div>
 
     <div class="zone"><div class="vis"><div class="tab"><div>
@@ -426,12 +427,12 @@ footer a{color:var(--muted)}
       <b>면도하고 나면<br>피부 어때?</b>
       <span>별 느낌 없어</span><span class="on">좀 따끔하고 붉어져</span><span>따갑고 붉고 뾰루지까지 올라와</span>
     </div></div></div><div class="info">
-      <h3><span class="no">4</span>피부 진단</h3><div class="time">약 3분</div>
+      <h3><span class="no">5</span>피부 진단</h3><div class="time">약 3분</div>
       <p>남자친구가 6문항에 답하고, 여자친구는 힌트를 줘요.<br>끝나면 내 캡슐 2개를 바로 확인해요.</p>
     </div></div>
 
     <div class="zone"><div class="vis"><div class="take"><figure><div class="samples"><svg class="sample" viewBox="0 0 352 1308" role="img" aria-label="샘플 앰플"><image href="img/top_calm.webp" width="352" height="368"/><image href="img/bot_hydra.webp" y="367.5" width="352" height="940.5"/><image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/></svg><svg class="sample" viewBox="0 0 352 1308" role="img" aria-label="샘플 앰플"><image href="img/top_calm.webp" width="352" height="368"/><image href="img/bot_hydra.webp" y="367.5" width="352" height="940.5"/><image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/></svg></div><figcaption>샘플 2개</figcaption></figure><figure><div class="rcard"><small>MAN O MAN · 피부 진단 결과 <em>예시</em></small><b>민감성</b><p>작은 자극에도 쉽게 반응하는 피부</p><dl><dt>내 캡슐</dt><dd><i style="background:#2fa84f"></i>진정</dd><dd><i style="background:#3a9be8"></i>수분</dd></dl></div><figcaption>진단 결과 카드</figcaption></figure></div></div><div class="info">
-      <h3><span class="no">5</span>터뜨리기 + 결과 카드</h3><div class="time">약 3분</div>
+      <h3><span class="no">6</span>터뜨리기 + 결과 카드</h3><div class="time">약 3분</div>
       <p>직접 터뜨려 섞고, 결과 카드와 샘플 2개를 받아요.<br>구독은 써보고 나중에 정해도 돼요.</p>
     </div></div>
 
@@ -456,7 +457,7 @@ footer a{color:var(--muted)}
   <div class="v-faq">
     <details><summary>입장료가 있나요? 예약은 꼭 해야 하나요?</summary><p>운영 방식은 일정이 공개될 때 함께 안내해요. 오픈 알림을 신청하면 가장 먼저 받아 보실 수 있어요.</p></details>
     <details><summary>혼자 가도 체험할 수 있나요?</summary><p>네, 혼자 오셔도 피부 진단과 앰플 만드는 체험을 할 수 있어요. 둘이 같이 오면 더 재미있어요.</p></details>
-    <details><summary>얼마나 걸리나요?</summary><p>한 팀 기준 약 13분이에요. 게임은 둘 중 하나만 해도 돼요.</p></details>
+    <details><summary>얼마나 걸리나요?</summary><p>한 팀 기준 약 15분이에요. 사격과 볼링 두 게임을 모두 해요.</p></details>
     <details><summary>사진을 찍어도 되나요?</summary><p>캡슐이 섞이는 순간은 사진 찍기 좋은 장면이에요. 촬영 안내는 현장에서 알려 드려요.</p></details>
     <details><summary>샘플 캡슐은 누구나 받나요?</summary><p>체험을 마치면 진단 결과에 맞춰 두 개를 드려요. 수량과 조건은 일정 공개 때 안내해요.</p></details>
   </div>
@@ -466,7 +467,7 @@ footer a{color:var(--muted)}
   <div class="cta-card">
     <span class="eyebrow">POP-UP STORE · 성수</span>
     <h2>둘이 같이 와서<br>내 앰플을 만들어 봐요</h2>
-    <p>앰플 만드는 과정부터 직접 터뜨려 보기까지 약 13분.<br>현장에서 받는 전용 QR로 첫 구독도 바로 시작할 수 있어요.</p>
+    <p>앰플 만드는 과정부터 직접 터뜨려 보기까지 약 15분.<br>현장에서 받는 전용 QR로 첫 구독도 바로 시작할 수 있어요.</p>
     <div class="cta-btns">
       <button type="button" class="cta-main" data-open-alert="cta">오픈 알림 받기</button>
       <a class="cta-sub" href="landing.html?utm_source=popupstore&utm_medium=cta#diagnosis">내 피부타입 먼저 알아보기</a>
@@ -605,7 +606,7 @@ footer a{color:var(--muted)}
   if(!map||!map.getCurrentTime||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   /* 평면도가 화면에 들어올 때마다 1번부터 다시 출발 */
   new IntersectionObserver(function(e){ if(e[e.length-1].isIntersecting) map.setCurrentTime(0); },{threshold:.4}).observe(map);
-  var dur=23.15, arrive=[0.56, 6.29, 10.1, 14.7, 18.16];
+  var dur=23.15, arrive=[0.56, 6.29, 10.1, 11.6, 14.7, 18.16];
   setInterval(function(){
     var t=map.getCurrentTime()%dur, now=-1;
     arrive.forEach(function(a,i){ if(t>=a) now=i; });
