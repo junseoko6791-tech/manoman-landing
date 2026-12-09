@@ -191,6 +191,21 @@ h3{font-weight:600;letter-spacing:-.03em}
 .cc-info{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;margin-top:26px;font-size:14px;color:var(--muted)}
 .cc-info span+span::before{content:"·";margin:0 12px}
 @media(max-width:700px){.cc-grid{grid-template-columns:1fr}.cc{padding:26px 18px}}
+.take{display:flex;align-items:flex-end;justify-content:center;gap:26px;width:100%}
+.take figure{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.take figcaption{font-size:12.5px;color:var(--muted)}
+.samples{display:flex;gap:6px}
+.take svg.sample{width:52px;height:193px;display:block;filter:drop-shadow(0 10px 10px rgba(60,45,30,.18))}
+.rcard{width:210px;max-width:100%;background:#fff;border-radius:14px;padding:20px 18px;box-shadow:0 14px 34px rgba(60,45,30,.18);text-align:left}
+.rcard small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.04em}
+.rcard em{font-style:normal;border:1px solid var(--line);border-radius:99px;padding:0 6px;margin-left:4px}
+.rcard b{display:block;font-size:24px;font-weight:700;letter-spacing:-.04em;margin:12px 0 2px}
+.rcard p{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.rcard dl{display:flex;align-items:center;flex-wrap:wrap;gap:6px;border-top:1px dashed var(--line);margin-top:14px;padding-top:12px}
+.rcard dt{width:100%;font-size:11px;color:var(--muted)}
+.rcard dd{display:flex;align-items:center;gap:5px;margin:0;border:1px solid var(--line);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:600}
+.rcard dd i{width:9px;height:9px;border-radius:50%}
+@media(max-width:420px){.take{gap:14px}.take svg.sample{width:40px;height:149px}.rcard{width:180px;padding:16px 14px}}
 .caps{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;width:100%}
 .caps img{width:100%;aspect-ratio:5/6;object-fit:cover;border-radius:8px}
 .photo{width:100%;max-width:340px;border-radius:10px;display:block}
@@ -415,7 +430,7 @@ footer a{color:var(--muted)}
       <p>남자친구가 6문항에 답하고, 여자친구는 힌트를 줘요.<br>끝나면 내 캡슐 2개를 바로 확인해요.</p>
     </div></div>
 
-    <div class="zone"><div class="vis"><div class="pair"><img src="img/how1.jpg" alt="캡슐이 터지는 모습"><img src="img/how4.jpg" alt="앰플과 얼굴"></div></div><div class="info">
+    <div class="zone"><div class="vis"><div class="take"><figure><div class="samples"><svg class="sample" viewBox="0 0 352 1308" role="img" aria-label="샘플 앰플"><image href="img/top_calm.webp" width="352" height="368"/><image href="img/bot_hydra.webp" y="367.5" width="352" height="940.5"/><image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/></svg><svg class="sample" viewBox="0 0 352 1308" role="img" aria-label="샘플 앰플"><image href="img/top_calm.webp" width="352" height="368"/><image href="img/bot_hydra.webp" y="367.5" width="352" height="940.5"/><image href="ampoule-label.webp?v=2" x="144" y="671.5" width="74" height="562"/></svg></div><figcaption>샘플 2개</figcaption></figure><figure><div class="rcard"><small>MAN O MAN · 피부 진단 결과 <em>예시</em></small><b>민감성</b><p>작은 자극에도 쉽게 반응하는 피부</p><dl><dt>내 캡슐</dt><dd><i style="background:#2fa84f"></i>진정</dd><dd><i style="background:#3a9be8"></i>수분</dd></dl></div><figcaption>진단 결과 카드</figcaption></figure></div></div><div class="info">
       <h3><span class="no">5</span>터뜨리기 + 결과 카드</h3><div class="time">약 3분</div>
       <p>직접 터뜨려 섞고, 결과 카드와 샘플 2개를 받아요.<br>구독은 써보고 나중에 정해도 돼요.</p>
     </div></div>
