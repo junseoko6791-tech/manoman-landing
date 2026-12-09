@@ -88,6 +88,10 @@ main > .wrap{width:min(1120px,100% - 40px);max-width:none;padding:0}
 .card.done.wide{max-width:700px;padding:24px 40px}
 /* 구독 후 진단 결과 화면: 스크롤 없이 한 화면에 다 보이게 크기와 여백을 줄임 */
 main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
+.card.done.picking>.big,.card.done.picking>h1,.card.done.picking>.lead,.card.done.picking>.row{display:none}
+.card.done.picking.wide .dg{margin-top:0;padding-top:0;border-top:0}
+.card.done.picking.wide{padding:16px 22px}
+main:has(#doneBox.picking:not([hidden])){padding:12px 0 16px}
 .card.done.wide .big{font-size:34px;line-height:1.2;margin-bottom:2px}
 .card.done.wide h1{font-size:clamp(22px,3vw,28px);margin-bottom:4px}
 .card.done.wide .lead{font-size:14.5px}
@@ -127,11 +131,12 @@ main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
 .pk-tabs button{padding:10px 8px;border-radius:9px;font-size:14px;background:transparent;border:0;color:var(--muted)}
 .pk-tabs button[aria-selected=true]{background:var(--goldbg);color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--gold)}
 .pk-hint{font-size:13px;color:var(--muted);margin-bottom:10px}
-.pk-caps{display:grid;grid-template-columns:1fr;gap:8px}
-.pk-caps button{align-items:flex-start}
-.pk-caps i{margin-top:5px}
+.pk-caps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk-caps>button[aria-pressed]{display:block;padding:9px 10px;min-width:0}
+.pk-caps .pn{display:flex;align-items:center;gap:7px}
+.pk-caps i{width:18px;height:10px}
 .pk-caps span{display:block;min-width:0}
-.pk-caps small{display:block;font-size:12.5px;color:var(--muted);font-weight:400;margin-top:2px;line-height:1.45}
+.pk-caps small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.4}
 .pk-caps button,.pk-pairs button{display:flex;align-items:center;gap:10px;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-size:14px;transition:.15s}
 .pk-caps button:hover:not(:disabled),.pk-pairs button:hover{border-color:var(--gold)}
 .pk-caps button[aria-pressed=true],.pk-pairs button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}
@@ -497,7 +502,7 @@ pf.addEventListener('submit', e => {
 const D = window.Diag;
 const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
-const diagBox = () => { const a = $('diagArea'); a.hidden = false; a.textContent = ''; return a; };
+const diagBox = () => { const a = $('diagArea'); a.hidden = false; a.textContent = ''; $('doneBox').classList.remove('picking'); return a; };
 function startDiag() {
   const d = D.load();
   if (d) renderResult(d, true); else renderIntro(false);
@@ -554,10 +559,12 @@ function renderResult(d, returning) {
   a.append(btns);
 }
 // 직접 고르기: 캡슐 7개 중 2개, 또는 Best pairs 조합
+const PK_DESC = { bright: '칙칙한 톤을 맑게', calm: '달아오른 피부 진정', hydra: '당기는 피부에 수분', barrier: '약한 보호막 강화', sebum: '번들거림 정리', firm: '푸석한 피부에 탄력', multi: '보습·진정 기본' };
 function renderPicker(d, returning, tab) {
   const a = diagBox(), caps = Object.keys(D.CAPS), has = (x, y) => D.BEST.some(p => p.includes(x) && p.includes(y));
   let sel = d.manual ? d.caps.slice() : [], mode = tab || 'caps', warn = '';
-  a.append(dEl('div', 'kick', '내 마음대로 정해요'), dEl('h2', '', '어떤 조합으로 할까요?'));
+  $('doneBox').classList.add('picking'); // 위쪽 안내를 접어서 스크롤 없이 한 화면에 보이게
+  a.append(dEl('h2', '', '어떤 조합으로 할까요?'));
   const tabs = dEl('div', 'pk-tabs'); tabs.setAttribute('role', 'tablist');
   const body = dEl('div'), sum = dEl('p', 'pk-sum'), ok = dBtn('이 조합으로 정하기', 'btn-gold', () => {
     const nd = { caps: sel.slice(), ans: d.ans || {}, at: Date.now(), manual: true }; D.save(nd);
@@ -574,11 +581,11 @@ function renderPicker(d, returning, tab) {
     tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.m === mode)));
     body.textContent = '';
     if (mode === 'caps') {
-      body.append(dEl('p', 'pk-hint', '캡슐 7개 중 2개를 골라요. (' + sel.length + '/2)'));
       const g = dEl('div', 'pk-caps'); g.setAttribute('role', 'group');
       caps.forEach(k => {
         const b = dEl('button'), pill = dEl('i'), on = sel.includes(k);
-        pill.style.background = D.CAPS[k].color; b.type = 'button'; const tx = dEl('span'); tx.append(dEl('b', '', D.CAPS[k].name), dEl('small', '', D.CAPS[k].desc)); b.append(pill, tx); b.setAttribute('aria-pressed', String(on));
+        pill.style.background = D.CAPS[k].color; b.type = 'button'; const tx = dEl('span'), nm = dEl('span', 'pn'); nm.append(pill, dEl('b', '', D.CAPS[k].name));
+        tx.append(nm, dEl('small', '', PK_DESC[k])); b.append(tx); b.setAttribute('aria-pressed', String(on));
         // 고를 수 없는 캡슐도 눌러지게 두고, 눌렀을 때 이유를 알려 줘요 (브라이트닝+탄력은 함께 쓰지 않아요)
         const full = !on && sel.length === 2, clash = !on && sel.length === 1 && [sel[0], k].sort().join('+') === 'bright+firm';
         if (full || clash) { b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); }
