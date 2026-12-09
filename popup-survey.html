@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F6F4F1">
+<title>MAN O MAN 일주일 사용 설문</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F6F4F1;--soft:#ECE8E2;--line:#E1DCD5;--ink:#2F2C28;--muted:#77716A;--accent:#4F4A44;--ok:#2F7D4F;--err:#B3402F;--gold:#B8893B}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input,textarea{font:inherit;color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:0 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.logo{display:block;height:18px;margin:22px auto 0;filter:invert(1);mix-blend-mode:multiply}
+.eyebrow{font-size:12px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+h1{font-size:30px;line-height:1.25;font-weight:700;letter-spacing:-.05em}
+h2{font-size:22px;line-height:1.4;font-weight:700;letter-spacing:-.04em}
+.lead{color:var(--muted);font-size:15px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:99px;background:var(--accent);color:#fff;font-size:16px;font-weight:650;transition:transform .15s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#c9c3bb;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.view{display:none;flex:1;flex-direction:column;animation:fade .3s ease}
+.view.on{display:flex}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* intro */
+.hero{margin-top:26px;border-radius:28px;padding:34px 24px 30px;background:radial-gradient(360px 240px at 90% 0,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#E9E3DA,#D9CFBF)}
+.hero p{margin-top:14px;color:#5F5A53;font-size:15px}
+.perk{margin:18px 0 26px;border-radius:18px;background:#fff;padding:16px 18px;display:flex;gap:14px;align-items:center}
+.perk .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:20px}
+.perk b{display:block;font-size:15px}
+.perk span{font-size:13px;color:var(--muted)}
+.spacer{flex:1}
+
+/* steps */
+.top{display:flex;align-items:center;gap:12px;padding-top:18px}
+.back{flex:none;width:36px;height:36px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.back::before{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 0 2px 2px;transform:rotate(45deg);margin-left:3px}
+.back[disabled]{opacity:.3}
+.bar{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s}
+.cnt{font-size:12.5px;color:var(--muted);min-width:42px;text-align:right}
+.q{margin-top:30px}
+.q .no{font-size:13px;color:var(--muted);font-weight:600;margin-bottom:6px}
+.q .hint{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.opts{display:grid;gap:10px;margin-top:22px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;font-size:15.5px;transition:border-color .15s,background .15s}
+.opt:active{transform:scale(.99)}
+.opt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #bdb5a9;display:grid;place-items:center}
+.multi .opt .mk{border-radius:7px}
+.opt.sel{border-color:var(--accent);background:#faf8f5}
+.opt.sel .mk{background:var(--accent);border-color:var(--accent)}
+.opt.sel .mk::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.stars{display:flex;justify-content:space-between;gap:8px;margin-top:26px}
+.stars button{flex:1;aspect-ratio:1;max-width:72px;border-radius:50%;background:#fff;border:1.5px solid var(--line);font-size:20px;font-weight:700;color:var(--muted);transition:.15s}
+.stars button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.stars-cap{display:flex;justify-content:space-between;margin-top:10px;font-size:12.5px;color:var(--muted)}
+.nps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:24px}
+.nps button{aspect-ratio:1;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-size:16px;font-weight:700;color:var(--muted)}
+.nps button.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.matrix{display:grid;gap:14px;margin-top:22px}
+.mrow{background:#fff;border-radius:16px;padding:14px 14px 12px;border:1.5px solid var(--line)}
+.mrow b{display:block;font-size:15px;margin-bottom:10px}
+.mrow .stars{margin-top:0;gap:6px}
+.mrow .stars button{font-size:15px;max-width:none;border-radius:12px;aspect-ratio:1.15}
+textarea,.in{width:100%;border-radius:16px;border:1.5px solid var(--line);background:#fff;padding:14px 16px;font-size:16px;outline:0;transition:border-color .15s}
+textarea{min-height:150px;resize:none;margin-top:22px}
+textarea:focus,.in:focus{border-color:var(--accent)}
+.fld{margin-top:18px}
+.fld label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+.msg{font-size:13px;color:var(--err);min-height:20px;margin-top:8px}
+.next{margin-top:28px}
+.note{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+/* done */
+.done{align-items:center;text-align:center;justify-content:center;gap:12px}
+.done .ck{width:76px;height:76px;border-radius:50%;background:var(--ok);display:grid;place-items:center;margin-bottom:8px}
+.done .ck::after{content:"";width:18px;height:32px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg) translate(-2px,-3px)}
+.coupon{width:100%;margin-top:14px;border-radius:20px;background:var(--ink);color:#fff;padding:22px 18px}
+.coupon small{display:block;font-size:12.5px;opacity:.7;letter-spacing:.1em}
+.coupon b{display:block;font-size:20px;margin:4px 0 2px}
+.coupon span{font-size:13.5px;opacity:.85}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Amplitude: 웹용 API Key만 사용, 이름·전화번호·주관식 답변은 보내지 않는다 -->
+<script src="https://cdn.amplitude.com/script/e5cc9c7c79585f808548c52aba754f3e.js"></script>
+<script>if(window.amplitude){window.amplitude.init('e5cc9c7c79585f808548c52aba754f3e',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
+</head>
+<body>
+<div class="app">
+  <img class="logo" src="popup-store/logo-wordmark.png" alt="MAN O MAN" onerror="this.style.display='none'">
+
+  <!-- 인트로 -->
+  <section class="view on" id="v-intro">
+    <div class="hero">
+      <span class="eyebrow">ONE WEEK REVIEW</span>
+      <h1 style="margin-top:8px">일주일 써 보니<br>어땠어요?</h1>
+      <p>팝업스토어에서 받아 가신 샘플,<br>일주일 동안 써 보신 느낌을 들려주세요.</p>
+    </div>
+    <div class="perk">
+      <div class="ic">%</div>
+      <div><b>설문에 참여하면 추가 할인쿠폰</b><span>약 2분 · 문항 11개 · 완료 후 문자로 보내드려요</span></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn" id="startBtn">설문 시작하기</button>
+    <p class="note" style="text-align:center">답변은 제품 개선에만 쓰고, 개인정보는 동의하신 범위 안에서만 사용해요.</p>
+  </section>
+
+  <!-- 질문 -->
+  <section class="view" id="v-q">
+    <div class="top">
+      <button class="back" id="backBtn" aria-label="이전 질문"></button>
+      <div class="bar"><i id="bar"></i></div>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div id="qbox"></div>
+  </section>
+
+  <!-- 완료 -->
+  <section class="view done" id="v-done">
+    <div class="ck"></div>
+    <h2>소중한 의견 감사해요</h2>
+    <p class="lead">설문이 제출됐어요.</p>
+    <div class="coupon"><small>THANK YOU COUPON</small><b>추가 할인쿠폰</b><span>등록하신 번호로 문자를 보내드려요</span></div>
+    <p class="note">쿠폰 문자는 영업일 기준 며칠 안에 도착해요.<br>받지 못하셨다면 현장 스태프나 고객센터로 문의해 주세요.</p>
+  </section>
+</div>
+
+<script>
+/* ===================== 설정 (운영 전에 꼭 바꾸세요) ===================== */
+var CONFIG = {
+  // 팜플렛과 같은 Apps Script 웹 앱 주소. 비워두면 이 기기에만 저장돼서 응답이 수집되지 않아요.
+  ENDPOINT: '',
+  COUPON_NAME: '추가 할인쿠폰'
+};
+
+var ZONE_NAMES = ['캡슐 월','조합 랩 영상 시청','캡슐 사격','앰플 볼링','피부 진단 받기','직접 터뜨리기'];
+
+/* 질문 목록 (type: single | rating | matrix | multi | nps | text | contact) */
+var QS = [
+  { id:'days', type:'single', title:'일주일 동안 며칠 사용하셨어요?',
+    opts:['거의 매일 (6~7일)','4~5일','2~3일','1일 또는 거의 안 썼어요'] },
+  { id:'overall', type:'rating', title:'전체적으로 얼마나 만족하세요?', lo:'매우 불만족', hi:'매우 만족' },
+  { id:'detail', type:'matrix', title:'항목별로 점수를 매겨 주세요', hint:'1점 별로예요 · 5점 아주 좋아요',
+    rows:[['feel','사용감 (발림, 흡수)'],['scent','향'],['burst','캡슐 터뜨리는 재미'],['effect','피부 변화 체감']] },
+  { id:'change', type:'multi', title:'사용하면서 느낀 변화를 모두 골라 주세요', hint:'여러 개 선택할 수 있어요',
+    opts:['촉촉해졌어요','면도 후 진정됐어요','피부톤이 맑아졌어요','번들거림이 줄었어요','탄력이 생겼어요','별 변화 없어요'] },
+  { id:'irritation', type:'single', title:'피부에 불편함은 없었나요?',
+    opts:['전혀 없었어요','살짝 따끔하거나 붉었어요','트러블이나 가려움이 생겼어요'] },
+  { id:'intent', type:'single', title:'정식 제품을 구독하거나 구매할 의향이 있나요?',
+    opts:['꼭 구독하고 싶어요','구매해 볼 것 같아요','조금 고민돼요','아직 잘 모르겠어요','그럴 생각이 없어요'] },
+  { id:'price', type:'single', title:'한 달 구독으로 적당하다고 느끼는 가격은요?',
+    opts:['1만 원 미만','1만 ~ 2만 원','2만 ~ 3만 원','3만 ~ 4만 원','4만 원 이상'] },
+  { id:'nps', type:'nps', title:'친구나 지인에게 추천할 의향이 얼마나 되세요?', lo:'전혀 없어요', hi:'적극 추천해요' },
+  { id:'zone', type:'single', title:'팝업스토어에서 가장 기억에 남은 체험은요?', opts:ZONE_NAMES.concat(['기억나지 않아요']) },
+  { id:'comment', type:'text', title:'더 나아졌으면 하는 점이나 하고 싶은 말이 있나요?', hint:'없으면 비워 두셔도 돼요', optional:true },
+  { id:'contact', type:'contact', title:'쿠폰을 받을 분을 확인할게요', hint:'팝업스토어에서 등록하신 이름과 전화번호를 입력해 주세요.' }
+];
+
+var ans = {}, step = 0, KEY = 'mom_popup_survey_done_v1', KEYQ = 'mom_popup_survey_q_v1';
+function $(id){ return document.getElementById(id); }
+function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+function track(n, p){ try{ if(!window.amplitude||!window.amplitude.track) return; var q={channel:'offline_popup',page_name:'popup_survey'}; for(var k in (p||{})) q[k]=p[k]; window.amplitude.track(n,q);}catch(e){} }
+function fmtPhone(v){ var d=v.replace(/\D/g,'').slice(0,11); if(d.length<4) return d; if(d.length<8) return d.slice(0,3)+'-'+d.slice(3); return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7); }
+function validPhone(v){ return /^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')); }
+function showView(id){ ['v-intro','v-q','v-done'].forEach(function(i){ $(i).classList.toggle('on', i===id); }); window.scrollTo(0,0); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+/* 전송 (실패하면 큐에 쌓고 재시도) */
+function send(evt){
+  if(!CONFIG.ENDPOINT) return;
+  var q = []; try{ q = JSON.parse(ls(KEYQ)||'[]'); }catch(e){}
+  q.push(evt); ls(KEYQ, JSON.stringify(q)); flush();
+}
+function flush(){
+  if(!CONFIG.ENDPOINT) return;
+  var q = []; try{ q = JSON.parse(ls(KEYQ)||'[]'); }catch(e){}
+  if(!q.length) return;
+  fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(q[0]), keepalive:true })
+    .then(function(){ var q2=[]; try{ q2=JSON.parse(ls(KEYQ)||'[]'); }catch(e){} q2.shift(); ls(KEYQ, JSON.stringify(q2)); if(q2.length) flush(); })
+    .catch(function(){});
+}
+window.addEventListener('online', flush);
+
+/* ===================== 렌더 ===================== */
+function answered(q){
+  var a = ans[q.id];
+  if(q.type==='matrix') return q.rows.every(function(r){ return a && a[r[0]]; });
+  if(q.type==='multi') return a && a.length;
+  if(q.type==='contact') return a && a.name && validPhone(a.phone||'');
+  if(q.type==='text') return true;
+  return a !== undefined && a !== null && a !== '';
+}
+function render(){
+  var q = QS[step];
+  $('bar').style.width = (step/QS.length*100) + '%';
+  $('cnt').textContent = (step+1) + '/' + QS.length;
+  $('backBtn').disabled = false;
+  var h = '<div class="q"><div class="no">Q' + (step+1) + '</div><h2>' + esc(q.title) + '</h2>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '') + '</div>';
+  var last = step === QS.length-1;
+  var nextLabel = last ? '제출하고 쿠폰 받기' : '다음';
+  if(q.type==='single' || q.type==='multi'){
+    h += '<div class="opts ' + (q.type==='multi'?'multi':'') + '">' + q.opts.map(function(o,i){
+      var sel = q.type==='multi' ? (ans[q.id]||[]).indexOf(o)>=0 : ans[q.id]===o;
+      return '<button class="opt' + (sel?' sel':'') + '" data-i="' + i + '"><span class="mk"></span>' + esc(o) + '</button>';
+    }).join('') + '</div>';
+    if(q.type==='multi') h += '<button class="btn next" id="nextBtn"' + (answered(q)?'':' disabled') + '>' + nextLabel + '</button>';
+  } else if(q.type==='rating'){
+    h += '<div class="stars">' + [1,2,3,4,5].map(function(n){ return '<button data-v="' + n + '" class="' + (ans[q.id]===n?'sel':'') + '">' + n + '</button>'; }).join('') + '</div>' +
+         '<div class="stars-cap"><span>' + q.lo + '</span><span>' + q.hi + '</span></div>';
+  } else if(q.type==='matrix'){
+    var a = ans[q.id] || {};
+    h += '<div class="matrix">' + q.rows.map(function(r){
+      return '<div class="mrow"><b>' + r[1] + '</b><div class="stars">' + [1,2,3,4,5].map(function(n){ return '<button data-r="' + r[0] + '" data-v="' + n + '" class="' + (a[r[0]]===n?'sel':'') + '">' + n + '</button>'; }).join('') + '</div></div>';
+    }).join('') + '</div><button class="btn next" id="nextBtn"' + (answered(q)?'':' disabled') + '>' + nextLabel + '</button>';
+  } else if(q.type==='nps'){
+    var rows = ''; for(var i=0;i<=10;i++) rows += '<button data-v="' + i + '" class="' + (ans[q.id]===i?'sel':'') + '">' + i + '</button>';
+    h += '<div class="nps">' + rows + '</div><div class="stars-cap"><span>' + q.lo + '</span><span>' + q.hi + '</span></div>';
+  } else if(q.type==='text'){
+    h += '<textarea id="txt" maxlength="500" placeholder="자유롭게 적어 주세요">' + esc(ans[q.id]||'') + '</textarea><button class="btn next" id="nextBtn">' + nextLabel + '</button>';
+  } else if(q.type==='contact'){
+    var c = ans[q.id] || {};
+    h += '<div class="fld"><label for="cName">이름</label><input class="in" id="cName" autocomplete="name" maxlength="20" placeholder="홍길동" value="' + esc(c.name||'') + '"></div>' +
+         '<div class="fld"><label for="cPhone">휴대폰 번호</label><input class="in" id="cPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" value="' + esc(c.phone||'') + '"></div>' +
+         '<div class="msg" id="cMsg" role="alert"></div>' +
+         '<button class="btn next" id="nextBtn" style="margin-top:8px"' + (answered(q)?'':' disabled') + '>' + nextLabel + '</button>' +
+         '<p class="note">쿠폰 문자 발송과 중복 참여 확인에만 사용해요. 팝업스토어에서 동의하신 개인정보 처리 기준을 따라요.</p>';
+  }
+  $('qbox').innerHTML = h;
+  bind(q);
+}
+function go(n){ step = n; render(); window.scrollTo(0,0); }
+function advance(){ if(step < QS.length-1) go(step+1); else submit(); }
+function bind(q){
+  var box = $('qbox');
+  var next = $('nextBtn');
+  if(q.type==='single'){
+    box.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){ ans[q.id] = q.opts[+b.dataset.i]; render(); setTimeout(advance, 220); }; });
+  } else if(q.type==='multi'){
+    box.querySelectorAll('.opt').forEach(function(b){ b.onclick = function(){
+      var o = q.opts[+b.dataset.i], a = ans[q.id] || [], i = a.indexOf(o);
+      if(i>=0) a.splice(i,1); else { a.push(o); if(o==='별 변화 없어요') a = [o]; else a = a.filter(function(x){ return x!=='별 변화 없어요'; }); }
+      ans[q.id] = a; render();
+    }; });
+  } else if(q.type==='rating' || q.type==='nps'){
+    box.querySelectorAll('[data-v]').forEach(function(b){ b.onclick = function(){ ans[q.id] = +b.dataset.v; render(); setTimeout(advance, 220); }; });
+  } else if(q.type==='matrix'){
+    box.querySelectorAll('[data-v]').forEach(function(b){ b.onclick = function(){ var a = ans[q.id] = ans[q.id] || {}; a[b.dataset.r] = +b.dataset.v; render(); }; });
+  } else if(q.type==='text'){
+    $('txt').oninput = function(){ ans[q.id] = this.value; };
+  } else if(q.type==='contact'){
+    var nm = $('cName'), ph = $('cPhone');
+    function upd(){ ans[q.id] = { name:nm.value.trim(), phone:ph.value }; next.disabled = !answered(q); }
+    nm.oninput = upd; ph.oninput = function(){ this.value = fmtPhone(this.value); upd(); };
+  }
+  if(next) next.onclick = function(){ if(!next.disabled) advance(); };
+}
+$('backBtn').onclick = function(){ if(step>0) go(step-1); else showView('v-intro'); };
+$('startBtn').onclick = function(){ track('popup_survey_started'); showView('v-q'); go(0); };
+
+/* ===================== 제출 ===================== */
+function submit(){
+  var c = ans.contact, phone = c.phone.replace(/\D/g,'');
+  var payload = { type:'survey', phone:phone, name:c.name, at:new Date().toISOString(),
+    answers:{ days:ans.days, overall:ans.overall, detail:ans.detail, change:ans.change, irritation:ans.irritation, intent:ans.intent, price:ans.price, nps:ans.nps, zone:ans.zone, comment:(ans.comment||'').trim() } };
+  send(payload);
+  ls(KEY, '1');
+  // 분석에는 점수와 선택지만 보냄 (이름·전화번호·주관식 제외)
+  track('popup_survey_completed', { overall:ans.overall, nps:ans.nps, intent:ans.intent, price_range:ans.price, irritation:ans.irritation, days_used:ans.days, best_zone:ans.zone, feel:ans.detail.feel, scent:ans.detail.scent, burst:ans.detail.burst, effect:ans.detail.effect });
+  $('bar').style.width = '100%';
+  showView('v-done');
+}
+(function init(){
+  track('popup_survey_opened');
+  flush();
+  if(ls(KEY) === '1'){
+    // 이미 제출한 기기: 중복 참여 안내
+    $('v-done').querySelector('h2').textContent = '이미 참여해 주셨어요';
+    $('v-done').querySelector('.lead').textContent = '설문은 한 번만 참여할 수 있어요.';
+    showView('v-done');
+  }
+})();
+</script>
+</body>
+</html>
