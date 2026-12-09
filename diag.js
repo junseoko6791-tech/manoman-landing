@@ -71,5 +71,84 @@
     ['hydra', 'barrier', '겨울 보습', '건조하고 당길 때'],
     ['hydra', 'firm', '탄력 베이스', '피곤해 보이는 아침']
   ];
-  window.Diag = { CAPS: CAPS, QS: QS, BEST: BEST, pick: pick, note: note, load: load, save: save, bottle: bottle };
+  // 직접 고르기 화면: 캡슐 7개 중 2개, 또는 Best pairs. (결제 후 화면과 선물 받기 화면이 같이 써요)
+  var PK_DESC = { bright: '칙칙한 톤을 맑게', calm: '달아오른 피부 진정', hydra: '당기는 피부에 수분', barrier: '약한 보호막 강화', sebum: '번들거림 정리', firm: '푸석한 피부에 탄력', multi: '보습·진정 기본' };
+  var PK_CSS = '.pk-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;margin:12px 0 12px}' +
+    '.pk-tabs button{padding:10px 8px;border-radius:9px;font-size:14px;background:transparent;border:0;color:var(--muted)}' +
+    '.pk-tabs button[aria-selected=true]{background:var(--goldbg);color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1.5px var(--gold)}' +
+    '.pk-caps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pk-pairs{display:grid;gap:7px}' +
+    '.pk-caps>button[aria-pressed],.pk-pairs>button[aria-pressed]{display:block;text-align:left;padding:9px 12px;min-width:0;border:1.5px solid var(--line);border-radius:12px;background:transparent;font-size:14px;transition:.15s}' +
+    '.pk-caps>button[aria-pressed]:hover,.pk-pairs>button[aria-pressed]:hover{border-color:var(--gold)}' +
+    '.pk-caps>button[aria-pressed=true],.pk-pairs>button[aria-pressed=true]{border-color:var(--gold);background:var(--goldbg);font-weight:600}' +
+    '.pk-caps>button.off{opacity:.45;cursor:not-allowed}' +
+    '.pk-pn{display:flex;align-items:center;gap:7px}.pk-pn i{width:18px;height:10px;border-radius:99px;flex:none}.pk-pn i+i{margin-left:-3px}' +
+    '.pk-pairs>button[aria-pressed]{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px}.pk-pairs small{margin:0;white-space:nowrap;font-size:12px}' +
+    '.pk-caps small,.pk-pairs small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;margin-top:3px;line-height:1.4}' +
+    '.pk-warn{margin-top:10px;padding:10px 12px;border-radius:10px;background:#fbeeea;color:#a8322d;font-size:13.5px;line-height:1.5;animation:pkshake .3s}' +
+    '@keyframes pkshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}@media (prefers-reduced-motion:reduce){.pk-warn{animation:none}}' +
+    '.pk-sum{min-height:40px;font-size:14px;margin:12px 0 0;border-left:2px solid var(--gold);padding-left:12px;color:var(--muted)}.pk-sum b{color:var(--text)}' +
+    '.pk-btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.pk-btns .btn{flex:1;min-width:150px}.pk-btns .btn:disabled{opacity:.4;cursor:not-allowed}';
+  function picker(a, o) {
+    if (!document.getElementById('pk-css')) { var st = document.createElement('style'); st.id = 'pk-css'; st.textContent = PK_CSS; document.head.appendChild(st); }
+    var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+    var sel = [], mode = 'caps', warn = '';
+    a.textContent = '';
+    var h2 = el('h2', '', '어떤 조합으로 할까요?'); h2.style.margin = '0';
+    var tabs = el('div', 'pk-tabs'), body = el('div'), sum = el('p', 'pk-sum'), btns = el('div', 'pk-btns');
+    tabs.setAttribute('role', 'tablist');
+    var ok = el('button', 'btn btn-gold', '이 조합으로 정하기'); ok.type = 'button';
+    var back = el('button', 'btn btn-line', '돌아가기'); back.type = 'button';
+    ok.onclick = function () { if (sel.length === 2) o.onPick(sel.slice(), mode === 'pairs' ? 'best_pair' : 'capsules'); };
+    back.onclick = o.onBack;
+    function same(p) { return sel.length === 2 && sel.slice().sort().join() === p.slice(0, 2).sort().join(); }
+    function sync() {
+      ok.disabled = sel.length < 2; sum.textContent = '';
+      if (sel.length === 2) { var b = el('b', '', CAPS[sel[0]].name + ' + ' + CAPS[sel[1]].name); sum.appendChild(b); sum.appendChild(document.createTextNode(' · ' + note(sel))); }
+      else sum.textContent = mode === 'caps' ? '캡슐을 ' + (2 - sel.length) + '개 더 골라 주세요.' : '마음에 드는 조합을 눌러 주세요.';
+    }
+    function draw() {
+      Array.prototype.forEach.call(tabs.children, function (b) { b.setAttribute('aria-selected', String(b.dataset.m === mode)); });
+      body.textContent = '';
+      var g;
+      if (mode === 'caps') {
+        g = el('div', 'pk-caps'); g.setAttribute('role', 'group');
+        Object.keys(CAPS).forEach(function (k) {
+          var b = el('button'), on = sel.indexOf(k) >= 0, pn = el('span', 'pk-pn'), pill = el('i');
+          var full = !on && sel.length === 2, clash = !on && sel.length === 1 && [sel[0], k].sort().join('+') === 'bright+firm'; // 브라이트닝+탄력은 함께 쓰지 않아요
+          pill.style.background = CAPS[k].color; pn.appendChild(pill); pn.appendChild(el('b', '', CAPS[k].name));
+          b.type = 'button'; b.appendChild(pn); b.appendChild(el('small', '', PK_DESC[k])); b.setAttribute('aria-pressed', String(on));
+          if (full || clash) { b.classList.add('off'); b.setAttribute('aria-disabled', 'true'); }
+          b.onclick = function () {
+            if (full) { warn = '캡슐은 최대 2개까지 고를 수 있어요. 다른 캡슐을 고르려면 먼저 하나를 해제해 주세요.'; return draw(); }
+            if (clash) { warn = '브라이트닝과 탄력은 함께 쓰지 않는 걸 권해요. 다른 캡슐을 골라 주세요.'; return draw(); }
+            warn = ''; sel = on ? sel.filter(function (x) { return x !== k; }) : sel.concat(k); draw();
+          };
+          g.appendChild(b);
+        });
+        body.appendChild(g);
+        if (warn) { var w = el('p', 'pk-warn', warn); w.setAttribute('role', 'alert'); body.appendChild(w); }
+      } else {
+        g = el('div', 'pk-pairs');
+        BEST.forEach(function (p) {
+          var b = el('button'), pn = el('span', 'pk-pn');
+          b.type = 'button'; b.setAttribute('aria-pressed', String(same(p)));
+          p.slice(0, 2).forEach(function (k) { var i = el('i'); i.style.background = CAPS[k].color; pn.appendChild(i); });
+          pn.appendChild(el('b', '', CAPS[p[0]].name + ' + ' + CAPS[p[1]].name));
+          b.appendChild(pn); b.appendChild(el('small', '', p[2])); b.title = p[3];
+          b.onclick = function () { sel = p.slice(0, 2); draw(); };
+          g.appendChild(b);
+        });
+        body.appendChild(g);
+      }
+      sync();
+    }
+    [['caps', '캡슐 2개 고르기'], ['pairs', '추천 조합']].forEach(function (t) {
+      var b = el('button', '', t[1]); b.type = 'button'; b.dataset.m = t[0]; b.setAttribute('role', 'tab');
+      b.onclick = function () { if (mode !== t[0]) { mode = t[0]; sel = []; warn = ''; draw(); } };
+      tabs.appendChild(b);
+    });
+    btns.appendChild(ok); btns.appendChild(back);
+    a.appendChild(h2); a.appendChild(tabs); a.appendChild(body); a.appendChild(sum); a.appendChild(btns); draw();
+  }
+  window.Diag = { CAPS: CAPS, QS: QS, BEST: BEST, pick: pick, note: note, load: load, save: save, bottle: bottle, picker: picker };
 })();

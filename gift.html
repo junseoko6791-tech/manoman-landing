@@ -45,7 +45,10 @@
 .dg-cap i{width:30px;height:14px;border-radius:99px;flex:none;margin-top:5px}
 .dg-cap b{color:var(--text)}
 .dg-note{font-size:14px;border-left:2px solid var(--gold);padding-left:12px;margin-top:6px;color:var(--text)}
-@media (max-width:560px){.gcard{padding:26px 20px}.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
+#s2.picking .steps{display:none}
+main:has(#s2.picking:not([hidden])){padding-top:16px;padding-bottom:16px}
+#s2.picking h2{font-size:19px}
+@media (max-width:560px){.gcard{padding:26px 20px}.gcard:has(#s2.picking:not([hidden])){padding:18px 20px}.dg-res{grid-template-columns:1fr;justify-items:center;text-align:center}.dg-res svg{max-height:220px;width:auto}.dg-cap{text-align:left}}
 </style>
 </head>
 <body>
@@ -124,7 +127,7 @@ if (claimed()) { $('doneText').textContent = '이 선물은 이미 신청하셨�
 
 const dEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
 const dBtn = (label, cls, fn) => { const b = dEl('button', 'btn ' + cls, label); b.type = 'button'; b.onclick = fn; return b; };
-const box = () => { const a = $('diagArea'); a.textContent = ''; return a; };
+const box = () => { const a = $('diagArea'); a.textContent = ''; $('s2').classList.remove('picking'); return a; };
 let chosen = null, mine = null;   // 받는 분은 보내는 분의 저장된 진단을 쓰지 않고, 이 화면에서 새로 진단해요
 
 $('start').onclick = () => { track('gift_claim_started'); show(2); const d = mine; if (d) renderResult(d, true); else renderIntro(false); };
@@ -174,9 +177,25 @@ function renderResult(d, returning) {
   info.append(dEl('div', 'dg-note', D.note(d.caps)));
   wrap.append(fig, info); a.append(wrap);
   const btns = dEl('div', 'btns');
-  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => { chosen = d; track('gift_claim_formula_confirmed', { capsule_1: c1, capsule_2: c2, returning }); $('capKick').textContent = A.name + ' + ' + B.name + ' 캡슐로 조제해요'; show(3); $('af').rname.value = $('af').rname.value || to; }),
-    dBtn('재진단하기', 'btn-line', () => { track('gift_claim_rediagnosis_clicked'); renderIntro(true); }));
+  btns.append(dBtn('이대로 진행하기', 'btn-gold', () => proceed(d, returning)),
+    dBtn('직접 고르기', 'btn-line', () => { track('gift_claim_manual_pick_clicked'); renderPicker(d, returning); }));
   a.append(btns);
+}
+function proceed(d, returning) {
+  const [c1, c2] = d.caps; chosen = d; track('gift_claim_formula_confirmed', { capsule_1: c1, capsule_2: c2, returning, manual: !!d.manual });
+  $('capKick').textContent = D.CAPS[c1].name + ' + ' + D.CAPS[c2].name + ' 캡슐로 조제해요'; show(3); $('af').rname.value = $('af').rname.value || to;
+}
+// 직접 고르기: 화면은 diag.js 의 Diag.picker (결제 후 화면과 같이 써요)
+function renderPicker(d, returning) {
+  const a = box(); $('s2').classList.add('picking');
+  D.picker(a, {
+    onBack: () => renderResult(d, returning),
+    onPick: (caps, source) => {
+      const nd = { caps, ans: d.ans || {}, at: Date.now(), manual: true }; mine = nd;
+      track('gift_claim_manual_picked', { capsule_1: caps[0], capsule_2: caps[1], source });
+      proceed(nd, false);
+    }
+  });
 }
 
 /* 배송지 → 신청 완료 */
