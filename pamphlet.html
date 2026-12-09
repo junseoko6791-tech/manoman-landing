@@ -104,10 +104,6 @@ h3{font-size:16px;font-weight:650}
 .slot.done .nm,.slot.done .no{display:none}
 .slot.pop .st{animation:stamp .6s cubic-bezier(.2,1.4,.4,1)}
 @keyframes stamp{0%{transform:rotate(-12deg) scale(2.6);opacity:0}55%{transform:rotate(-12deg) scale(.9);opacity:1}100%{transform:rotate(-12deg) scale(1)}}
-.slot.gift{border-color:var(--gold);grid-column:1/-1;aspect-ratio:auto;min-height:84px}
-.slot.gift.done .st{position:relative;inset:auto;width:68px;height:68px}
-.slot.gift .nm{color:var(--gold)}
-.slot.locked{opacity:.55}
 
 h3.sec{margin:30px 0 12px;font-size:18px}
 .zone{background:#fff;border-radius:20px;margin-bottom:12px;overflow:hidden;border:1px solid transparent}
@@ -430,11 +426,6 @@ function renderStamps(popId){
     if(!done){ s.style.cursor='pointer'; s.onclick = function(){ openZone(z.id); }; }
     el.appendChild(s);
   });
-  var g = document.createElement('div'); var got = !!u.sampleAt;
-  g.className = 'slot gift' + (got ? ' done' : (n<TOTAL ? ' locked' : '')); g.style.setProperty('--col', '#B8893B');
-  g.innerHTML = '<span class="no">★</span><span class="nm">일주일치 샘플</span><div class="st"><b>★</b>SAMPLE</div>';
-  g.onclick = function(){ if(n>=TOTAL && !got) $('reward').scrollIntoView({behavior:'smooth',block:'center'}); else if(n<TOTAL) toast('도장 '+TOTAL+'개를 모으면 받을 수 있어요'); };
-  el.appendChild(g);
   $('progBar').style.width = (n/TOTAL*100) + '%';
   if(u.sampleAt){ $('cardTitle').textContent = '체험 끝! 즐거우셨나요?'; $('cardSub').textContent = '샘플을 받아가셨어요. 설문 문자를 기다려 주세요.'; }
   else if(n===TOTAL){ $('cardTitle').textContent = '도장 '+TOTAL+'개 완성!'; $('cardSub').textContent = '출구 데스크에서 일주일치 샘플을 받아가세요.'; }
