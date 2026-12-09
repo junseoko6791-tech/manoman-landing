@@ -537,6 +537,11 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .hs-ctl button:hover{background:rgba(47,44,40,.08)}
 .hs-ctl button:focus-visible{outline:2px solid #4F4A44;outline-offset:1px}
 .hs-count b{font-weight:600;color:#2F2C28}
+.hs-tabs{display:flex;gap:2px}
+.hs-ctl .hs-tab{width:auto;height:30px;padding:0 13px;border-radius:999px;font:500 13px/1 inherit;font-family:inherit;letter-spacing:-.01em;color:#6b655c;white-space:nowrap;display:block}
+.hs-ctl .hs-tab[aria-current="true"]{background:#2F2C28;color:#fff}
+.hs-ctl .hs-tab .l-short{display:none}
+@media (max-width:620px){.hs-ctl .hs-tab{padding:0 10px}.hs-ctl .hs-tab .l-long{display:none}.hs-ctl .hs-tab .l-short{display:inline}}
 .hs-bar{position:absolute;left:18px;right:18px;bottom:0;height:2px;background:rgba(47,44,40,.12);border-radius:2px;overflow:hidden}
 .hs-bar i{display:block;height:100%;width:0;background:#4F4A44}
 @media (max-width:860px){
@@ -879,7 +884,11 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 
     <div class="hs-ctl" role="group" aria-label="슬라이드 이동">
       <button type="button" class="hs-prev" aria-label="이전 슬라이드"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
-      <span class="hs-count"><b id="hsNow">01</b> / 03</span>
+      <span class="hs-tabs" role="tablist" aria-label="첫 화면 슬라이드">
+        <button type="button" class="hs-tab" role="tab" data-i="0" aria-label="제품" aria-current="true"><span class="l-long">제품</span><span class="l-short">제품</span></button>
+        <button type="button" class="hs-tab" role="tab" data-i="1" aria-label="팝업스토어"><span class="l-long">팝업스토어</span><span class="l-short">팝업</span></button>
+        <button type="button" class="hs-tab" role="tab" data-i="2" aria-label="크리스마스 쿠폰"><span class="l-long">크리스마스 쿠폰</span><span class="l-short">쿠폰</span></button>
+      </span>
       <button type="button" class="hs-next" aria-label="다음 슬라이드"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.4"/></svg></button>
       <span class="hs-bar" aria-hidden="true"><i id="hsBar"></i></span>
     </div>
@@ -1790,18 +1799,19 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 (function(){
   var box=document.getElementById('heroSlides'); if(!box) return;
   var sl=[].slice.call(box.querySelectorAll('.hs')), now=0, timer=null, stopped=false, T=3000, t0=0, raf=0;
-  var num=document.getElementById('hsNow'), bar=document.getElementById('hsBar');
+  var tabs=[].slice.call(box.querySelectorAll('.hs-tab')), bar=document.getElementById('hsBar');
   var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
   function go(n){
     now=(n+sl.length)%sl.length;
     sl.forEach(function(el,i){ el.classList.toggle('on',i===now); if(i===now) el.removeAttribute('inert'); else el.setAttribute('inert',''); });
-    num.textContent='0'+(now+1);
+    tabs.forEach(function(b,i){ b.setAttribute('aria-current',i===now?'true':'false'); });
     try{ window.momTrack&&momTrack('hero_slide_view',{slide:['subscribe','popup','coupon'][now]}); }catch(e){}
     restart();
   }
   function tick(ts){ if(!t0) t0=ts; var r=Math.min(1,(ts-t0)/(sl[now].classList.contains('cp')?5000:T)); bar.style.width=(r*100)+'%'; if(r>=1){ go(now+1); } else raf=requestAnimationFrame(tick); }
   function restart(){ cancelAnimationFrame(raf); t0=0; bar.style.width='0'; if(!stopped&&!reduce) raf=requestAnimationFrame(tick); }
   function stop(){ stopped=true; cancelAnimationFrame(raf); bar.style.width='0'; }
+  tabs.forEach(function(b){ b.onclick=function(){ stop(); go(+b.getAttribute('data-i')); }; });
   box.querySelector('.hs-prev').onclick=function(){ stop(); go(now-1); };
   box.querySelector('.hs-next').onclick=function(){ stop(); go(now+1); };
   box.addEventListener('mouseenter',function(){ if(!stopped){ cancelAnimationFrame(raf); } });
