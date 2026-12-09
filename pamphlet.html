@@ -433,8 +433,10 @@ $('loginForm').addEventListener('submit', function(e){
 var entry = 'new';
 function openLoginScreen(kind, sess){
   entry = kind;
-  $('loginTitle').textContent = kind==='reserved' ? '이름과 전화번호를 확인해 주세요' : '이름과 전화번호를 알려주세요';
-  $('loginLead').textContent = kind==='reserved' ? '예약 손님 확인이 끝났어요. 아래 동의 후 도장 카드를 시작해요.' : '도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.';
+  var onlyConsent = kind==='reserved' && sess && sess.name && validPhone(sess.tel || '');
+  $('fName').hidden = $('fPhone').hidden = !!onlyConsent;
+  $('loginTitle').textContent = onlyConsent ? '개인정보 수집에 동의해 주세요' : (kind==='reserved' ? '이름과 전화번호를 확인해 주세요' : '이름과 전화번호를 알려주세요');
+  $('loginLead').textContent = onlyConsent ? sess.name + '님, 도장 카드와 샘플·설문 쿠폰 안내에만 사용해요.' : (kind==='reserved' ? '예약 손님 확인이 끝났어요. 아래 동의 후 도장 카드를 시작해요.' : '도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.');
   if(kind==='reserved' && sess){ $('inName').value = sess.name || ''; $('inPhone').value = fmtPhone(sess.tel || ''); }
   else if(kind==='new'){ $('inName').value = ''; $('inPhone').value = ''; }
   checkForm(); show('s-login');
