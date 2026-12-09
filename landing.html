@@ -1103,11 +1103,11 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
           var m=S[i];if(id!==run)return;
           if(!m.d&&!reduce){
             var t=document.createElement('div');t.className='wy-typing'+(m.w==='me'?' me':'');t.innerHTML='<i></i><i></i><i></i>';box.appendChild(t);bottom();
-            await sleep(Math.min(1300,500+m.t.length*14));
+            await sleep(Math.min(800,300+m.t.length*8));
             t.remove();if(id!==run)return;
           }
           add(m);
-          if(!reduce)await sleep(m.d?200:350);
+          if(!reduce)await sleep(m.d?200:200);
         }
       }
       document.getElementById('wyReplay').onclick=play;
