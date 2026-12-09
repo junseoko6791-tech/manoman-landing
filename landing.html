@@ -740,8 +740,9 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .lib-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;list-style:none;scrollbar-width:none}
 .lib-row::-webkit-scrollbar{display:none}
 .lib-row>li{flex:0 0 min(300px,74vw);scroll-snap-align:start}
+@media (min-width:861px){.lib-row{gap:14px}.lib-row>li{flex-basis:calc((100% - 42px) / 4)}}
 .lib-row>li[hidden]{display:none}
-.lib-card{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--soft)}
+.lib-card{position:relative;aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:var(--soft)}
 .lib-card>button.open{position:absolute;inset:0;width:100%;height:100%;padding:0}
 .lib-card video,.lib-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
 .lib-card video{filter:sepia(.14) saturate(.96)}
@@ -775,8 +776,9 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
   main > section[id]{min-height:calc(100svh - 68px - var(--pb,0px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   #reviews{--lh:clamp(130px,25svh,380px)}
   #reviews .lib-top{margin:12px 0 16px}
-  #reviews .lib-row>li{flex:0 0 max(210px,calc(var(--lh) * .8))}
-  #reviews .lib-card{aspect-ratio:auto;height:max(var(--lh),150px)}
+  #reviews .lib-row{gap:14px}
+  #reviews .lib-row>li{flex:0 0 calc((100% - 42px) / 4)}
+  #reviews .lib-card{aspect-ratio:9/16;height:auto}
   #reviews .lib-cap{margin-top:10px;font-size:15px}
   #reviews .lib-note{margin-top:2px}
   #why .wy-scr{height:min(640px,calc(100svh - 68px - 2 * var(--sp) - 44px))}
@@ -1706,12 +1708,11 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 /* 후기를 늘리려면 아래 목록에 한 줄씩 추가하면 됩니다. */
 (function(){
   const LIB = [
+    { src:"review/doctor.webp", cap:"전문의가 알려주는 사용법", who:"@dr_lee", role:"전문의 설명", q:"캡슐 두 알이면 아침 루틴은 끝나요. 고르는 건 저희가 도와드릴게요.", item:"브라이트닝 + 수분" },
+    { src:"review/unbox.mp4",  cap:"캡슐 두 알",          who:"@user_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
     { src:"review/mix.mp4",    cap:"두 색이 섞이는 순간", who:"@user_01", q:"남자친구 생일에 보냈는데 영상 찍어서 보내줬어요. 두 색이 섞이는 게 신기하대요.", item:"진정 + 수분" },
     { src:"review/apply.mp4",   cap:"터뜨리기 전",        who:"@user_02", q:"병이 예뻐서 처음엔 책상에 그냥 올려놨어요. 터뜨리기 전 모습이 은근 마음에 들어요.", item:"브라이트닝 + 수분" },
-    { src:"review/unbox.mp4",  cap:"캡슐 두 알",          who:"@user_03", q:"아빠 선물로 샀어요. 캡슐 두 개만 누르면 된다니까 설명 안 드려도 혼자 쓰세요.", item:"브라이트닝 + 수분" },
-    { src:"review/burst.jpg",  cap:"톡 터지는 느낌",      who:"@user_04", q:"톡 터지는 맛에 아침에 일어남. 이거 하나로 세수 끝나고 할 일이 끝나요.", item:"진정 + 장벽·영양" },
-    { src:"popup-store/ps_building.jpg", cap:"성수 팝업스토어", who:"@user_05", q:"팝업에서 캡슐 샘플 받고 현장에서 피부진단도 해봤어요. 내 피부에 맞는 걸 바로 알려줘서 신기했어요.", item:"진정 + 수분" },
-    { src:"review/doctor.webp", cap:"전문의가 알려주는 사용법", who:"@dr_lee", role:"전문의 설명", q:"캡슐 두 알이면 아침 루틴은 끝나요. 고르는 건 저희가 도와드릴게요.", item:"브라이트닝 + 수분" }
+    { src:"popup-store/ps_building.jpg", cap:"성수 팝업스토어", who:"@user_05", q:"팝업에서 캡슐 샘플 받고 현장에서 피부진단도 해봤어요. 내 피부에 맞는 걸 바로 알려줘서 신기했어요.", item:"진정 + 수분" }
   ];
   const row=document.getElementById("libRow"), view=document.getElementById("libView"), box=document.getElementById("libBox");
   const isVideo = s => /\.(mp4|webm)$/i.test(s);
