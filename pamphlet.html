@@ -34,10 +34,10 @@ h3{font-size:16px;font-weight:650}
 
 /* intro */
 .hero{margin-top:26px;border-radius:28px;padding:34px 24px 28px;background:radial-gradient(360px 240px at 90% 0,rgba(255,255,255,.6),transparent 70%),linear-gradient(135deg,#E9E3DA,#D9CFBF);position:relative;overflow:hidden}
-.hero .spin{display:block;height:clamp(140px,calc(100dvh - 440px),300px);width:auto;max-width:100%;margin:18px auto 0;filter:drop-shadow(0 20px 22px rgba(60,45,30,.28))}
+.hero .spin{display:block;height:clamp(130px,calc(100dvh - 500px),300px);width:auto;max-width:100%;margin:18px auto 0;filter:drop-shadow(0 20px 22px rgba(60,45,30,.28))}
 #s-intro.on{display:flex;flex-direction:column;height:100dvh;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #s-intro .hero{margin-top:18px;padding:28px 24px 22px}
-#goLogin{margin-top:28px;flex:none}
+.startbtns{margin-top:22px;flex:none;display:grid;gap:10px}
 .hero p{margin-top:14px;color:#5F5A53;font-size:15px}
 .flow{list-style:none;margin:26px 0 24px;display:grid;gap:10px}
 .flow li{display:flex;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:14px 16px}
@@ -162,14 +162,17 @@ h3.sec{margin:30px 0 12px;font-size:18px}
     <p>남자친구 피부를 진단하고,<br>내 앰플이 만들어지는 과정을 직접 체험해 보세요.</p>
     <canvas class="spin" id="heroSpin" width="352" height="1308" role="img" aria-label="MAN O MAN 앰플"></canvas>
   </div>
-  <button class="btn" id="goLogin">시작하기</button>
+  <div class="startbtns">
+    <button class="btn" id="goReserved">예약한 손님</button>
+    <button class="btn ghost" id="goNew">처음이에요</button>
+  </div>
 </section>
 
 <!-- 2. 로그인 + 개인정보 동의 -->
 <section class="screen" id="s-login">
   <button class="back" id="backIntro">← 처음으로</button>
-  <h2>이름과 전화번호를 알려주세요</h2>
-  <p class="lead" style="margin-top:6px">도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.</p>
+  <h2 id="loginTitle">이름과 전화번호를 알려주세요</h2>
+  <p class="lead" id="loginLead" style="margin-top:6px">도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.</p>
   <form class="form" id="loginForm" novalidate autocomplete="on">
     <div class="fld" id="fName">
       <label for="inName">이름</label>
@@ -258,6 +261,7 @@ h3.sec{margin:30px 0 12px;font-size:18px}
 </div>
 <div class="toast" id="toast"></div>
 
+<script src="login-modal.js"></script>
 <script>
 /* ===================== 설정 (운영 전에 꼭 바꾸세요) ===================== */
 var CONFIG = {
@@ -422,11 +426,28 @@ $('loginForm').addEventListener('submit', function(e){
     u.consent.marketing = true;
   }
   curPhone = raw; persist();
-  track('pamphlet_registered', { is_returning: returning, marketing_consent: !!u.consent.marketing });
+  track('pamphlet_registered', { entry: entry, is_returning: returning, marketing_consent: !!u.consent.marketing });
   setUserProp('visit_channel', 'offline_popup', true); setUserProp('marketing_consent', !!u.consent.marketing);
   enterHome();
 });
-$('goLogin').onclick = function(){ track('pamphlet_start_clicked'); show('s-login'); };
+var entry = 'new';
+function openLoginScreen(kind, sess){
+  entry = kind;
+  $('loginTitle').textContent = kind==='reserved' ? '이름과 전화번호를 확인해 주세요' : '이름과 전화번호를 알려주세요';
+  $('loginLead').textContent = kind==='reserved' ? '예약 손님 확인이 끝났어요. 아래 동의 후 도장 카드를 시작해요.' : '도장 카드 로그인과 샘플·설문 쿠폰 안내에만 사용해요.';
+  if(kind==='reserved' && sess){ $('inName').value = sess.name || ''; $('inPhone').value = fmtPhone(sess.tel || ''); }
+  else if(kind==='new'){ $('inName').value = ''; $('inPhone').value = ''; }
+  checkForm(); show('s-login');
+}
+$('goNew').onclick = function(){ track('pamphlet_start_clicked', { entry:'new' }); openLoginScreen('new'); };
+$('goReserved').onclick = function(){
+  track('pamphlet_start_clicked', { entry:'reserved' });
+  var sess = null; try { sess = JSON.parse(localStorage.getItem('mom_session')); } catch(e) {}
+  if(sess){ openLoginScreen('reserved', sess); return; }
+  if(!window.MomLogin){ toast('로그인 창을 불러오지 못했어요. 처음이에요로 진행해 주세요.'); return; }
+  MomLogin.open({ view:'login', lead:'온라인에서 예약·가입한 계정으로 로그인해 주세요.',
+    onSuccess:function(s){ track('pamphlet_reserved_login_succeeded'); openLoginScreen('reserved', s); } });
+};
 $('backIntro').onclick = function(){ show('s-intro'); };
 $('logout').onclick = function(){ curPhone = null; persist(); $('loginForm').reset(); checkForm(); show('s-intro'); };
 

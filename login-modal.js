@@ -94,6 +94,7 @@
     box.querySelector('.lm-x').onclick = function () { close(true); };
 
     function done(defNext) {
+      if (opts.onSuccess) { close(false); opts.onSuccess(read('mom_session', null)); return; }
       var n = safeNext(opts.next) || defNext || '';
       if (n && n !== location.pathname.split('/').pop()) location.href = n; else location.reload();
     }
