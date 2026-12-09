@@ -589,6 +589,18 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .hb.bl{filter:blur(1.4px) drop-shadow(0 6px 6px rgba(80,62,45,.22))}
 @keyframes hbFloat{from{transform:translate(0,0)}to{transform:translate(calc(var(--dx)*var(--k)),calc(var(--dy)*var(--k)))}}
 @media (prefers-reduced-motion:reduce){.hb{animation-play-state:paused}}
+/* 히어로 첫 슬라이드 다듬기: 작은 라벨 + 큰 제목 + 버튼 하나 + 텍스트 링크, 앰플 크게, 군더더기 줄이기 */
+[data-sian="6"] .hero .hs[data-hs="0"] .eyebrow{display:inline-flex;align-items:center;gap:12px;margin-bottom:20px;font-family:var(--body);font-size:11.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#7A5C1E}
+[data-sian="6"] .hero .hs[data-hs="0"] .eyebrow::before{content:"";width:32px;height:1px;background:currentColor}
+[data-sian="6"] .hero .hs[data-hs="0"] h1{font-size:clamp(34px,4.3vw,62px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin-bottom:16px}
+[data-sian="6"] .hero .hs[data-hs="0"] .lead{font-size:15px;color:#6b6256;letter-spacing:-.01em}
+[data-sian="6"] .hero .hs[data-hs="0"] .cta{gap:22px;align-items:center}
+[data-sian="6"] .hero .hs[data-hs="0"] .skin-btn{background:none;border:0;min-width:0;padding:0 2px;border-radius:0;font-weight:500;color:#2F2C28;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+[data-sian="6"] .hero .hs[data-hs="0"] .skin-btn::after{content:"→";margin-left:8px}
+[data-sian="6"] .hero .hs[data-hs="0"] .stage canvas.hero-spin{height:min(84%,640px)}
+[data-sian="6"] .hero-caps .hb:nth-child(9){display:none}
+[data-sian="6"] .hero .hs[data-hs="0"]::after{content:"SCROLL";position:absolute;left:50%;bottom:20px;transform:translateX(-50%);font-size:10.5px;letter-spacing:.34em;color:#7a7064;z-index:3;pointer-events:none}
+@media (max-width:860px){[data-sian="6"] .hero .hs[data-hs="0"]::after{display:none}[data-sian="6"] .hero .hs[data-hs="0"] .stage canvas.hero-spin{height:360px}}
 [data-sian="6"] .hero .in>div:first-child{position:absolute;left:44px;bottom:44px;z-index:3;max-width:48%}
 [data-sian="6"] .hero h1{margin-bottom:12px}
 [data-sian="6"] .hero h1 em{color:inherit}
