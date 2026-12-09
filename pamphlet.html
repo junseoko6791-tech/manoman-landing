@@ -13,6 +13,7 @@
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:Pretendard,"Noto Sans KR",sans-serif;line-height:1.6;word-break:keep-all;letter-spacing:-.02em;-webkit-font-smoothing:antialiased;min-height:100dvh}
+[hidden]{display:none!important}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 input{font:inherit;color:inherit}
 .app{max-width:480px;margin:0 auto;min-height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
@@ -55,11 +56,15 @@ h3{font-size:16px;font-weight:650}
 .fld.bad input{border-color:var(--err)}
 .msg{font-size:13px;color:var(--err);min-height:18px;margin-top:6px}
 .consent{background:#fff;border-radius:18px;padding:6px 16px;border:1px solid var(--line)}
+.agree{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;font-size:14.5px;cursor:pointer}
+.agree.dis{opacity:.7;cursor:default}
+.rw-note{margin-top:14px;border-radius:14px;background:var(--soft);padding:13px 14px;font-size:13.5px;color:#5F5A53}
+.rw-note b{color:var(--ink)}
 .consent .row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
 .consent .row:last-child{border-bottom:0}
-.consent input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #bdb5a9;background:#fff;margin-top:1px;display:grid;place-items:center;cursor:pointer}
-.consent input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
-.consent input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.consent input[type=checkbox],.agree input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;border-radius:8px;border:1.5px solid #bdb5a9;background:#fff;margin-top:1px;display:grid;place-items:center;cursor:pointer}
+.consent input[type=checkbox]:checked,.agree input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.consent input[type=checkbox]:checked::after,.agree input[type=checkbox]:checked::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .consent label{flex:1;font-size:14.5px;cursor:pointer}
 .consent .req{color:var(--err);font-weight:650;font-size:12.5px;margin-right:4px}
 .consent .opt{color:var(--muted);font-weight:650;font-size:12.5px;margin-right:4px}
@@ -130,13 +135,6 @@ h3.sec{margin:30px 0 12px;font-size:18px}
 .reward.ready{border:1.5px solid var(--gold);background:linear-gradient(135deg,#fffaf0,#f8ecd3)}
 .reward h3{font-size:17px;margin-bottom:4px}
 .reward p{font-size:14px;color:var(--muted);margin-bottom:14px}
-.steps{list-style:none;display:grid;gap:12px;margin-top:6px}
-.steps li{display:flex;gap:12px;font-size:14px}
-.steps .dot{flex:none;width:22px;height:22px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--muted)}
-.steps li.on .dot{background:var(--ok);color:#fff}
-.steps li small{display:block;color:var(--muted);font-size:12.5px}
-.coupon{margin-top:14px;border-radius:16px;background:var(--ink);color:#fff;padding:16px;text-align:center;font-size:14px}
-.coupon b{display:block;font-size:17px;margin-bottom:2px}
 .foot{margin-top:34px;text-align:center;font-size:12px;color:var(--muted)}
 .foot a{color:inherit}
 
@@ -226,13 +224,13 @@ h3.sec{margin:30px 0 12px;font-size:18px}
   <h3 class="sec">6 STEPS</h3>
   <div id="zones"></div>
 
-  <h3 class="sec">샘플 &amp; 설문 쿠폰</h3>
+  <h3 class="sec">샘플 쿠폰</h3>
   <div class="reward" id="reward">
-    <h3 id="rwTitle">도장 6개를 모으면 샘플을 받아요</h3>
-    <p id="rwSub">체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.</p>
+    <h3 id="rwTitle">도장 6개를 모으면 일주일치 샘플을 받아요</h3>
+    <p id="rwSub">체험을 마치고 출구 데스크에서 일주일치 샘플을 받아가세요.</p>
     <button class="btn" id="sampleBtn" disabled>샘플 수령하기 (직원 확인)</button>
-    <ul class="steps" id="steps"></ul>
-    <div class="coupon" id="coupon" hidden></div>
+    <label class="agree" id="agreeRow"><input type="checkbox" id="surveyAgree"><span>샘플 수령 7일 뒤 설문 참여에 동의해요</span></label>
+    <div class="rw-note" id="rwNote"></div>
   </div>
 
   <p class="foot">문의: 현장 직원에게 말씀해 주세요<br><a href="https://manoman-landing.vercel.app/popup-store.html" target="_blank" rel="noopener">팝업스토어 소개 보기</a></p>
@@ -434,12 +432,12 @@ function renderStamps(popId){
   });
   var g = document.createElement('div'); var got = !!u.sampleAt;
   g.className = 'slot gift' + (got ? ' done' : (n<TOTAL ? ' locked' : '')); g.style.setProperty('--col', '#B8893B');
-  g.innerHTML = '<span class="no">★</span><span class="nm">샘플 캡슐 2개</span><div class="st"><b>★</b>SAMPLE</div>';
+  g.innerHTML = '<span class="no">★</span><span class="nm">일주일치 샘플</span><div class="st"><b>★</b>SAMPLE</div>';
   g.onclick = function(){ if(n>=TOTAL && !got) $('reward').scrollIntoView({behavior:'smooth',block:'center'}); else if(n<TOTAL) toast('도장 '+TOTAL+'개를 모으면 받을 수 있어요'); };
   el.appendChild(g);
   $('progBar').style.width = (n/TOTAL*100) + '%';
   if(u.sampleAt){ $('cardTitle').textContent = '체험 끝! 즐거우셨나요?'; $('cardSub').textContent = '샘플을 받아가셨어요. 설문 문자를 기다려 주세요.'; }
-  else if(n===TOTAL){ $('cardTitle').textContent = '도장 '+TOTAL+'개 완성!'; $('cardSub').textContent = '출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; }
+  else if(n===TOTAL){ $('cardTitle').textContent = '도장 '+TOTAL+'개 완성!'; $('cardSub').textContent = '출구 데스크에서 일주일치 샘플을 받아가세요.'; }
   else { $('cardTitle').textContent = '존을 돌며 도장을 모아요'; $('cardSub').textContent = n+'/'+TOTAL+' 완료 · 각 존 체험 뒤 직원에게 도장을 받으세요.'; }
   return n;
 }
@@ -448,20 +446,15 @@ function renderReward(n){
   r.classList.toggle('ready', n===TOTAL && !got);
   var btn = $('sampleBtn');
   if(got){
-    $('rwTitle').textContent = '샘플 수령 완료'; $('rwSub').textContent = '이제 일주일 뒤 문자만 기다리면 돼요.'; btn.hidden = true;
+    $('rwTitle').textContent = '샘플 수령 완료'; $('rwSub').textContent = '일주일 동안 맨오맨 앰플을 써 보세요.'; btn.hidden = true;
   } else if(n===TOTAL){
-    $('rwTitle').textContent = '샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = false;
+    $('rwTitle').textContent = '일주일치 샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = false;
   } else {
-    $('rwTitle').textContent = '도장 '+TOTAL+'개를 모으면 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(TOTAL-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 샘플 캡슐 2개를 받아가세요.'; btn.hidden = false; btn.disabled = true;
+    $('rwTitle').textContent = '도장 '+TOTAL+'개를 모으면 일주일치 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(TOTAL-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 일주일치 샘플을 받아가세요.'; btn.hidden = false; btn.disabled = true;
   }
+  var sa = $('surveyAgree'); sa.checked = !!u.surveyAgree; sa.disabled = got; $('agreeRow').classList.toggle('dis', got);
   var due = got ? u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000 : null;
-  $('steps').innerHTML =
-    '<li class="'+(n===TOTAL?'on':'')+'"><span class="dot">1</span><div>도장 '+TOTAL+'개 모으기<small>'+n+'/'+TOTAL+'</small></div></li>'+
-    '<li class="'+(got?'on':'')+'"><span class="dot">2</span><div>샘플 캡슐 2개 수령<small>'+(got?fmtDate(u.sampleAt)+' 수령':'출구 데스크')+'</small></div></li>'+
-    '<li><span class="dot">3</span><div>'+CONFIG.SURVEY_AFTER_DAYS+'일 뒤 설문 문자 받기<small>'+(got?fmtDate(due)+' 무렵 · '+fmtPhone(u.phone)+' 로 발송':'샘플 받은 뒤 일주일 후, 등록한 번호로 발송')+'</small></div></li>'+
-    '<li><span class="dot">4</span><div>설문 참여하면 '+CONFIG.COUPON_NAME+'<small>설문 완료 후 문자로 쿠폰 안내</small></div></li>';
-  var c = $('coupon');
-  if(got){ c.hidden = false; c.innerHTML = '<b>설문 후 '+CONFIG.COUPON_NAME+' 지급</b>'+fmtDate(due)+' 무렵 문자를 확인해 주세요'; } else c.hidden = true;
+  $('rwNote').innerHTML = '샘플 수령 '+CONFIG.SURVEY_AFTER_DAYS+'일 뒤 설문에 참여하시면 <b>'+CONFIG.COUPON_NAME+'</b>을 드려요.'+(got ? '<br>'+fmtDate(due)+' 무렵 '+fmtPhone(u.phone)+' 로 설문 문자가 가요.' : '');
 }
 function render(popId){
   var u = me(); $('whoName').textContent = u.name;
@@ -487,11 +480,16 @@ function stamp(zid){
   toast('도장이 찍혔어요!');
   if(ZONES.every(function(z){ return u.stamps[z.id]; })) setTimeout(function(){ toast('도장 '+TOTAL+'개 완성! 샘플을 받으러 가요'); }, 2300);
 }
+$('surveyAgree').addEventListener('change', function(){
+  var u = me(); if(!u || u.sampleAt) return;
+  u.surveyAgree = this.checked; persist();
+  send({ type:'survey_agree', phone:u.phone, name:u.name, agree:u.surveyAgree, at:nowISO() });
+});
 $('sampleBtn').onclick = function(){
   var u = me(); if(u.sampleAt) return;
   askPin('sample', '샘플 수령 확인', function(){
     u.sampleAt = Date.now(); persist();
-    send({ type:'sample', phone:u.phone, name:u.name, at:new Date(u.sampleAt).toISOString(), surveyDue:new Date(u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000).toISOString(), marketing:u.consent.marketing });
+    send({ type:'sample', phone:u.phone, name:u.name, at:new Date(u.sampleAt).toISOString(), surveyDue:new Date(u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000).toISOString(), marketing:u.consent.marketing, surveyAgree:!!u.surveyAgree });
     render(); toast('샘플 수령 완료!');
   });
 };
