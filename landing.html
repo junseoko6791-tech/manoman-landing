@@ -736,6 +736,12 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .lib-chips button[aria-pressed="true"]{background:#4F4A44;border-color:#4F4A44;color:#fff}
 .lib-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:18px}
 .lib-nav:hover{background:#fff}
+.lib-wrap{position:relative}
+.lib-wrap .lib-nav{position:absolute;top:min(38%,230px);transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 2px 12px rgba(60,45,30,.18);font-size:22px;line-height:1;display:grid;place-items:center}
+.lib-wrap .lib-nav:hover{background:var(--soft)}
+.lib-wrap .lib-nav:disabled{opacity:.3;cursor:default}
+.lib-wrap .prev{left:-10px}.lib-wrap .next{right:-10px}
+@media (max-width:620px){.lib-wrap .lib-nav{display:none}}
 .lib-arrows{display:flex;gap:8px}
 .lib-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;list-style:none;scrollbar-width:none}
 .lib-row::-webkit-scrollbar{display:none}
@@ -779,9 +785,9 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
   main > section[id]{min-height:calc(100svh - 68px - var(--pb,0px));display:flex;flex-direction:column;justify-content:center;box-sizing:border-box}
   #reviews{--lh:clamp(130px,25svh,380px)}
   #reviews .lib-top{margin:12px 0 16px}
-  #reviews .lib-row{gap:12px}
-  #reviews .lib-row>li{flex:0 0 calc((100% - 48px) / 5)}
-  #reviews .lib-card{aspect-ratio:9/16;height:auto}
+  #reviews .lib-row{gap:14px}
+  #reviews .lib-row>li{flex:0 0 calc((100% - 28px) / 3)}
+  #reviews .lib-card{aspect-ratio:2/3;height:auto}
   #reviews .lib-cap{margin-top:10px;font-size:15px}
   #reviews .lib-note{margin-top:2px}
   #why .wy-scr{height:min(640px,calc(100svh - 68px - 2 * var(--sp) - 44px))}
@@ -974,12 +980,12 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
           <button type="button" data-f="buyer" aria-pressed="false">사준 사람</button>
           <button type="button" data-f="user" aria-pressed="false">쓰는 사람</button>
         </div>
-        <div class="lib-arrows">
-          <button type="button" class="lib-nav prev" aria-label="이전 후기">‹</button>
-          <button type="button" class="lib-nav next" aria-label="다음 후기">›</button>
-        </div>
       </div>
-      <ul class="lib-row" id="libRow"></ul>
+      <div class="lib-wrap">
+        <button type="button" class="lib-nav prev" aria-label="이전 후기">‹</button>
+        <ul class="lib-row" id="libRow"></ul>
+        <button type="button" class="lib-nav next" aria-label="다음 후기">›</button>
+      </div>
       <dialog class="lib-view" id="libView" aria-label="후기 크게 보기">
         <div class="box" id="libBox"></div>
         <div class="bar"><button type="button" data-s="-1">이전</button><button type="button" data-s="0">닫기</button><button type="button" data-s="1">다음</button></div>
@@ -1754,8 +1760,12 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     show(filled[(filled.indexOf(now)+s+filled.length)%filled.length]);
   });
   view.addEventListener("close", ()=>{ box.innerHTML=""; });
-  document.querySelector(".lib-nav.prev").onclick=()=>row.scrollBy({left:-row.clientWidth*.8,behavior:"smooth"});
-  document.querySelector(".lib-nav.next").onclick=()=>row.scrollBy({left:row.clientWidth*.8,behavior:"smooth"});
+  const lp=document.querySelector(".lib-wrap .prev"), ln=document.querySelector(".lib-wrap .next");
+  const step=()=>{ const li=row.querySelector("li:not([hidden])"); return li ? li.offsetWidth+14 : row.clientWidth*.8; };
+  const sync=()=>{ lp.disabled=row.scrollLeft<4; ln.disabled=row.scrollLeft+row.clientWidth>=row.scrollWidth-4; };
+  lp.onclick=()=>row.scrollBy({left:-step(),behavior:"smooth"});
+  ln.onclick=()=>row.scrollBy({left:step(),behavior:"smooth"});
+  row.addEventListener("scroll",sync,{passive:true}); window.addEventListener("resize",sync); setTimeout(sync,300);
   document.querySelector(".lib-chips").addEventListener("click", e=>{
     const c=e.target.closest("button"); if(!c) return;
     document.querySelectorAll(".lib-chips button").forEach(x=>x.setAttribute("aria-pressed", x===c));
