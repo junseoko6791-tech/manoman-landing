@@ -236,7 +236,7 @@ h3.sec{margin:30px 0 12px;font-size:18px}
     <div class="rw-note" id="rwNote"></div>
   </div>
 
-  <p class="foot">문의: 현장 직원에게 말씀해 주세요<br><a href="https://manoman-landing.vercel.app/popup-store.html" target="_blank" rel="noopener">팝업스토어 소개 보기</a></p>
+  <p class="foot">문의: 현장 직원에게 말씀해 주세요<br><a href="https://manoman-landing.vercel.app/popup-store.html" target="_blank" rel="noopener">팝업스토어 소개 보기</a> · <a id="goLanding" href="index.html?utm_source=pamphlet&amp;utm_medium=popup_offline&amp;utm_campaign=seongsu_popup">맨오맨 들어가기</a></p>
 </section>
 
 </div>
@@ -628,6 +628,8 @@ $('pinCancel').onclick = closeSheets;
 /* ===================== 시작 ===================== */
 (function init(){
   track('pamphlet_opened', { logged_in: !!(curPhone && users[curPhone]) });
+  var gl = $('goLanding');
+  if(gl) gl.addEventListener('click', function(){ track('pamphlet_landing_clicked', { logged_in: !!(curPhone && users[curPhone]), stamp_count: stampCount() }); });
   setUserProp('visit_channel', 'offline_popup', true);
   if(curPhone && users[curPhone]) enterHome(); else { curPhone = null; show('s-intro'); }
   // QR로 열면 ?z=z3 처럼 특정 존으로 바로 이동 가능
