@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>맨오맨 구독·선물 퍼널 분석</title>
+<style>
+:root{--bg:#faf9f6;--fg:#1f1d1a;--mut:#6b665e;--line:#e4e0d8;--card:#fff;--c0:#2f6fdb;--c1:#d9822b;--bad:#c4452f;--grey:#b9b3a8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding:26px 18px 48px}
+h1{font-size:25px;margin:0 0 6px;font-weight:600}
+.lead{font-size:16px;margin:8px 0 4px;max-width:46em}
+.sub{color:var(--mut);font-size:13px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+@media (max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h3{font-size:15px;margin:0 0 4px;font-weight:600}
+.note{font-size:12.5px;color:var(--mut);margin:0 0 10px}
+.wide{grid-column:1/-1}
+.chart{position:relative}
+.chart svg{display:block;width:100%}
+.chart text{fill:var(--mut);font-size:12px}
+.chart text.v{fill:var(--fg);font-weight:600}
+.tip{position:absolute;z-index:2;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.12);border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap}
+.take{margin:0;font-size:15px}
+.warn{margin-top:22px;font-size:13px;color:var(--mut);border-left:3px solid var(--grey);padding-left:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>맨오맨 구독·선물 퍼널 분석</h1>
+<p class="lead">방문자 <b id="k-vis"></b>명 중 구독 결제는 <b id="k-sub"></b>건, 선물 결제는 <b id="k-gift"></b>건이에요. 첫 단계 이후 가장 많이 빠지는 곳은 <b id="k-worst"></b>(<b id="k-wd"></b>% 이탈)예요.</p>
+<p class="sub">9/7 ~ 12/6 · 가상 샘플 데이터 v2 · Amplitude 퍼널은 7일 안에 전환한 사람 기준</p>
+</header>
+
+<div class="grid">
+  <div class="card"><h3>주별 방문자</h3><div class="chart" id="c-vis"></div></div>
+  <div class="card"><h3>주별 구독 결제</h3><div class="chart" id="c-sub"></div></div>
+  <div class="card"><h3>주별 선물 결제</h3><div class="chart" id="c-gift"></div></div>
+  <div class="card"><h3>주별 구독 전환율</h3><div class="chart" id="c-conv"></div></div>
+  <div class="card"><h3>구독 퍼널</h3><div class="chart" id="c-subf"></div></div>
+  <div class="card"><h3>선물 퍼널</h3><div class="chart" id="c-giftf"></div></div>
+  <div class="card"><h3>채널별 구독 전환율</h3><div class="chart" id="c-chan"></div></div>
+  <div class="card"><h3>랜딩 안 구간별 도달</h3><p class="note">화면의 절반 이상 본 사람 수. 빨간 막대는 구간 사이에서 가장 많이 빠지는 곳이에요.</p><div class="chart" id="c-sec"></div></div>
+  <div class="card"><h3>구간별 이탈률</h3><p class="note">앞 구간을 본 사람 중 다음 구간까지 안 간 비율이에요.</p><div class="chart" id="c-secdrop"></div></div>
+  <div class="card wide"><h3>랜딩 안에서 어디서 빠질까요</h3><p class="take" id="sectake"></p></div>
+</div>
+
+<p class="warn">이 페이지는 가상 샘플 데이터(sample_set = v2, 9/7 ~ 12/6)로 만든 것이라 실제 고객 숫자가 아니에요. 숫자는 Amplitude 맨오맨 v2 퍼널 분석 대시보드의 차트에서 읽어 온 값이에요. 구간 순서는 샘플 기준이라 실제 랜딩 순서와 달라요.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+var cm = d3.format(',');
+var CRIT = '#c4452f', MUTED = '#b9b3a8', C0 = '#2f6fdb', C1 = '#d9822b', GRID = '#ece8e0';
+var WEEKLY = [
+ ['2026-09-07',174,2,4,3.45,2.87],['2026-09-14',209,7,2,4.31,3.35],['2026-09-21',301,3,9,3.99,1.66],['2026-09-28',358,8,12,5.59,2.51],
+ ['2026-10-05',275,7,10,6.18,2.55],['2026-10-12',312,8,4,3.85,3.21],['2026-10-19',319,7,3,3.13,2.51],['2026-10-26',331,7,7,4.23,2.42],
+ ['2026-11-02',477,6,20,5.45,1.47],['2026-11-09',402,10,12,5.47,2.49],['2026-11-16',429,3,10,3.03,0.93],['2026-11-23',493,2,19,4.26,0.81],
+ ['2026-11-30',525,9,15,4.57,1.71]
+].map(function (r) { return { t: d3.utcParse('%Y-%m-%d')(r[0]), visitors: r[1], subs: r[2], gifts: r[3], pay: r[4], conv: r[5] }; });
+var SUBF = [['랜딩 조회',4064],['구독 클릭',765],['구독 페이지',409],['결제창 열기',341],['구독 결제',79]];
+var GIFTF = [['랜딩 조회',4064],['구독 클릭',765],['구독 페이지',409],['선물 메시지 선택',126],['선물 결제',72]];
+var SECF = [['랜딩 방문',4064],['사용법',3002],['피부진단',2757],['캡슐 7종',2012],['추천 조합',1502],['만드는 과정',1079],['후기',823]];
+var NAMES = { '(none)': '채널 없음', popup_store: '팝업스토어' };
+var CHAN = [['instagram',1724,31],['(none)',701,11],['naver',683,24],['kakao',450,9],['youtube',406,2],['popup_store',100,2]]
+  .map(function (c) { return { label: NAMES[c[0]] || c[0], visitors: c[1], subs: c[2], conv: +(c[2] / c[1] * 100).toFixed(2) }; })
+  .sort(function (a, b) { return b.conv - a.conv; });
+var FX = {};
+FX.F = d3.utcFormat('%-m/%-d');
+FX.tip = function (el) {
+  var t = document.createElement('div'); t.className = 'tip'; t.style.display = 'none'; el.appendChild(t);
+  return { show: function (lines, x, y) {
+      t.innerHTML = ''; lines.forEach(function (s) { var d = document.createElement('div'); d.textContent = s; t.appendChild(d); });
+      t.style.display = 'block';
+      t.style.left = Math.max(0, Math.min(x + 12, el.clientWidth - t.offsetWidth)) + 'px';
+      t.style.top = Math.max(0, y - t.offsetHeight - 10) + 'px';
+    }, hide: function () { t.style.display = 'none'; } };
+};
+function steps(raw) {
+  return raw.map(function (s, i) { return { step: s[0], users: s[1], order: i + 1,
+    pct_prev: i ? +(s[1] / raw[i - 1][1] * 100).toFixed(1) : 100,
+    drop_prev: i ? +(100 - s[1] / raw[i - 1][1] * 100).toFixed(1) : 0,
+    pct_start: +(s[1] / raw[0][1] * 100).toFixed(2) }; });
+}
+function worstOf(rows) { var c = rows.filter(function (r) { return r.order >= 3; }); return c.length ? d3.greatest(c, function (r) { return r.drop_prev; }) : null; }
+
+function weekly(id, field, kind, color, label, pct) {
+  var el = document.getElementById(id), H = 150, W = Math.max(240, el.clientWidth), m = { t: 24, r: 30, b: 24, l: pct ? 42 : 36 };
+  var rows = WEEKLY.map(function (d) { return { t: d.t, v: d[field] }; }), bar = kind === 'bar';
+  var x = bar ? d3.scaleBand().domain(rows.map(function (r) { return +r.t; })).range([m.l, W - m.r]).padding(0.25) : d3.scaleUtc().domain(d3.extent(rows, function (r) { return r.t; })).range([m.l + 4, W - m.r]);
+  var pos = function (r) { return bar ? x(+r.t) + x.bandwidth() / 2 : x(r.t); };
+  var y = d3.scaleLinear().domain([0, d3.max(rows, function (r) { return r.v; }) || 1]).nice().range([H - m.b, m.t]);
+  var fv = function (v) { return pct ? v.toFixed(1) + '%' : cm(v); };
+  var svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  var yt = y.ticks(3);
+  svg.selectAll('line').data(yt).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', GRID);
+  svg.selectAll('text.yt').data(yt).join('text').attr('class', 'yt').attr('x', m.l - 6).attr('y', y).attr('dy', '0.32em').attr('text-anchor', 'end').text(function (d) { return pct ? d + '%' : d; });
+  [0, 12].forEach(function (i) { svg.append('text').attr('x', pos(rows[i])).attr('y', H - 6).attr('text-anchor', i ? 'end' : 'start').text(FX.F(rows[i].t)); });
+  var mx = d3.max(rows, function (r) { return r.v; });
+  if (bar) {
+    svg.selectAll('rect.b').data(rows).join('rect').attr('class', 'b').attr('x', function (r) { return x(+r.t); }).attr('width', x.bandwidth()).attr('y', function (r) { return y(r.v); }).attr('height', function (r) { return y(0) - y(r.v); }).attr('rx', 3).style('fill', color);
+    var all = x.bandwidth() >= 22;
+    svg.selectAll('text.v').data(rows.filter(function (r, i) { return all || r.v === mx || i === rows.length - 1; })).join('text').attr('class', 'v').attr('x', pos).attr('y', function (r) { return y(r.v) - 5; }).attr('text-anchor', 'middle').text(function (r) { return fv(r.v); });
+  } else {
+    svg.append('path').datum(rows).attr('d', d3.line().x(function (r) { return x(r.t); }).y(function (r) { return y(r.v); })).style('fill', 'none').style('stroke', color).style('stroke-width', 2.5).style('stroke-linejoin', 'round');
+    svg.selectAll('circle').data(rows).join('circle').attr('cx', function (r) { return x(r.t); }).attr('cy', function (r) { return y(r.v); }).attr('r', function (r, i) { return i === rows.length - 1 ? 4.5 : 2.5; }).style('fill', color);
+    svg.selectAll('text.v').data([rows[0], rows[rows.length - 1]]).join('text').attr('class', 'v').attr('x', function (r) { return x(r.t); }).attr('y', function (r) { return y(r.v) - 9; }).attr('text-anchor', function (r, i) { return i ? 'end' : 'start'; }).text(function (r) { return fv(r.v); });
+  }
+  var tip = FX.tip(el), P = rows.map(pos);
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+    .on('pointermove', function (ev) { var px = d3.pointer(ev)[0], i = d3.minIndex(P, function (p) { return Math.abs(p - px); }), q = d3.pointer(ev, el); tip.show([FX.F(rows[i].t) + ' 주', label + ': ' + fv(rows[i].v)], q[0], q[1]); })
+    .on('pointerleave', function () { tip.hide(); });
+}
+
+function funnel(id, raw, color, rh) {
+  var el = document.getElementById(id), rows = steps(raw), W = Math.max(240, el.clientWidth), bh = 14, H = rows.length * rh, wide = W >= 380;
+  var worst = worstOf(rows), first = rows[0].users, tip = FX.tip(el);
+  var svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  rows.forEach(function (r, i) {
+    var yy = i * rh, isW = r === worst;
+    svg.append('text').attr('class', 'v').attr('x', 0).attr('y', yy + 13).text(r.step + ' · ' + cm(r.users) + '명');
+    if (i) svg.append('text').attr('x', W - 2).attr('y', yy + 13).attr('text-anchor', 'end').style('fill', isW ? CRIT : null).text(isW ? (wide ? '앞 단계의 ' + r.pct_prev + '% · 가장 큰 이탈' : r.pct_prev + '% ▼') : (wide ? '앞 단계의 ' + r.pct_prev + '%' : r.pct_prev + '%'));
+    svg.append('rect').attr('x', 0).attr('y', yy + 20).attr('width', W - 2).attr('height', bh).attr('rx', 3).style('fill', GRID);
+    svg.append('rect').attr('x', 0).attr('y', yy + 20).attr('width', Math.max(3, (W - 2) * r.users / first)).attr('height', bh).attr('rx', 3).style('fill', isW ? CRIT : color)
+      .on('pointermove', function (ev) { var q = d3.pointer(ev, el); tip.show([r.step, cm(r.users) + '명 · 첫 단계의 ' + r.pct_start + '%', i ? '앞 단계에서 ' + r.drop_prev + '% 이탈' : '시작 단계'], q[0], q[1]); })
+      .on('pointerleave', function () { tip.hide(); });
+  });
+}
+
+function dropChart(id, raw, rh) {
+  var el = document.getElementById(id), all = steps(raw), rows = all.filter(function (r) { return r.order >= 2; });
+  var worst = worstOf(all), W = Math.max(240, el.clientWidth), H = rows.length * rh, mx = d3.max(rows, function (r) { return r.drop_prev; }), tip = FX.tip(el);
+  var svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  rows.forEach(function (r, i) {
+    var yy = i * rh, isW = r === worst, prev = all[r.order - 2];
+    svg.append('text').attr('class', 'v').attr('x', 0).attr('y', yy + 13).text(prev.step + ' → ' + r.step);
+    svg.append('text').attr('x', W - 2).attr('y', yy + 13).attr('text-anchor', 'end').style('fill', isW ? CRIT : null).text(r.drop_prev.toFixed(1) + '% 이탈');
+    svg.append('rect').attr('x', 0).attr('y', yy + 20).attr('width', Math.max(3, (W - 2) * r.drop_prev / mx)).attr('height', 12).attr('rx', 3).style('fill', isW ? CRIT : MUTED)
+      .on('pointermove', function (ev) { var q = d3.pointer(ev, el); tip.show([prev.step + ' → ' + r.step, cm(prev.users - r.users) + '명이 여기서 빠졌어요', '앞 단계 ' + cm(prev.users) + '명 중 ' + r.drop_prev + '%'], q[0], q[1]); })
+      .on('pointerleave', function () { tip.hide(); });
+  });
+}
+
+function chanChart(id, rh) {
+  var el = document.getElementById(id), W = Math.max(240, el.clientWidth), H = CHAN.length * rh, mx = d3.max(CHAN, function (r) { return r.conv; }), wide = W >= 360, tip = FX.tip(el);
+  var svg = d3.select(el).append('svg').attr('viewBox', [0, 0, W, H]).attr('height', H);
+  CHAN.forEach(function (r, i) {
+    var yy = i * rh, fill = i === 0 ? C0 : i === CHAN.length - 1 ? CRIT : MUTED;
+    svg.append('text').attr('class', 'v').attr('x', 0).attr('y', yy + 13).text(r.label + (wide ? ' · 방문 ' + cm(r.visitors) + '명' : ''));
+    svg.append('text').attr('x', W - 2).attr('y', yy + 13).attr('text-anchor', 'end').text(r.conv.toFixed(2) + '% · ' + r.subs + '건');
+    svg.append('rect').attr('x', 0).attr('y', yy + 20).attr('width', Math.max(3, (W - 2) * r.conv / mx)).attr('height', 12).attr('rx', 3).style('fill', fill)
+      .on('pointermove', function (ev) { var q = d3.pointer(ev, el); tip.show([r.label, '방문 ' + cm(r.visitors) + '명 · 구독 ' + r.subs + '건', '전환율 ' + r.conv.toFixed(2) + '%'], q[0], q[1]); })
+      .on('pointerleave', function () { tip.hide(); });
+  });
+}
+
+function draw() {
+  document.querySelectorAll('.chart').forEach(function (e) { e.innerHTML = ''; });
+  weekly('c-vis', 'visitors', 'line', C0, '주별 방문자', false);
+  weekly('c-sub', 'subs', 'bar', C0, '주별 구독 결제 건수', false);
+  weekly('c-gift', 'gifts', 'bar', C1, '주별 선물 결제 건수', false);
+  weekly('c-conv', 'conv', 'line', C0, '주별 구독 전환율', true);
+  funnel('c-subf', SUBF, C0, 42);
+  funnel('c-giftf', GIFTF, C1, 42);
+  chanChart('c-chan', 38);
+  funnel('c-sec', SECF, C0, 42);
+  dropChart('c-secdrop', SECF, 42);
+}
+
+var sub = steps(SUBF), sec = steps(SECF), w = worstOf(sub);
+document.getElementById('k-vis').textContent = cm(SUBF[0][1]);
+document.getElementById('k-sub').textContent = cm(SUBF[4][1]);
+document.getElementById('k-gift').textContent = cm(d3.sum(WEEKLY, function (r) { return r.gifts; }));
+document.getElementById('k-worst').textContent = sub[w.order - 2].step + ' → ' + w.step;
+document.getElementById('k-wd').textContent = w.drop_prev.toFixed(1);
+var sw = worstOf(sec);
+document.getElementById('sectake').innerHTML = '랜딩에 들어온 <b>' + cm(sec[0].users) + '명</b> 중 끝의 후기까지 본 사람은 <b>' + cm(sec[6].users) + '명(' + sec[6].pct_start.toFixed(1) + '%)</b>이에요. 첫 구간(' + sec[1].step + ')을 보기도 전에 <b>' + sec[1].drop_prev.toFixed(1) + '%</b>가 떠나고, 구간 사이에서는 \'' + sw.step + '\' 앞에서 <b>' + sw.drop_prev.toFixed(1) + '%</b>가 빠져 가장 커요.';
+
+draw();
+var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(draw, 150); });
+</script>
+</body>
+</html>
