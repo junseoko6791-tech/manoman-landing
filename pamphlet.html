@@ -229,7 +229,7 @@ h3.sec{margin:30px 0 12px;font-size:18px}
     <h3 id="rwTitle">도장 6개를 모으면 일주일치 샘플을 받아요</h3>
     <p id="rwSub">체험을 마치고 출구 데스크에서 일주일치 샘플을 받아가세요.</p>
     <button class="btn" id="sampleBtn" disabled>샘플 수령하기 (직원 확인)</button>
-    <label class="agree" id="agreeRow"><input type="checkbox" id="surveyAgree"><span>샘플 수령 7일 뒤 설문 참여에 동의해요</span></label>
+    <label class="agree" id="agreeRow"><input type="checkbox" id="surveyAgree"><span><span style="color:var(--err);font-weight:650;font-size:12.5px;margin-right:4px">(필수)</span>샘플 수령 7일 뒤 설문 참여에 동의해요</span></label>
     <div class="rw-note" id="rwNote"></div>
   </div>
 
@@ -448,7 +448,8 @@ function renderReward(n){
   if(got){
     $('rwTitle').textContent = '샘플 수령 완료'; $('rwSub').textContent = '일주일 동안 맨오맨 앰플을 써 보세요.'; btn.hidden = true;
   } else if(n===TOTAL){
-    $('rwTitle').textContent = '일주일치 샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = false;
+    $('rwTitle').textContent = '일주일치 샘플을 받을 수 있어요!'; $('rwSub').textContent = '출구 데스크에서 이 화면을 보여주고 직원 확인을 받으세요.'; btn.hidden = false; btn.disabled = !u.surveyAgree;
+    if(!u.surveyAgree) $('rwSub').textContent = '아래 설문 참여 동의에 체크하면 샘플을 받을 수 있어요.';
   } else {
     $('rwTitle').textContent = '도장 '+TOTAL+'개를 모으면 일주일치 샘플을 받아요'; $('rwSub').textContent = '앞으로 '+(TOTAL-n)+'개 남았어요. 체험을 마치고 출구 데스크에서 일주일치 샘플을 받아가세요.'; btn.hidden = false; btn.disabled = true;
   }
@@ -482,11 +483,11 @@ function stamp(zid){
 }
 $('surveyAgree').addEventListener('change', function(){
   var u = me(); if(!u || u.sampleAt) return;
-  u.surveyAgree = this.checked; persist();
+  u.surveyAgree = this.checked; persist(); render();
   send({ type:'survey_agree', phone:u.phone, name:u.name, agree:u.surveyAgree, at:nowISO() });
 });
 $('sampleBtn').onclick = function(){
-  var u = me(); if(u.sampleAt) return;
+  var u = me(); if(u.sampleAt || !u.surveyAgree) return;
   askPin('sample', '샘플 수령 확인', function(){
     u.sampleAt = Date.now(); persist();
     send({ type:'sample', phone:u.phone, name:u.name, at:new Date(u.sampleAt).toISOString(), surveyDue:new Date(u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000).toISOString(), marketing:u.consent.marketing, surveyAgree:!!u.surveyAgree });
