@@ -145,6 +145,9 @@ h3.sec{margin:30px 0 12px;font-size:18px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<!-- Amplitude: 현장(오프라인 팝업스토어) 방문 분석. 웹용 API Key만 사용, 이름·전화번호는 보내지 않는다 -->
+<script src="https://cdn.amplitude.com/script/e5cc9c7c79585f808548c52aba754f3e.js"></script>
+<script>if(window.amplitude){window.amplitude.init('e5cc9c7c79585f808548c52aba754f3e',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
 </head>
 <body>
 <div class="app">
@@ -321,6 +324,29 @@ function flush(){
 }
 window.addEventListener('online', flush);
 
+/* ===================== 분석 (Amplitude) ===================== */
+/* 모든 이벤트에 channel=offline_popup 을 붙여서 현장 방문자만 따로 볼 수 있게 한다. 개인정보는 보내지 않는다. */
+function track(name, props){
+  try{
+    if(!window.amplitude || !window.amplitude.track) return;
+    var p = { channel:'offline_popup', page_name:'pamphlet' };
+    for(var k in (props||{})) p[k] = props[k];
+    window.amplitude.track(name, p);
+  }catch(e){}
+}
+function setUserProp(k, v, once){
+  try{
+    if(!window.amplitude || !window.amplitude.Identify) return;
+    var id = new window.amplitude.Identify();
+    if(once) id.setOnce(k, v); else id.set(k, v);
+    window.amplitude.identify(id);
+  }catch(e){}
+}
+function stampCount(){ var u = me(); return u ? ZONES.filter(function(z){ return u.stamps[z.id]; }).length : 0; }
+window.addEventListener('pagehide', function(){
+  try{ if(window.amplitude && window.amplitude.setTransport) window.amplitude.setTransport('beacon'); if(window.amplitude && window.amplitude.flush) window.amplitude.flush(); }catch(e){}
+});
+
 /* ===================== 유틸 ===================== */
 function $(id){ return document.getElementById(id); }
 function fmtPhone(v){
@@ -384,6 +410,7 @@ $('loginForm').addEventListener('submit', function(e){
   if(!$('c1').checked || !$('c2').checked){ $('loginMsg').textContent='필수 항목에 동의해 주세요.'; return; }
   var u = users[raw];
   if(u && u.name !== name){ $('fName').classList.add('bad'); $('loginMsg').textContent='이 번호로 등록된 이름과 달라요. 이름을 다시 확인해 주세요.'; return; }
+  var returning = !!u;
   if(!u){
     u = users[raw] = { name:name, phone:raw, stamps:{}, sampleAt:null,
       consent:{ privacy:true, sms:true, marketing:$('c3').checked, at:nowISO(), doc:'v1' }, createdAt:nowISO() };
@@ -391,9 +418,12 @@ $('loginForm').addEventListener('submit', function(e){
   } else if($('c3').checked && !u.consent.marketing){
     u.consent.marketing = true;
   }
-  curPhone = raw; persist(); enterHome();
+  curPhone = raw; persist();
+  track('pamphlet_registered', { is_returning: returning, marketing_consent: !!u.consent.marketing });
+  setUserProp('visit_channel', 'offline_popup', true); setUserProp('marketing_consent', !!u.consent.marketing);
+  enterHome();
 });
-$('goLogin').onclick = function(){ show('s-login'); };
+$('goLogin').onclick = function(){ track('pamphlet_start_clicked'); show('s-login'); };
 $('backIntro').onclick = function(){ show('s-intro'); };
 $('logout').onclick = function(){ curPhone = null; persist(); $('loginForm').reset(); checkForm(); show('s-intro'); };
 
@@ -411,7 +441,7 @@ function renderZones(){
       '<button class="head" aria-expanded="false"><span class="zn">'+(i+1)+'</span><span class="tt"><b>'+z.name+'</b><span>'+z.time+'</span></span><span class="chk">도장 완료</span><span class="chev"></span></button>'+
       '<div class="det">'+visual+'<p>'+z.desc+'</p><ul>'+z.list.map(function(l){return '<li>'+l+'</li>';}).join('')+'</ul>'+
       '<button class="stampbtn" data-z="'+z.id+'">'+(done ? '도장 받았어요' : '체험 완료 · 직원에게 도장 받기')+'</button></div>';
-    d.querySelector('.head').onclick = function(){ var o = d.classList.toggle('open'); this.setAttribute('aria-expanded', o); };
+    d.querySelector('.head').onclick = function(){ var o = d.classList.toggle('open'); this.setAttribute('aria-expanded', o); if(o) track('zone_opened', { zone_id:z.id, zone_name:z.name, zone_order:i+1 }); };
     d.querySelector('.stampbtn').onclick = function(){ if(!me().stamps[z.id]) askPin('z'+(i+1), z.name, function(){ stamp(z.id); }); };
     el.appendChild(d);
   });
@@ -469,12 +499,16 @@ function stamp(zid){
   u.stamps[zid] = nowISO(); persist();
   send({ type:'stamp', phone:u.phone, name:u.name, zone:zid, at:u.stamps[zid] });
   render(zid);
+  var zi = ZONES.findIndex(function(z){ return z.id===zid; });
+  track('zone_stamped', { zone_id:zid, zone_name:ZONES[zi].name, zone_order:zi+1, stamp_count:stampCount() });
+  setUserProp('stamp_count', stampCount());
   toast('도장이 찍혔어요!');
-  if(ZONES.every(function(z){ return u.stamps[z.id]; })) setTimeout(function(){ toast('도장 '+TOTAL+'개 완성! 샘플을 받으러 가요'); }, 2300);
+  if(ZONES.every(function(z){ return u.stamps[z.id]; })) { track('stamps_completed', { stamp_count:TOTAL }); setTimeout(function(){ toast('도장 '+TOTAL+'개 완성! 샘플을 받으러 가요'); }, 2300); }
 }
 $('surveyAgree').addEventListener('change', function(){
   var u = me(); if(!u || u.sampleAt) return;
   u.surveyAgree = this.checked; persist(); render();
+  track('survey_consent_changed', { agree:u.surveyAgree });
   send({ type:'survey_agree', phone:u.phone, name:u.name, agree:u.surveyAgree, at:nowISO() });
 });
 $('sampleBtn').onclick = function(){
@@ -482,6 +516,8 @@ $('sampleBtn').onclick = function(){
   askPin('sample', '샘플 수령 확인', function(){
     u.sampleAt = Date.now(); persist();
     send({ type:'sample', phone:u.phone, name:u.name, at:new Date(u.sampleAt).toISOString(), surveyDue:new Date(u.sampleAt + CONFIG.SURVEY_AFTER_DAYS*86400000).toISOString(), marketing:u.consent.marketing, surveyAgree:!!u.surveyAgree });
+    track('sample_received', { stamp_count:stampCount(), survey_agree:!!u.surveyAgree });
+    setUserProp('sample_received', true); setUserProp('sample_received_at', new Date(u.sampleAt).toISOString());
     render(); toast('샘플 수령 완료!');
   });
 };
@@ -567,6 +603,8 @@ $('pinCancel').onclick = closeSheets;
 
 /* ===================== 시작 ===================== */
 (function init(){
+  track('pamphlet_opened', { logged_in: !!(curPhone && users[curPhone]) });
+  setUserProp('visit_channel', 'offline_popup', true);
   if(curPhone && users[curPhone]) enterHome(); else { curPhone = null; show('s-intro'); }
   // QR로 열면 ?z=z3 처럼 특정 존으로 바로 이동 가능
   var z = new URLSearchParams(location.search).get('z');
