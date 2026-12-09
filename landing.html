@@ -750,6 +750,16 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .lib-view .bar{display:flex;justify-content:space-between;padding-top:10px}
 .lib-view .bar button{min-height:38px;padding:0 18px;border-radius:99px;border:1px solid var(--line);color:var(--ink)}
 @media (max-width:620px){.lib-arrows{display:none}}
+/* 호버·터치 피드백: 누를 수 있는 곳만 반응 (PC는 hover, 폰은 누르는 순간 active) */
+.btn{transition:transform .15s,opacity .15s,background-color .2s,border-color .2s,color .2s,box-shadow .2s}
+[data-sian="6"] .btn:not(.line):not(.ghost):hover{background:#2F2C28;border-color:#2F2C28;box-shadow:0 6px 16px rgba(47,44,40,.22)}
+[data-sian="6"] .btn.line:hover,[data-sian="6"] .btn.ghost:hover,[data-sian="6"] .hero .btn.line:hover,[data-sian="6"] .hero .btn.ghost:hover{background:#fff;border-color:#4F4A44;color:#2F2C28}
+[data-sian="6"] .hero .in.cp .sub-btn:hover{box-shadow:0 6px 18px rgba(156,42,37,.35)}
+[data-sian="6"] .btn:active{transform:translateY(1px) scale(.98);box-shadow:none}
+[data-sian="6"] .btn:not(.line):not(.ghost):active{background:#2F2C28;border-color:#2F2C28}
+[data-sian="6"] .hero .in.cp .sub-btn:active{background:#9C2A25;border-color:#9C2A25}
+@media (prefers-reduced-motion:no-preference){.hero-slides>.hs.on{transition:opacity .9s ease,filter .3s ease}}
+@media (hover:hover){.hero-slides>.hs.on:hover{filter:brightness(1.05)}}
 </style>
 </head>
 <body>
