@@ -582,15 +582,16 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 [data-sian="6"] .stage{position:absolute;right:6%;top:0;bottom:0;width:48%;min-height:0}
 [data-sian="6"] .stage canvas.hero-spin{height:min(80%,600px);transform:rotate(9deg);filter:drop-shadow(-30px 34px 30px rgba(80,62,45,.32))}
 [data-sian="6"] .stage .tag{background:rgba(255,255,255,.72);backdrop-filter:blur(8px);border:0;font-weight:500}
-/* 첫 화면: 앰플 주위를 도는 캡슐 7색 (z-index 2 앞 / 0 뒤로 지나감) */
-.hero-caps{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;--k:1}
-.hc{position:absolute;left:0;top:0;width:0;height:0;animation:hcOrbit var(--t) linear infinite;animation-delay:var(--d)}
-.hc.rv{animation-direction:reverse}
-.hc i{position:absolute;left:calc(var(--r)*var(--k));top:0;width:calc(46px*var(--k));height:calc(19px*var(--k));margin:calc(-9.5px*var(--k)) 0 0 calc(-23px*var(--k));border-radius:999px;transform:rotate(90deg);
-  background:linear-gradient(90deg,var(--c) 0 50%,color-mix(in srgb,var(--c) 55%,#fff) 50% 100%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.55),0 6px 12px rgba(80,62,45,.28)}
-.hc i::after{content:"";position:absolute;left:10%;top:16%;width:56%;height:22%;border-radius:99px;background:rgba(255,255,255,.7)}
-@keyframes hcOrbit{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.hc{animation-play-state:paused}}
+/* 첫 화면: 앰플 주위에 떠다니는 액체 구슬 7색 (z-index 2 앞 / 0 뒤, 작은 건 살짝 흐리게 = 원근) */
+.hero-caps{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;--k:.7}
+.hb{position:absolute;left:calc(var(--x)*var(--k));top:calc(var(--y)*var(--k));width:calc(var(--s)*var(--k));height:calc(var(--s)*var(--k));margin:calc(var(--s)*var(--k)/-2) 0 0 calc(var(--s)*var(--k)/-2);border-radius:50%;
+  background:radial-gradient(circle at 31% 25%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,0) 17%),radial-gradient(circle at 42% 36%,color-mix(in srgb,var(--c) 55%,#fff) 0,var(--c) 52%,color-mix(in srgb,var(--c) 72%,#000) 100%);
+  box-shadow:inset 0 calc(var(--s)*var(--k)*-.07) calc(var(--s)*var(--k)*.12) rgba(0,0,0,.2),inset 0 calc(var(--s)*var(--k)*.05) calc(var(--s)*var(--k)*.09) rgba(255,255,255,.4),0 calc(var(--s)*var(--k)*.14) calc(var(--s)*var(--k)*.18) rgba(80,62,45,.22);
+  animation:hbFloat var(--t) ease-in-out infinite alternate;animation-delay:var(--d)}
+.hb::before{content:"";position:absolute;left:41%;top:30%;width:18%;height:18%;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 0 3px rgba(255,255,255,.5)}
+.hb.bl{filter:blur(1.4px)}
+@keyframes hbFloat{from{transform:translate(0,0)}to{transform:translate(calc(var(--dx)*var(--k)),calc(var(--dy)*var(--k)))}}
+@media (prefers-reduced-motion:reduce){.hb{animation-play-state:paused}}
 [data-sian="6"] .hero .in>div:first-child{position:absolute;left:44px;bottom:44px;z-index:3;max-width:48%}
 [data-sian="6"] .hero h1{margin-bottom:12px}
 [data-sian="6"] .hero h1 em{color:inherit}
@@ -644,7 +645,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 [data-sian="6"] .final .logo img{filter:invert(1);mix-blend-mode:multiply;height:auto}
 @media (max-width:860px){
   [data-sian="6"] .hero .in{min-height:0;display:flex;flex-direction:column}
-  .hero-caps{--k:.62}
+  .hero-caps{--k:.42}
   [data-sian="6"] .stage{position:relative;order:-1;right:auto;width:100%;padding:48px 0}
   [data-sian="6"] .stage canvas.hero-spin{height:360px}
   [data-sian="6"] .hero .in>div:first-child{position:static;max-width:none;padding:0 22px 30px}
@@ -812,7 +813,7 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
         </div>
       </div>
       <div class="stage" id="stage" aria-live="polite">
-        <div class="hero-caps" aria-hidden="true"><span class="hc" style="--t:22s;--d:0s;z-index:2"><i style="--c:#f2d43a;--r:190px"></i></span><span class="hc rv" style="--t:30s;--d:-4s;z-index:0"><i style="--c:#2fa84f;--r:250px"></i></span><span class="hc" style="--t:26s;--d:-9s;z-index:2"><i style="--c:#3a9be8;--r:210px"></i></span><span class="hc rv" style="--t:34s;--d:-14s;z-index:0"><i style="--c:#f0803a;--r:270px"></i></span><span class="hc" style="--t:24s;--d:-17s;z-index:2"><i style="--c:#1fb3ad;--r:180px"></i></span><span class="hc rv" style="--t:28s;--d:-21s;z-index:0"><i style="--c:#e8508f;--r:240px"></i></span><span class="hc" style="--t:32s;--d:-26s;z-index:2"><i style="--c:#8a4fd8;--r:220px"></i></span></div>
+        <div class="hero-caps" aria-hidden="true"><span class="hb bl" style="--c:#3a9be8;--x:-275px;--y:-310px;--s:58px;--t:7s;--d:-1s;--dx:10px;--dy:12px;z-index:0"></span><span class="hb" style="--c:#2fa84f;--x:-165px;--y:-250px;--s:140px;--t:8s;--d:-3s;--dx:-10px;--dy:14px;z-index:2"></span><span class="hb" style="--c:#3a9be8;--x:200px;--y:-270px;--s:112px;--t:7s;--d:-5s;--dx:12px;--dy:-12px;z-index:2"></span><span class="hb bl" style="--c:#e8508f;--x:430px;--y:-220px;--s:76px;--t:9s;--d:-2s;--dx:-8px;--dy:10px;z-index:0"></span><span class="hb" style="--c:#f0803a;--x:290px;--y:-50px;--s:160px;--t:9s;--d:-4s;--dx:10px;--dy:-14px;z-index:2"></span><span class="hb" style="--c:#1fb3ad;--x:-220px;--y:-10px;--s:84px;--t:6s;--d:-1s;--dx:-10px;--dy:-10px;z-index:2"></span><span class="hb" style="--c:#8a4fd8;--x:150px;--y:80px;--s:96px;--t:8s;--d:-6s;--dx:12px;--dy:10px;z-index:2"></span><span class="hb bl" style="--c:#f2d43a;--x:520px;--y:40px;--s:66px;--t:7s;--d:-3s;--dx:-10px;--dy:12px;z-index:0"></span><span class="hb bl" style="--c:#e8508f;--x:-60px;--y:130px;--s:52px;--t:6s;--d:-2s;--dx:8px;--dy:-12px;z-index:2"></span><span class="hb bl" style="--c:#2fa84f;--x:390px;--y:160px;--s:56px;--t:8s;--d:-5s;--dx:-8px;--dy:-10px;z-index:0"></span></div>
       </div>
     </div>
 
