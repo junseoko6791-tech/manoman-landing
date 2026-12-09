@@ -85,12 +85,16 @@ textarea:focus,.in:focus{border-color:var(--accent)}
 .coupon small{display:block;font-size:12.5px;opacity:.7;letter-spacing:.1em}
 .coupon b{display:block;font-size:20px;margin:4px 0 2px}
 .coupon span{font-size:13.5px;opacity:.85}
+.coupon .code{margin:12px 0 10px;border:1.5px dashed rgba(255,255,255,.45);border-radius:14px;padding:14px 10px;font-size:24px;font-weight:800;letter-spacing:.08em;font-family:Pretendard,ui-monospace,monospace}
+.cta{width:100%;display:grid;gap:10px;margin-top:20px}
+.cta .btn{text-decoration:none}
+.toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:50;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <!-- Amplitude: 웹용 API Key만 사용, 이름·전화번호·주관식 답변은 보내지 않는다 -->
 <script src="https://cdn.amplitude.com/script/e5cc9c7c79585f808548c52aba754f3e.js"></script>
 <script>if(window.amplitude){window.amplitude.init('e5cc9c7c79585f808548c52aba754f3e',{"fetchRemoteConfig":false,"autocapture":{"attribution":true,"pageViews":true,"sessions":true,"elementInteractions":false,"formInteractions":false,"fileDownloads":false}});}</script>
-<script src="amp-mirror.js"></script>
 </head>
 <body>
 <div class="app">
@@ -105,7 +109,7 @@ textarea:focus,.in:focus{border-color:var(--accent)}
     </div>
     <div class="perk">
       <div class="ic">%</div>
-      <div><b>설문에 참여하면 추가 할인쿠폰</b><span>약 2분 · 문항 11개 · 완료 후 문자로 보내드려요</span></div>
+      <div><b>설문에 참여하면 팝업스토어 중복할인쿠폰</b><span>약 2분 · 문항 11개 · 완료하면 바로 쿠폰 코드를 드려요</span></div>
     </div>
     <div class="spacer"></div>
     <button class="btn" id="startBtn">설문 시작하기</button>
@@ -127,17 +131,30 @@ textarea:focus,.in:focus{border-color:var(--accent)}
     <div class="ck"></div>
     <h2>소중한 의견 감사해요</h2>
     <p class="lead">설문이 제출됐어요.</p>
-    <div class="coupon"><small>THANK YOU COUPON</small><b>추가 할인쿠폰</b><span>등록하신 번호로 문자를 보내드려요</span></div>
-    <p class="note">쿠폰 문자는 영업일 기준 며칠 안에 도착해요.<br>받지 못하셨다면 현장 스태프나 고객센터로 문의해 주세요.</p>
+    <div class="coupon">
+      <small>THANK YOU COUPON</small>
+      <b id="cpName"></b>
+      <div class="code" id="cpCode"></div>
+      <span id="cpNote"></span>
+    </div>
+    <div class="cta">
+      <a class="btn" id="subBtn" href="#">구독하러 가기</a>
+      <button class="btn ghost" id="copyBtn" type="button">쿠폰 코드 복사하기</button>
+    </div>
+    <p class="note">구독 결제창의 쿠폰 입력란에 코드를 붙여 넣어 주세요.</p>
   </section>
 </div>
+<div class="toast" id="toast"></div>
 
 <script>
 /* ===================== 설정 (운영 전에 꼭 바꾸세요) ===================== */
 var CONFIG = {
   // 팜플렛과 같은 Apps Script 웹 앱 주소. 비워두면 이 기기에만 저장돼서 응답이 수집되지 않아요.
   ENDPOINT: '',
-  COUPON_NAME: '추가 할인쿠폰'
+  COUPON_NAME: '팝업스토어 중복할인쿠폰',
+  COUPON_CODE: 'POPUP-THANKS',          // 끝 화면에 보여줄 쿠폰 코드 (바꿔서 쓰세요)
+  COUPON_NOTE: '다른 쿠폰과 중복 사용 가능',
+  SUBSCRIBE_URL: 'subscribe.html?utm_source=popup_store&utm_medium=survey_done&utm_campaign=seongsu_popup'
 };
 
 var ZONE_NAMES = ['캡슐 월','조합 랩 영상 시청','캡슐 사격','앰플 볼링','피부 진단 받기','직접 터뜨리기'];
@@ -169,6 +186,22 @@ function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); loca
 function track(n, p){ try{ if(!window.amplitude||!window.amplitude.track) return; var q={channel:'offline_popup',page_name:'popup_survey'}; for(var k in (p||{})) q[k]=p[k]; window.amplitude.track(n,q);}catch(e){} }
 function fmtPhone(v){ var d=v.replace(/\D/g,'').slice(0,11); if(d.length<4) return d; if(d.length<8) return d.slice(0,3)+'-'+d.slice(3); return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7); }
 function validPhone(v){ return /^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')); }
+function toast(m){ var e=$('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('on'); },2000); }
+function fillCoupon(){
+  $('cpName').textContent = CONFIG.COUPON_NAME; $('cpCode').textContent = CONFIG.COUPON_CODE; $('cpNote').textContent = CONFIG.COUPON_NOTE;
+  $('subBtn').href = CONFIG.SUBSCRIBE_URL;
+}
+function copyText(s){
+  if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(s);
+  return new Promise(function(ok, no){
+    try{ var ta=document.createElement('textarea'); ta.value=s; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0'; document.body.appendChild(ta); ta.select(); var r=document.execCommand('copy'); document.body.removeChild(ta); r?ok():no(); }catch(e){ no(e); }
+  });
+}
+$('copyBtn').onclick = function(){
+  copyText(CONFIG.COUPON_CODE).then(function(){ toast('쿠폰 코드가 복사됐어요'); }, function(){ toast('길게 눌러서 코드를 복사해 주세요'); });
+  track('popup_survey_coupon_copied');
+};
+$('subBtn').addEventListener('click', function(){ track('popup_survey_subscribe_clicked'); });
 function showView(id){ ['v-intro','v-q','v-done'].forEach(function(i){ $(i).classList.toggle('on', i===id); }); window.scrollTo(0,0); }
 function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 
@@ -230,7 +263,7 @@ function render(){
          '<div class="fld"><label for="cPhone">휴대폰 번호</label><input class="in" id="cPhone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-0000-0000" value="' + esc(c.phone||'') + '"></div>' +
          '<div class="msg" id="cMsg" role="alert"></div>' +
          '<button class="btn next" id="nextBtn" style="margin-top:8px"' + (answered(q)?'':' disabled') + '>' + nextLabel + '</button>' +
-         '<p class="note">쿠폰 문자 발송과 중복 참여 확인에만 사용해요. 팝업스토어에서 동의하신 개인정보 처리 기준을 따라요.</p>';
+         '<p class="note">쿠폰 지급 대상과 중복 참여 확인에만 사용해요. 팝업스토어에서 동의하신 개인정보 처리 기준을 따라요.</p>';
   }
   $('qbox').innerHTML = h;
   bind(q);
@@ -274,7 +307,7 @@ function submit(){
   // 분석에는 점수와 선택지만 보냄 (이름·전화번호·주관식 제외)
   track('popup_survey_completed', { overall:ans.overall, nps:ans.nps, intent:ans.intent, price_range:ans.price, irritation:ans.irritation, days_used:ans.days, best_zone:ans.zone, feel:ans.detail.feel, scent:ans.detail.scent, burst:ans.detail.burst, effect:ans.detail.effect });
   $('bar').style.width = '100%';
-  showView('v-done');
+  fillCoupon(); showView('v-done');
 }
 (function init(){
   track('popup_survey_opened');
@@ -283,7 +316,7 @@ function submit(){
     // 이미 제출한 기기: 중복 참여 안내
     $('v-done').querySelector('h2').textContent = '이미 참여해 주셨어요';
     $('v-done').querySelector('.lead').textContent = '설문은 한 번만 참여할 수 있어요.';
-    showView('v-done');
+    fillCoupon(); showView('v-done');
   }
 })();
 </script>
