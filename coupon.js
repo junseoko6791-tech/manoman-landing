@@ -27,6 +27,30 @@
     do { code = 'XMAS-' + rand(4) + '-' + rand(4); } while (used[norm(code)]);
     return code;
   }
+  /* 팝업스토어 설문 쿠폰 (popup-survey.html 이 만드는 POPUP-XXXX-XXXX)
+     - 코드 앞 두 글자 = 발급일(2026-01-01부터 며칠째), 마지막 글자 = 검증 글자. 유효기간은 발급일로부터 3개월.
+     - 다른 쿠폰과 중복 사용 가능, 한 달 요금의 10% 추가 할인. popup-survey.html 의 makeCode 와 규칙이 같아야 해요.
+     - 브라우저에서만 검증하는 데모예요. 실제 서비스에서는 서버에서 발급·검증해야 해요. */
+  var POPUP = { type: 'popup_survey', name: '팝업스토어 중복할인쿠폰', benefit: '10% 추가 할인', pct: 10, months: 3 };
+  var KEY_POPUP_USED = 'mom_popup_used';
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function popupSum(n) { var s = 0; for (var i = 0; i < 7; i++) s += ABC.indexOf(n.charAt(5 + i)) * (i + 3); return ABC.charAt(s % 32); }
+  function popupUsed() { try { return JSON.parse(localStorage.getItem(KEY_POPUP_USED)) || []; } catch (e) { return []; } }
+  function popupCheck(n) {
+    if (!/^POPUP[A-HJ-NP-Z2-9]{8}$/.test(n) || popupSum(n) !== n.charAt(12)) return { ok: false, reason: 'not_found', msg: '올바르지 않은 쿠폰 코드예요. 코드를 다시 확인해 주세요.' };
+    var day = ABC.indexOf(n.charAt(5)) * 32 + ABC.indexOf(n.charAt(6));
+    var issued = new Date(Date.UTC(2026, 0, 1 + day));
+    var y = issued.getUTCFullYear(), m = issued.getUTCMonth(), d = issued.getUTCDate();
+    var last = new Date(y, m + POPUP.months + 1, 0).getDate();
+    var e = new Date(y, m + POPUP.months, Math.min(d, last));
+    var exp = e.getFullYear() + '-' + pad2(e.getMonth() + 1) + '-' + pad2(e.getDate());
+    var code = 'POPUP-' + n.slice(5, 9) + '-' + n.slice(9, 13);
+    var c = { code: code, type: POPUP.type, name: POPUP.name, benefit: POPUP.benefit, pct: POPUP.pct, expires: exp, stackable: true,
+      issuedAt: y + '-' + pad2(m + 1) + '-' + pad2(d), usedAt: popupUsed().indexOf(n) >= 0 ? 'device' : null };
+    if (c.usedAt) return { ok: false, reason: 'used', msg: '이미 사용한 쿠폰이에요.' };
+    if (expired(c)) return { ok: false, reason: 'expired', msg: '유효기간(' + exp.replace(/-/g, '.') + ')이 지난 쿠폰이에요.' };
+    return { ok: true, coupon: c };
+  }
   function expired(c) { return new Date() > new Date(c.expires + 'T23:59:59'); }
   function status(c) { return c.usedAt ? 'used' : expired(c) ? 'expired' : 'available'; }
 
@@ -48,6 +72,7 @@
     check: function (code) {
       var n = norm(code);
       if (!n) return { ok: false, reason: 'empty', msg: '쿠폰 코드를 입력해 주세요.' };
+      if (n.indexOf('POPUP') === 0) return popupCheck(n);
       var c = Coupon.list().filter(function (x) { return norm(x.code) === n; })[0];
       if (!c) return { ok: false, reason: 'not_found', msg: '내 쿠폰함에 없는 코드예요. 코드를 다시 확인해 주세요.' };
       if (c.usedAt) return { ok: false, reason: 'used', msg: '이미 사용한 쿠폰이에요.' };
@@ -57,6 +82,8 @@
     // 할인 금액: 한 달 요금의 pct% (10원 단위 반올림)
     discount: function (c, monthly) { return c ? Math.round(monthly * c.pct / 100 / 10) * 10 : 0; },
     markUsed: function (code) {
+      var n0 = norm(code);
+      if (n0.indexOf('POPUP') === 0) { var us = popupUsed(); if (us.indexOf(n0) < 0) { us.push(n0); try { localStorage.setItem(KEY_POPUP_USED, JSON.stringify(us)); } catch (e) {} } return; }
       var u = me(); if (!u) return;
       var all = read(), key = u.email.toLowerCase(), n = norm(code);
       (all[key] || []).forEach(function (c) { if (norm(c.code) === n) c.usedAt = new Date().toISOString(); });
@@ -67,9 +94,10 @@
       try {
         if (!window.amplitude || !window.amplitude.Identify) return;
         var id = new window.amplitude.Identify();
-        id.set('xmas_coupon_redeemed', true);
-        id.setOnce('xmas_coupon_redeemed_date', new Date().toISOString().slice(0, 10));
-        id.set('xmas_coupon_discount', cd);
+        var pre = c && c.type === POPUP.type ? 'popup_coupon' : 'xmas_coupon';
+        id.set(pre + '_redeemed', true);
+        id.setOnce(pre + '_redeemed_date', new Date().toISOString().slice(0, 10));
+        id.set(pre + '_discount', cd);
         window.amplitude.identify(id);
       } catch (e) {}
     },

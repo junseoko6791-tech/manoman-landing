@@ -37,6 +37,9 @@ main > .wrap{width:min(1120px,100% - 40px);max-width:none;padding:0}
 .cpn-in .btn{min-height:48px;padding:0 20px;flex:none}
 .cpn-msg{font-size:13px;margin-top:8px;min-height:0}
 .cpn-msg.ok{color:#2f7a4f}.cpn-msg.err{color:#c0392b}
+.cpn-applied{display:grid;gap:6px;margin-top:8px}
+.cpn-applied>div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;background:var(--goldbg);color:var(--gold2);font-size:13px}
+.cpn-applied button{flex:none;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
 .cpn-mine{margin-top:8px;font-size:13px;color:var(--muted)}
 .cpn-mine button{font:inherit;font-weight:700;color:var(--gold2);text-decoration:underline;background:none;border:0;cursor:pointer;padding:0;margin-left:4px}
 #pmSum{margin-bottom:0}
@@ -179,8 +182,9 @@ main:has(#doneBox.wide:not([hidden])){padding:20px 0 28px}
         <div class="field" style="margin:0"><label>상세 주소</label><input type="text" name="addr2" placeholder="동·호수 등"></div>
       </div>
       <div class="sec"><h4>쿠폰</h4>
-        <div class="cpn-in"><input type="text" id="cpnCode" autocomplete="off" spellcheck="false" placeholder="쿠폰 코드 입력 (예: XMAS-XXXX-XXXX)" aria-label="쿠폰 코드"><button type="button" class="btn btn-line" id="cpnApply">등록</button></div>
+        <div class="cpn-in"><input type="text" id="cpnCode" autocomplete="off" spellcheck="false" placeholder="쿠폰 코드 입력 (XMAS-… 또는 POPUP-…)" aria-label="쿠폰 코드"><button type="button" class="btn btn-line" id="cpnApply">등록</button></div>
         <div class="cpn-msg" id="cpnMsg" role="status"></div>
+        <div class="cpn-applied" id="cpnApplied"></div>
         <div class="cpn-mine" id="cpnMine" hidden></div>
       </div>
       <div class="sec"><h4>결제 수단</h4>
@@ -373,9 +377,9 @@ function fillTop(p, name, suffix) {
 }
 
 /* ---------- 쿠폰: 결제창에서 코드 등록 → 최종 결제 금액에 반영 ---------- */
-let pmCoupon = null;
+let pmCoupons = [];   // 적용한 쿠폰들 (종류가 다르면 중복 적용 가능: 크리스마스 쿠폰 + 팝업스토어 쿠폰)
 const pmCalc = () => {
-  const s = state(), cd = pmCoupon ? Math.min(MomCoupon.discount(pmCoupon, SUB_MONTHLY), s.total) : 0;
+  const s = state(), cd = Math.min(pmCoupons.reduce((a, c) => a + MomCoupon.discount(c, SUB_MONTHLY), 0), s.total);
   return Object.assign(s, { cd, final: s.total - cd });
 };
 function renderPmSum() {
@@ -383,17 +387,23 @@ function renderPmSum() {
   o.textContent = '';
   o.append(row('상품 금액 (' + months + '개월)', won(full)));
   if (pct) o.append(row('기간 할인 ' + pct + '%', '-' + won(full - total), 'off'));
-  if (cd) o.append(row(pmCoupon.name + ' (' + pmCoupon.benefit + ')', '-' + won(cd), 'off'));
+  let left = cd; pmCoupons.forEach(c => { const d = Math.min(MomCoupon.discount(c, SUB_MONTHLY), left); left -= d; if (d) o.append(row(c.name + ' (' + c.benefit + ')', '-' + won(d), 'off')); });
   o.append(row('최종 결제 금액', won(final), 'total'));
   $('pmTotal').textContent = won(final); $('pmPay').textContent = won(final) + ' 결제';
 }
 function cpnMsg(text, cls) { const m = $('cpnMsg'); m.textContent = text; m.className = 'cpn-msg' + (cls ? ' ' + cls : ''); }
 function cpnSync() {
-  const inp = $('cpnCode'), btn = $('cpnApply'), mine = $('cpnMine');
-  inp.readOnly = !!pmCoupon; btn.textContent = pmCoupon ? '취소' : '등록';
-  if (pmCoupon) inp.value = pmCoupon.code;
-  const avail = window.MomCoupon ? MomCoupon.list().filter(c => MomCoupon.status(c) === 'available') : [];
-  mine.hidden = !!pmCoupon || !avail.length; mine.textContent = '';
+  const inp = $('cpnCode'), btn = $('cpnApply'), mine = $('cpnMine'), box = $('cpnApplied');
+  btn.textContent = '등록';
+  box.textContent = '';
+  pmCoupons.forEach(c => {
+    const d = document.createElement('div'), s = document.createElement('span'), b = document.createElement('button');
+    s.textContent = c.name + ' · ' + c.code; b.type = 'button'; b.textContent = '취소';
+    b.onclick = () => { track('coupon_removed', { coupon_type: c.type }); pmCoupons = pmCoupons.filter(x => x !== c); cpnMsg(''); cpnSync(); };
+    d.append(s, b); box.append(d);
+  });
+  const avail = window.MomCoupon ? MomCoupon.list().filter(c => MomCoupon.status(c) === 'available' && !pmCoupons.some(x => x.code === c.code)) : [];
+  mine.hidden = !avail.length; mine.textContent = '';
   if (!mine.hidden) {
     mine.append('사용할 수 있는 쿠폰 ' + avail.length + '장');
     const b = document.createElement('button'); b.type = 'button'; b.textContent = '코드 불러오기';
@@ -403,13 +413,13 @@ function cpnSync() {
   renderPmSum();
 }
 function cpnApply() {
-  if (pmCoupon) { track('coupon_removed', { coupon_type: pmCoupon.type }); pmCoupon = null; $('cpnCode').value = ''; cpnMsg(''); cpnSync(); return; }
   const r = MomCoupon.check($('cpnCode').value);
   if (!r.ok) { cpnMsg(r.msg, 'err'); track('coupon_apply_failed', { reason: r.reason }); return; }
-  pmCoupon = r.coupon;
+  if (pmCoupons.some(x => x.type === r.coupon.type)) { cpnMsg('같은 종류의 쿠폰은 한 번만 쓸 수 있어요.', 'err'); return; }
+  pmCoupons.push(r.coupon); $('cpnCode').value = '';
   const { cd, months } = pmCalc();
-  cpnMsg(pmCoupon.name + '이 적용됐어요 · -' + won(cd), 'ok');
-  track('coupon_applied', { coupon_type: pmCoupon.type, discount: cd, months });
+  cpnMsg(r.coupon.name + '이 적용됐어요' + (pmCoupons.length > 1 ? ' · 쿠폰 할인 합계 -' + won(cd) : ' · -' + won(cd)), 'ok');
+  track('coupon_applied', { coupon_type: r.coupon.type, discount: cd, months, stacked: pmCoupons.length > 1 });
   cpnSync();
 }
 $('cpnApply').addEventListener('click', cpnApply);
@@ -437,7 +447,7 @@ const openPay = () => {
   if (needLogin()) return;
   const { months, total } = state(); fillTop('pm', 'term', '');
   pf.querySelectorAll('.field.bad').forEach(x => x.classList.remove('bad')); $('agree2').checked = false; $('agree2Err').hidden = true;
-  if (!pmCoupon) cpnMsg(''); cpnSync();
+  if (!pmCoupons.length) cpnMsg(''); cpnSync();
   modal.classList.add('open'); track('checkout_opened', { tab: 'sub', months, amount: total });
   setTimeout(() => (pf.rname.value ? pf.addr : pf.rname).focus(), 50);
 };
@@ -450,10 +460,11 @@ pf.addEventListener('submit', e => {
   const ok = [bad(pf.rname, !pf.rname.value.trim()), bad(pf.rtel, !phone(pf.rtel.value)), bad(pf.addr, !pf.addr.value.trim())].every(Boolean);
   const agreed = $('agree2').checked; $('agree2Err').hidden = agreed;
   if (!ok || !agreed) { track('checkout_validation_failed', { tab: 'sub' }); return; }
-  const { months, pct, cd, final } = pmCalc(), method = pf.pay2.value, used = pmCoupon;
-  track('subscription_started', { months, discount_pct: pct, amount: final, method, coupon_type: used ? used.type : null, coupon_discount: cd });
-  if (used) { MomCoupon.markUsed(used.code); track('coupon_redeemed', { coupon_type: used.type, discount: cd, amount: final }); MomCoupon.markRedeemedUser(used, cd); pmCoupon = null; }
-  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(final)}${used ? ' (쿠폰 -' + won(cd) + ')' : ''}. 이제 내 피부에 맞는 캡슐 두 개를 정해 볼게요.`, []);
+  const { months, pct, cd, final } = pmCalc(), method = pf.pay2.value, used = pmCoupons.slice();
+  track('subscription_started', { months, discount_pct: pct, amount: final, method, coupon_type: used.length ? used.map(c => c.type).join(',') : null, coupon_discount: cd });
+  used.forEach(c => { const dc = MomCoupon.discount(c, SUB_MONTHLY); MomCoupon.markUsed(c.code); track('coupon_redeemed', { coupon_type: c.type, discount: dc, amount: final, stacked: used.length > 1 }); MomCoupon.markRedeemedUser(c, dc); });
+  pmCoupons = [];
+  done('🎉', me.name + '님, 구독이 시작됐어요', `${months}개월 플랜 · 결제 ${won(final)}${used.length ? ' (쿠폰 -' + won(cd) + ')' : ''}. 이제 내 피부에 맞는 캡슐 두 개를 정해 볼게요.`, []);
   $('doneBox').classList.add('wide'); startDiag();
 });
 
