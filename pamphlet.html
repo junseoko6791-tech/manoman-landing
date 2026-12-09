@@ -442,8 +442,6 @@ function openLoginScreen(kind, sess){
 $('goNew').onclick = function(){ track('pamphlet_start_clicked', { entry:'new' }); openLoginScreen('new'); };
 $('goReserved').onclick = function(){
   track('pamphlet_start_clicked', { entry:'reserved' });
-  var sess = null; try { sess = JSON.parse(localStorage.getItem('mom_session')); } catch(e) {}
-  if(sess){ openLoginScreen('reserved', sess); return; }
   if(!window.MomLogin){ toast('로그인 창을 불러오지 못했어요. 처음이에요로 진행해 주세요.'); return; }
   MomLogin.open({ view:'login', lead:'온라인에서 예약·가입한 계정으로 로그인해 주세요.',
     onSuccess:function(s){ track('pamphlet_reserved_login_succeeded'); openLoginScreen('reserved', s); } });
