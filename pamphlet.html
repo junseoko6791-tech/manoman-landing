@@ -315,13 +315,15 @@ function send(evt){
   if(!CONFIG.ENDPOINT) return;
   var q = load(KEY_Q, []); q.push(evt); save(KEY_Q, q); flush();
 }
+var flushing = false;
 function flush(){
-  if(!CONFIG.ENDPOINT) return;
+  if(!CONFIG.ENDPOINT || flushing) return;
   var q = load(KEY_Q, []); if(!q.length) return;
   var evt = q[0];
+  flushing = true;
   fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(evt), keepalive:true })
-    .then(function(){ var q2 = load(KEY_Q, []); q2.shift(); save(KEY_Q, q2); if(q2.length) flush(); })
-    .catch(function(){});
+    .then(function(){ flushing = false; var q2 = load(KEY_Q, []); q2.shift(); save(KEY_Q, q2); if(q2.length) flush(); })
+    .catch(function(){ flushing = false; });
 }
 window.addEventListener('online', flush);
 

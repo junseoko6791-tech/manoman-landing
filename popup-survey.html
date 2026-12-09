@@ -241,13 +241,15 @@ function send(evt){
   var q = []; try{ q = JSON.parse(ls(KEYQ)||'[]'); }catch(e){}
   q.push(evt); ls(KEYQ, JSON.stringify(q)); flush();
 }
+var flushing = false;
 function flush(){
-  if(!CONFIG.ENDPOINT) return;
+  if(!CONFIG.ENDPOINT || flushing) return;
   var q = []; try{ q = JSON.parse(ls(KEYQ)||'[]'); }catch(e){}
   if(!q.length) return;
+  flushing = true;
   fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(q[0]), keepalive:true })
-    .then(function(){ var q2=[]; try{ q2=JSON.parse(ls(KEYQ)||'[]'); }catch(e){} q2.shift(); ls(KEYQ, JSON.stringify(q2)); if(q2.length) flush(); })
-    .catch(function(){});
+    .then(function(){ flushing = false; var q2=[]; try{ q2=JSON.parse(ls(KEYQ)||'[]'); }catch(e){} q2.shift(); ls(KEYQ, JSON.stringify(q2)); if(q2.length) flush(); })
+    .catch(function(){ flushing = false; });
 }
 window.addEventListener('online', flush);
 
