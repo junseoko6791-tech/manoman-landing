@@ -1729,7 +1729,6 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     <b class="lib-cap">${r.cap}</b>
     ${r.q ? `<p class="lib-q">“${r.q}”</p>` : ""}
     <span class="lib-who">${r.role||(buyer(i)?"사준 사람":"쓰는 사람")}</span>
-    <span class="lib-combo">${r.item.split(" + ").map(n=>`<i style="background:${COLOR[n]}"></i>`).join("")}${r.item}</span>
   </li>`).join("");
   const io = new IntersectionObserver(es=>es.forEach(e=>{ e.isIntersecting ? e.target.play().catch(()=>{}) : e.target.pause(); }),{threshold:.5});
   row.querySelectorAll("video").forEach(v=>{ v.muted=true; io.observe(v); });
