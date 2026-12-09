@@ -5,6 +5,7 @@
   const s = document.createElement('script'); s.src = 'https://cdn.amplitude.com/script/' + AMP_KEY + '.js';
   s.onload = () => { try { window.amplitude.init(AMP_KEY, { fetchRemoteConfig: false, autocapture: { attribution: true, pageViews: true, sessions: true, elementInteractions: false, formInteractions: false, fileDownloads: false } }); } catch (e) {} };
   document.head.appendChild(s);
+  const m = document.createElement('script'); m.src = 'amp-mirror.js'; document.head.appendChild(m);
   window.track = (name, props) => { try { if (window.amplitude) window.amplitude.track(name, props); } catch (e) {} };
 
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } };
