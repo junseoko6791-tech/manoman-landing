@@ -238,13 +238,13 @@ function show(){
   $("#infoName").value=st.name;
   const sub=st.sub;
   $("#chip").textContent=sub?"구독 중":"구독 전";$("#chip").className="chip"+(sub?"":" no");
-  $("#subBox").innerHTML=sub?`<dl class="kv"><dt>구독 상태</dt><dd>매달 1회 · 캡슐 앰플 (구독 중)</dd><dt>다음 배송</dt><dd>${NEXT} (조합은 ${DEADLINE}까지 바꿀 수 있어요)</dd><dt>금액</dt><dd>19,900원 · 첫 구독 30% 할인 적용 시 13,930원 (추정)</dd></dl><div class="acts"><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">배송일 변경</button><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">일시 중지</button></div>`:`<b style="font-size:16px;font-weight:600">아직 구독 전이에요</b><p class="note" style="margin:6px 0 16px">진단으로 내 캡슐 2개를 받아 보고, 구독하면 마이페이지에서 조합을 바꿀 수 있어요.</p><a class="btn sm" href="subscribe.html" style="text-decoration:none">구독하러 가기</a>`;
+  $("#subBox").innerHTML=sub?`<dl class="kv"><dt>구독 상태</dt><dd>매달 1회 · 캡슐 앰플 (구독 중)</dd><dt>다음 배송</dt><dd>${NEXT} (조합은 ${DEADLINE}까지 바꿀 수 있어요)</dd><dt>금액</dt><dd>19,900원 · 첫 구독 10% 할인 적용 시 17,910원 (추정)</dd></dl><div class="acts"><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">배송일 변경</button><button class="btn line sm" onclick="toast('시안이라 연결되지 않아요')">일시 중지</button></div>`:`<b style="font-size:16px;font-weight:600">아직 구독 전이에요</b><p class="note" style="margin:6px 0 16px">진단으로 내 캡슐 2개를 받아 보고, 구독하면 마이페이지에서 조합을 바꿀 수 있어요.</p><a class="btn sm" href="subscribe.html" style="text-decoration:none">구독하러 가기</a>`;
   $("#curMini").innerHTML=chips(st.combo);
   $("#curBig").innerHTML=chips(st.combo);
   $("#veil").classList.toggle("hide",!!sub);
   $("#rule").textContent=sub?`다음 배송(${NEXT})은 ${DEADLINE}까지 바꾼 조합으로 나가요. 이후에 바꾸면 그다음 배송부터 적용돼요.`:"";
   $("#hist").innerHTML=(st.hist.length?st.hist:["아직 바꾼 기록이 없어요."]).map(x=>`<li>${x}</li>`).join("");
-  $("#ord").innerHTML=sub?`<tr><td>${NEXT} (예정)</td><td>${st.combo.map(k=>CAPS[k].n).join(" + ")}</td><td>13,930원</td><td>준비 중</td></tr><tr><td>11월 15일</td><td>${st.prev.map(k=>CAPS[k].n).join(" + ")}</td><td>13,930원</td><td>배송 완료</td></tr>`:`<tr><td colspan="4" class="note">아직 주문이 없어요.</td></tr>`;
+  $("#ord").innerHTML=sub?`<tr><td>${NEXT} (예정)</td><td>${st.combo.map(k=>CAPS[k].n).join(" + ")}</td><td>17,910원</td><td>준비 중</td></tr><tr><td>11월 15일</td><td>${st.prev.map(k=>CAPS[k].n).join(" + ")}</td><td>17,910원</td><td>배송 완료</td></tr>`:`<tr><td colspan="4" class="note">아직 주문이 없어요.</td></tr>`;
   renderGrid();
 }
 function renderGrid(){
@@ -265,7 +265,7 @@ function renderCoupons(){
   const list=window.MomCoupon?MomCoupon.list().slice().reverse():[];
   const LABEL={available:"사용 가능",used:"사용 완료",expired:"기간 만료"};
   try{window.amplitude&&amplitude.track("coupon_box_viewed",{count:list.length,available:list.filter(c=>MomCoupon.status(c)==="available").length})}catch(x){}
-  if(!list.length){box.innerHTML='<div class="box cpn-empty"><b style="font-size:16px;font-weight:600">아직 받은 쿠폰이 없어요</b><p class="note" style="margin:6px 0 16px">크리스마스 이벤트에서 첫 달 30% 할인 쿠폰을 받을 수 있어요.</p><a class="btn sm" href="landing.html" style="text-decoration:none">크리스마스 쿠폰 받으러 가기</a></div>';return}
+  if(!list.length){box.innerHTML='<div class="box cpn-empty"><b style="font-size:16px;font-weight:600">아직 받은 쿠폰이 없어요</b><p class="note" style="margin:6px 0 16px">크리스마스 이벤트에서 첫 달 10% 할인 쿠폰을 받을 수 있어요.</p><a class="btn sm" href="landing.html" style="text-decoration:none">크리스마스 쿠폰 받으러 가기</a></div>';return}
   list.forEach(c=>{
     const st=MomCoupon.status(c),el=document.createElement("div");
     el.className="cpn"+(st==="available"?"":" off");

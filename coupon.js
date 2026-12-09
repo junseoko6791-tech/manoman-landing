@@ -1,11 +1,11 @@
 /* coupon.js - 크리스마스 첫 구독 쿠폰 (데모용: 브라우저 localStorage에만 저장, 서버 없음)
    쓰는 곳: landing.html(3번째 슬라이드 "쿠폰 발급받기"), subscribe.html(결제창 쿠폰 등록), mypage.html(쿠폰함)
    - 로그인한 회원마다 크리스마스 쿠폰은 한 장만 발급돼요. 다시 누르면 같은 코드를 보여 줘요.
-   - 할인: 한 달 요금의 30% (첫 달 30% 할인). 여러 달을 선결제해도 첫 달분만 할인돼요.
+   - 할인: 한 달 요금의 10% (첫 달 10% 할인). 여러 달을 선결제해도 첫 달분만 할인돼요.
    - 실제 서비스에서는 서버에서 발급·검증해야 해요. */
 (function () {
   var KEY = 'mom_coupons';
-  var XMAS = { type: 'xmas_first_month', name: '크리스마스 첫 구독 쿠폰', benefit: '첫 달 30% 할인', pct: 30, expires: '2026-12-31' };
+  var XMAS = { type: 'xmas_first_month', name: '크리스마스 첫 구독 쿠폰', benefit: '첫 달 10% 할인', pct: 10, expires: '2026-12-31' };
   var ABC = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // 헷갈리는 0·O·1·I 제외
 
   var read = function () { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
