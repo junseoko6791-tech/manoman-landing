@@ -1763,7 +1763,7 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
     try{ window.momTrack&&momTrack('hero_slide_view',{slide:['subscribe','popup','coupon'][now]}); }catch(e){}
     restart();
   }
-  function tick(ts){ if(!t0) t0=ts; var r=Math.min(1,(ts-t0)/T); bar.style.width=(r*100)+'%'; if(r>=1){ go(now+1); } else raf=requestAnimationFrame(tick); }
+  function tick(ts){ if(!t0) t0=ts; var r=Math.min(1,(ts-t0)/(sl[now].classList.contains('cp')?5000:T)); bar.style.width=(r*100)+'%'; if(r>=1){ go(now+1); } else raf=requestAnimationFrame(tick); }
   function restart(){ cancelAnimationFrame(raf); t0=0; bar.style.width='0'; if(!stopped&&!reduce) raf=requestAnimationFrame(tick); }
   function stop(){ stopped=true; cancelAnimationFrame(raf); bar.style.width='0'; }
   box.querySelector('.hs-prev').onclick=function(){ stop(); go(now-1); };
@@ -1790,12 +1790,12 @@ document.documentElement.setAttribute("data-sian","6");document.getElementById("
 })();
 </script>
 <script>
-/* 크리스마스 슬라이드가 보일 때만 스노우볼 영상 재생 */
+/* 크리스마스 슬라이드가 보일 때만 스노우볼 영상 재생 (0.5배속) */
 (function(){
   var v=document.querySelector('.cp-video'); if(!v) return;
-  var slide=v.closest('.hs'); v.muted=true;
+  var slide=v.closest('.hs'); v.muted=true; v.defaultPlaybackRate=0.5; v.playbackRate=0.5; /* 5초 클립을 0.5배속으로: 반복이 덜 보이게 */
   var still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function sync(){ if(slide.classList.contains('on')&&!still){ var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); }
+  function sync(){ if(slide.classList.contains('on')&&!still){ v.playbackRate=0.5; var p=v.play(); if(p) p.catch(function(){}); } else v.pause(); }
   new MutationObserver(sync).observe(slide,{attributes:true,attributeFilter:['class']});
   sync();
 })();
