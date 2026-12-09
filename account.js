@@ -1,7 +1,7 @@
 /* 데모용 계정 · 로그인 상태 (브라우저 localStorage에만 저장, 서버 없음)
    실제 서비스에서는 서버 인증(세션/토큰)과 결제사(PG) 연동으로 바꿔야 해요. */
 (() => {
-  const AMP_KEY = 'fe99366055dca6248dbec2785a7ab030';
+  const AMP_KEY = 'e5cc9c7c79585f808548c52aba754f3e';
   const s = document.createElement('script'); s.src = 'https://cdn.amplitude.com/script/' + AMP_KEY + '.js';
   s.onload = () => { try { window.amplitude.init(AMP_KEY, { fetchRemoteConfig: false, autocapture: { attribution: true, pageViews: true, sessions: true, elementInteractions: false, formInteractions: false, fileDownloads: false } }); } catch (e) {} };
   document.head.appendChild(s);
