@@ -152,7 +152,7 @@ var CONFIG = {
   // 팜플렛과 같은 Apps Script 웹 앱 주소. 비워두면 이 기기에만 저장돼서 응답이 수집되지 않아요.
   ENDPOINT: '',
   COUPON_NAME: '팝업스토어 중복할인쿠폰',
-  COUPON_CODE: 'POPUP-THANKS',          // 끝 화면에 보여줄 쿠폰 코드 (바꿔서 쓰세요)
+  COUPON_PREFIX: 'POPUP',               // 응답자마다 POPUP-XXXX-XXXX 형태의 랜덤 코드가 만들어져요
   COUPON_NOTE: '다른 쿠폰과 중복 사용 가능',
   SUBSCRIBE_URL: 'subscribe.html?utm_source=popup_store&utm_medium=survey_done&utm_campaign=seongsu_popup'
 };
@@ -180,15 +180,23 @@ var QS = [
   { id:'contact', type:'contact', title:'쿠폰을 받을 분을 확인할게요', hint:'팝업스토어에서 등록하신 이름과 전화번호를 입력해 주세요.' }
 ];
 
-var ans = {}, step = 0, KEY = 'mom_popup_survey_done_v1', KEYQ = 'mom_popup_survey_q_v1';
+var ans = {}, step = 0, KEYC = 'mom_popup_survey_code_v1', KEY = 'mom_popup_survey_done_v1', KEYQ = 'mom_popup_survey_q_v1';
 function $(id){ return document.getElementById(id); }
 function ls(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
 function track(n, p){ try{ if(!window.amplitude||!window.amplitude.track) return; var q={channel:'offline_popup',page_name:'popup_survey'}; for(var k in (p||{})) q[k]=p[k]; window.amplitude.track(n,q);}catch(e){} }
 function fmtPhone(v){ var d=v.replace(/\D/g,'').slice(0,11); if(d.length<4) return d; if(d.length<8) return d.slice(0,3)+'-'+d.slice(3); return d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7); }
 function validPhone(v){ return /^01[016789]\d{7,8}$/.test(v.replace(/\D/g,'')); }
 function toast(m){ var e=$('toast'); e.textContent=m; e.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){ e.classList.remove('on'); },2000); }
+/* 응답자마다 다른 랜덤 코드 (헷갈리는 0·O·1·I 제외). 한 기기에서는 같은 코드를 계속 보여준다. */
+function makeCode(){
+  var abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', buf = new Uint32Array(8), out = '';
+  if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf); else for(var i=0;i<8;i++) buf[i] = Math.floor(Math.random()*1e9);
+  for(var j=0;j<8;j++){ out += abc[buf[j] % abc.length]; if(j===3) out += '-'; }
+  return CONFIG.COUPON_PREFIX + '-' + out;
+}
+function myCode(){ var c = ls(KEYC); if(!c){ c = makeCode(); ls(KEYC, c); } return c; }
 function fillCoupon(){
-  $('cpName').textContent = CONFIG.COUPON_NAME; $('cpCode').textContent = CONFIG.COUPON_CODE; $('cpNote').textContent = CONFIG.COUPON_NOTE;
+  $('cpName').textContent = CONFIG.COUPON_NAME; $('cpCode').textContent = myCode(); $('cpNote').textContent = CONFIG.COUPON_NOTE;
   $('subBtn').href = CONFIG.SUBSCRIBE_URL;
 }
 function copyText(s){
@@ -198,7 +206,7 @@ function copyText(s){
   });
 }
 $('copyBtn').onclick = function(){
-  copyText(CONFIG.COUPON_CODE).then(function(){ toast('쿠폰 코드가 복사됐어요'); }, function(){ toast('길게 눌러서 코드를 복사해 주세요'); });
+  copyText($('cpCode').textContent).then(function(){ toast('쿠폰 코드가 복사됐어요'); }, function(){ toast('길게 눌러서 코드를 복사해 주세요'); });
   track('popup_survey_coupon_copied');
 };
 $('subBtn').addEventListener('click', function(){ track('popup_survey_subscribe_clicked'); });
@@ -300,7 +308,7 @@ $('startBtn').onclick = function(){ track('popup_survey_started'); showView('v-q
 /* ===================== 제출 ===================== */
 function submit(){
   var c = ans.contact, phone = c.phone.replace(/\D/g,'');
-  var payload = { type:'survey', phone:phone, name:c.name, at:new Date().toISOString(),
+  var payload = { type:'survey', phone:phone, name:c.name, at:new Date().toISOString(), couponCode:myCode(),
     answers:{ days:ans.days, overall:ans.overall, detail:ans.detail, change:ans.change, irritation:ans.irritation, intent:ans.intent, price:ans.price, nps:ans.nps, zone:ans.zone, comment:(ans.comment||'').trim() } };
   send(payload);
   ls(KEY, '1');
