@@ -839,6 +839,12 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
 .faq-pager{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px}
 .faq-pager button{min-width:34px;height:34px;padding:0 6px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:15px;font-weight:600;color:var(--muted)}
 .faq-pager button[aria-current="page"]{background:#4F4A44;border-color:#4F4A44;color:#fff}
+.faq-sub{display:flex;align-items:center;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:28px;padding:22px 26px;border:1px solid var(--line);border-radius:var(--r-card,16px);background:var(--soft,transparent)}
+.faq-sub-txt{display:grid;gap:4px}
+.faq-sub-txt b{font-size:18px;letter-spacing:-.02em;color:var(--ink)}
+.faq-sub-txt span{font-size:14px;color:var(--muted)}
+.faq-sub .btn{flex:0 0 auto}
+@media (max-width:560px){.faq-sub{flex-direction:column;align-items:stretch;text-align:center}.faq-sub .btn{width:100%}}
 .faq-pager button:disabled{opacity:.35;cursor:default}
 .faq-pager button:not(:disabled):not([aria-current]):hover{border-color:#4F4A44;color:var(--ink)}
 @media (max-width:620px){#faq{padding:44px 0 52px}.faq-list summary{font-size:15.5px;padding:14px 4px}.faq-list details p{padding:0 8px 18px 6px}.best-tag{font-size:10.5px;padding:2px 8px}}
@@ -1321,6 +1327,13 @@ main section[id]{scroll-margin-top:calc(68px + var(--pb,0px))}
         <details><summary><span class="qt">선물 받은 사람은 뭘 해야 하나요?</span></summary><p>결제는 필요 없어요. 링크를 열어서 피부 진단을 하고, 배송지만 적으면 받을 수 있어요. 보내는 사람이 주소를 몰라도 되니까 깜짝 선물하기 좋아요.</p></details>
       </div>
       <nav class="faq-pager" id="faqPager" aria-label="FAQ 페이지"></nav>
+      <aside class="faq-sub" aria-label="구독 안내">
+        <div class="faq-sub-txt">
+          <b>내 피부에 맞는 앰플, 월 19,900원</b>
+          <span>첫 구독 할인 · 무료배송 · 위약금 없이 해지</span>
+        </div>
+        <a class="btn" href="signup.html" data-subscribe="faq_banner">구독하기</a>
+      </aside>
     </div>
     <script>
     /* FAQ: 질문 5개씩 보여 주고, 하나만 펼쳐지게 */
