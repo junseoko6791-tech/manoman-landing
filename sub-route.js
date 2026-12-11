@@ -39,7 +39,7 @@
   }
   var a = document.getElementById('authNav'), u = me();
   if (a && u) {
-    a.textContent = u.name + '님 \u00b7 로그아웃'; a.href = '#';
+    a.textContent = (u.email === 'demo@manoman.test' ? '' : u.name + '님 \u00b7 ') + '로그아웃'; a.href = '#';
     a.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('mom_session'); } catch (x) {} location.reload(); });
   }
 })();
